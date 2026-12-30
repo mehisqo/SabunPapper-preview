@@ -1,0 +1,28 @@
+sabunPepper (sabunPepper Viewer / sabunPepper Editor)
+Copyright (C) 2026 大腸カメラマン
+SPDX-License-Identifier: GPL-3.0-only
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program in the file LICENSE. If not, see
+<https://www.gnu.org/licenses/>.
+
+開発経緯
+Codexで作成しました。
+この説明は開発経緯の案内であり、GPLへの追加条件ではありません。
+
+適用範囲
+本体のHTML・CSS・JavaScriptと実行用ガイドJSON、および同梱バッチに適用します。
+説明用のマニュアル類は、本体とは別の同梱文書として扱い、このGPLの適用範囲には含めません。
+第三者のコード・素材はそれぞれのライセンスに従います。
+埋め込みアイコンの表示はTHIRD_PARTY_NOTICES.txtを参照してください。
+キャラクター素材や利用者の画像・設定を、本体のGPLに一律に含めるものではありません。
+本開発中版にはサンプル素材を同梱していません。

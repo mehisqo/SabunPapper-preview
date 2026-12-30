@@ -1,0 +1,19 @@
+; エディターの表示名とIDをタブ区切りで定義します。
+前髪	bangs
+眉	brow
+目	eye
+鼻	nose
+口	mouth
+頬	cheek
+顔ベース	faceBase
+耳	ear
+後ろ髪	backHair
+/-
+右手	rightHand
+左手	leftHand
+上半身	upperBody
+下半身	lowerBody
+足	leg
+/-
+/その他/背景	background
+/その他/透かし	overlay

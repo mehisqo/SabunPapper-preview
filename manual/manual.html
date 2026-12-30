@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>sabunPepper マニュアル</title>
+	<link rel="stylesheet" href="assets/manual.css">
+	<script src="assets/manual-toc.js" defer></script>
+</head>
+<body>
+	<!-- Lucide SVG図形。著作権・ISC／MITの表示は同梱THIRD_PARTY_NOTICES.txtを参照。 -->
+	<svg class="manual-icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+		<symbol id="manual-icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+		<symbol id="manual-icon-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+		<symbol id="manual-icon-bookmark-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/><path d="m9 10 2 2 4-4"/></symbol>
+		<symbol id="manual-icon-bookmark-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"/><path d="M15 10H9"/><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+		<symbol id="manual-icon-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+		<symbol id="manual-icon-playing-cards-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.65 7.65a2 2 0 0 1 2.629-1.046l5.51 2.374a2 2 0 0 1 1.046 2.628l-3.957 9.184a2 2 0 0 1-2.628 1.046l-5.51-2.374a2 2 0 0 1-1.046-2.628z"/><path d="M18 7.777V4a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v10a2 2 0 0 0 1.137 1.805"/><path d="m8 4.389-4.364.809a2 2 0 0 0-1.602 2.33l1.822 9.833a2 2 0 0 0 2.331 1.602l2.542-.47"/></symbol>
+		<symbol id="manual-icon-layers-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 .83.18 2 2 0 0 0 .83-.18l8.58-3.9a1 1 0 0 0 0-1.831z"/><path d="M16 17h6"/><path d="M19 14v6"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 .825.178"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l2.116-.962"/></symbol>
+	</svg>
+	<a class="manual-skip-link" href="#manual-main">本文へ移動</a>
+	<div class="manual-layout">
+		<aside id="manual-toc-panel" class="manual-sidebar">
+			<p class="manual-sidebar-title"><a href="#top">sabunPepper マニュアル</a></p>
+			<nav class="manual-toc" aria-label="目次">
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#introduction">1．はじめに</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#overview">sabunPepperでできること</a></li>
+						<li><a href="#preparation">使う前の準備</a></li>
+						<li><a href="#screen-and-terms">画面の見方と基本用語</a></li>
+					</ul>
+				</div>
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#getting-started">2．まず使ってみる</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#first-png">まず1枚保存する</a></li>
+						<li><a href="#first-character">自分のキャラクターを登録する</a></li>
+					</ul>
+				</div>
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#viewer">3．Viewerで画像を作る</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#parts-and-presets">パーツを選び、組み合わせを残す</a></li>
+						<li><a href="#output-size">保存する画像の大きさ・範囲を変える</a></li>
+						<li><a href="#filenames">保存するファイル名を決める</a></li>
+						<li><a href="#batch-export">組み合わせをまとめて保存する</a></li>
+					</ul>
+				</div>
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#editor">4．Editorでキャラクターを編集する</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#layer-settings">名前・キャンバス・レイヤーを設定する</a></li>
+						<li><a href="#image-references">画像を追加し、参照先を管理する</a></li>
+						<li><a href="#save-character">編集を保存し、Viewerで確認する</a></li>
+					</ul>
+				</div>
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#storage-and-distribution">5．作業を残す・移す・配布する</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#storage">保存される場所と内容を知る</a></li>
+						<li><a href="#backup-and-recovery">バックアップ・復旧・別環境への持ち出し</a></li>
+						<li><a href="#bundled-distribution">Viewerを同梱してキャラクターを配布する</a></li>
+					</ul>
+				</div>
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#reference">6．困ったとき・設定を調べる</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#troubleshooting">困ったとき</a>
+							<ul class="manual-toc-list">
+								<li><a href="#restart-and-recover">正常に動かないときにまず試すこと</a></li>
+								<li><a href="#message-index">メッセージから探す</a></li>
+							</ul>
+						</li>
+						<li><a href="#startup-modes">起動方法・モードの比較</a>
+							<ul class="manual-toc-list">
+								<li><a href="#first-browser-profile">初めてバッチから起動したとき</a></li>
+								<li><a href="#folder-access-permission">フォルダーへのアクセス許可</a></li>
+								<li><a href="#use-regular-profile">普段のプロファイルで使う</a></li>
+							</ul>
+						</li>
+						<li><a href="#display-and-keys">画面表示・プレビュー・キー操作</a></li>
+						<li><a href="#text-settings">設定用テキストファイル</a></li>
+						<li><a href="#filename-variables">命名変数と表記の一覧</a></li>
+						<li><a href="#image-limits">対応画像・寸法などの制限</a></li>
+						<li><a href="#glossary">用語集</a></li>
+						<li><a href="#cleanup">利用終了時のデータ整理</a></li>
+					</ul>
+				</div>
+				<div class="manual-toc-group">
+					<h2 class="manual-toc-title"><a href="#about">7．このツールについて</a></h2>
+					<ul class="manual-toc-list">
+						<li><a href="#credits">制作・公開元</a></li>
+						<li><a href="#application-license">本体のライセンス</a></li>
+						<li><a href="#manual-license">このマニュアルのライセンス</a></li>
+						<li><a href="#third-party">第三者ライセンス</a></li>
+						<li><a href="#material-terms">キャラクター・サンプル素材の利用条件</a></li>
+					</ul>
+				</div>
+			</nav>
+		</aside>
+		<main id="manual-main" class="manual-main" tabindex="-1">
+			<header id="top" class="manual-header">
+				<h1 class="manual-title">sabunPepper マニュアル</h1>
+				<p class="manual-lead">キャラクター画像の組み合わせとPNG保存、キャラクター設定の作成・編集について説明します。</p>
+				<p class="manual-note">サンプル無し開発中版のマニュアルです。お持ちのキャラクタープロジェクトを開くか、ご自身の画像を登録してお使いください。</p>
+				<ul class="manual-entry-list">
+					<li><a href="#first-png">まず1枚保存する</a> — Viewerを使って画像を保存する方へ</li>
+					<li><a href="#first-character">自分のキャラクターを登録する</a> — Editorでキャラクター設定を作る方へ</li>
+				</ul>
+			</header>
+			<section id="introduction" class="manual-part" aria-labelledby="introduction-title">
+				<h2 id="introduction-title" class="manual-part-title">1．はじめに</h2>
+				<section id="overview" class="manual-section" aria-labelledby="overview-title">
+					<h3 id="overview-title" class="manual-section-title">sabunPepperでできること</h3>
+					<p>表情や服装のパーツを選んで重ね、できあがったキャラクター画像をPNGで保存できます。パーツを描くときは、使い慣れたグラフィックアプリなどで画像を用意してください。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>2つのアプリの役割</caption>
+							<thead><tr><th scope="col">アプリ</th><th scope="col">できること</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">sabunPepper Viewer</th><td>パーツを選んでPNGを保存します。気に入った組み合わせや保存サイズはプリセットに残せます。複数の組み合わせを一度に保存することもできます。</td></tr>
+								<tr><th scope="row">sabunPepper Editor</th><td>キャラクター名やキャンバスの大きさを決め、レイヤーごとに使う画像と最初に表示するパーツを選びます。設定は各キャラクターフォルダーの<code class="manual-file">config.json</code>に保存します。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：更新前にデータを退避してください</h4>
+						<p>開発中のため、更新で機能や設定ファイルの形式が変わることがあります。更新する前に、画像や設定ファイル、ブラウザーに保存した設定を<a href="#backup-and-recovery">バックアップ</a>してください。</p>
+					</div>
+					<p>パーツを選んで画像を保存する方は<a href="#first-png">まず1枚保存する</a>へ、自分の画像を登録する方は<a href="#first-character">自分のキャラクターを登録する</a>へ進んでください。</p>
+				</section>
+				<section id="preparation" class="manual-section" aria-labelledby="preparation-title">
+					<h3 id="preparation-title" class="manual-section-title">使う前の準備</h3>
+					<p>WindowsのGoogle ChromeまたはMicrosoft Edgeを使います。まず、次の手順で起動してプロジェクトを開きます。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li>ZIPなどで受け取った場合は、フォルダーごと展開します。<code class="manual-folder">viewer</code>、<code class="manual-folder">editor</code>、<code class="manual-folder">common</code>などが、展開したときと同じ並びになるようにしてください。</li>
+						<li>パーツを組み合わせてPNGを保存するときは<code class="manual-file">ビューアー起動用.bat</code>、設定を編集するときは<code class="manual-file">エディター起動用.bat</code>を開きます。</li>
+						<li>フォルダ選択モードでは<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>を押し、<code class="manual-file">character-folders.txt</code>が入っているフォルダーを選びます。キャラクター1体分のフォルダーや、<code class="manual-folder">viewer</code>フォルダーを選ぶのではありません。</li>
+						<li>ブラウザーからアクセスの許可を求められたら、選んだフォルダーを確かめて許可します。Editorで画像をコピーしたり、変更した設定をプロジェクトへ直接保存したりするときは、書き込みの許可も必要です。</li>
+					</ol>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：初回は専用ブラウザーの案内が出ることがあります</h4>
+						<p>初めてバッチから開く際は、ブラウザーの初期案内が出たり、普段のブックマークが表示されなかったりする場合があります。詳しくは<a href="#first-browser-profile">初めてバッチから起動したとき</a>を参照してください。</p>
+					</div>
+					<p>起動バッチはChromeを探し、見つからなければEdgeを探します。</p>
+					<p>初期状態はフォルダ選択モードです。キャラクター同梱版で起動時に画像が表示されたら、そのままパーツを選んで使えます。</p>
+					<div class="manual-callout manual-callout--tip">
+						<h4 class="manual-callout-title">ヒント：以前のプロジェクトを履歴から開けます</h4>
+						<p><span class="manual-button-sample">［最近開いたプロジェクト］</span>から、前に使ったプロジェクトをもう一度開けます。ブラウザーから許可を求められたら、フォルダーを確かめてください。履歴を消去しても、元のファイルは残ります。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：開くのはキャラクター一覧のあるフォルダーです</h4>
+						<p>配布フォルダーと、画像・設定を置くプロジェクトフォルダーは、同じ場所でも別の場所でも構いません。開く対象は、キャラクター一覧の<code class="manual-file">character-folders.txt</code>がある場所です。</p>
+					</div>
+					<p>起動バッチを開いてもアプリが起動しない場合や、英語のエラーが出た場合は、<a href="#launcher-errors">起動・モード切り替えバッチに英語が出たとき</a>を参照してください。</p>
+					<p>HTMLを直接開く場合や、専用ブラウザープロファイルについては<a href="#startup-modes">起動方法・モードの比較</a>を参照してください。</p>
+					<p><span class="manual-pending">公開前確認：正式な公開版で確認したWindows・ブラウザーのバージョンは、配布前に追記します。</span></p>
+				</section>
+				<section id="screen-and-terms" class="manual-section" aria-labelledby="screen-and-terms-title">
+					<h3 id="screen-and-terms-title" class="manual-section-title">画面の見方と基本用語</h3>
+					<p>本文の枠付きの<span class="manual-button-sample">［操作名］</span>は、アプリのボタン・メニュー項目・選択肢を探すための表示例です。アイコンを添えたものもあります。このマニュアル内では押せません。アイコンはアプリと同じ形です。枠や配色は、マニュアルを読みやすくするために調整しています。「パーツ選択」タブのように、場所や入力欄は「名称」の後に種類を添えて示します。メッセージは「」で引用し、ファイル名や記入する値は<code>この書体</code>で示します。</p>
+					<p>番号付きの枠は、上から順に進めます。「注意」は操作する前に読んでください。近道を知りたいときは「ヒント」、動作の仕組みや条件を確かめたいときは「仕様」を参照できます。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>基本用語</caption>
+							<thead><tr><th scope="col">用語</th><th scope="col">意味</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">プロジェクト</th><td>キャラクターの登録一覧、各キャラクターの設定、画像などをまとめたフォルダーです。</td></tr>
+								<tr><th scope="row">キャラクター</th><td>1つの<code class="manual-file">config.json</code>に、1体分の画像の組み合わせ方を記録します。フォルダー名と画面に表示する名前は別です。</td></tr>
+								<tr><th scope="row">レイヤー</th><td>髪、目、口など、重ね合わせる1段です。各レイヤーからパーツを1つ選びます。</td></tr>
+								<tr><th scope="row">パーツ</th><td>レイヤーに登録した画像です。「なし」を選べるレイヤーでは、画像を表示しない状態も選べます。</td></tr>
+								<tr><th scope="row">キャンバス</th><td>画像を重ねる土台の幅・高さです。Viewerの表示倍率やPNGの保存サイズとは別です。</td></tr>
+								<tr><th scope="row">プリセット</th><td>名前を付けて残した組み合わせや出力設定です。ブラウザー内に保存され、別途JSONとして書き出すこともできます。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>Viewerは、左に出力設定、中央に合成プレビュー、右に<a href="#parts-and-presets">「パーツ選択」と「パーツプリセット」を切り替えるパネル</a>が並びます。Editorは、左にキャラクター設定、中央にレイヤーカード、右にレイヤーリストが並びます。</p>
+					<p>プロジェクトやキャラクターを選ぶとき、保存するとき、操作を取り消すときは、画面上部のメインバーを使います。</p>
+					<div class="manual-callout manual-callout--tip">
+						<h4 class="manual-callout-title">ヒント：パネルを閉じて作業場所を広げられます</h4>
+						<p>画面を広く使いたいときは、見出しの開閉ボタンで左右のパネルを閉じます。幅を変えるには、パネルの境目をドラッグします。Viewerの右パネルを開き直すと、直前のタブとスクロール位置に戻ります。Editorのレイヤー操作ボタンは、右パネルを閉じていても使えます。</p>
+					</div>
+					<p><span class="manual-button-sample">［操作ガイド］</span>を押すと、画面の各エリアに短い見出しが出ます。見出しや説明の対象にマウスを重ねると、詳しい説明が開きます。アイコンだけのボタンは、マウスを重ねて操作名を確認できます。</p>
+					<p>説明は、対象に重ならないよう外側に表示します。枠に収まりきらないときは、説明の中をスクロールして読めます。</p>
+					<p>調べたい場所にマウスを置き、F2を押すと、押している間だけ「一時ガイド」が表示されます。ViewerでもEditorでも使えます。入力欄にフォーカスがあっても使えますが、未確定文字の入力・変換中や保存・ドラッグ中は起動しません。F2を離すかEscで終了します。一部のキーボードではFn＋F2が必要です。</p>
+					<p>一時ガイドを開いている間は、背後のボタンなどは操作できません。ホイールでスクロールできるのは説明文です。別の場所へ画面をスクロールしたいときはいったんF2を離してください。説明のない場所では案内だけを表示します。通常ガイドへの切替は行いません。</p>
+					<p>Viewerの通常ガイドで右側の操作を調べるときは、下部の<span class="manual-button-sample">［右パネル］</span>で説明を絞れます。開閉ボタン、各タブ、<span class="manual-button-sample">［ランダム］</span>には個別の説明があり、パネル内では表示中のパーツ一覧またはプリセット一覧の説明を確認できます。</p>
+					<p>Viewerの通常ガイドを表示している間は、合成プレビューや右パネルの一覧にマウスを置いてホイールを回すと、画面全体をスクロールします。画像の倍率やパネル内のスクロール位置は保たれます。長い説明やガイドの操作欄の上では、それぞれの内容をスクロールできます。</p>
+					<p>Editorの通常ガイドでは、設定・レイヤー領域の内部をスクロールして、同じレイヤー内の別の項目の説明へ移動できます。拡大プレビューのガイド中は、画像上のホイールで倍率や画像内部の表示位置を変えず、必要に応じて拡大画面全体をスクロールします。</p>
+					<p>狭い画面では、下部の「操作ガイド」の文字が隠れます。エリアボタンが収まらない場合は、横にスクロールして選びます。<span class="manual-button-sample">［閉じる］</span>は常に右側に表示されます。</p>
+				</section>
+			</section>
+			<section id="getting-started" class="manual-part" aria-labelledby="getting-started-title">
+				<h2 id="getting-started-title" class="manual-part-title">2．まず使ってみる</h2>
+				<section id="first-png" class="manual-section" aria-labelledby="first-png-title">
+					<h3 id="first-png-title" class="manual-section-title">まず1枚保存する</h3>
+					<p>Viewerで好きなパーツを選び、組み合わせた画像をPNGで1枚保存します。設定と画像がそろっているキャラクターを用意してください。</p>
+					<ol class="manual-steps">
+						<li><code class="manual-file">ビューアー起動用.bat</code>を開きます。</li>
+						<li>キャラクターがまだ表示されていなければ、<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-package"></use></svg><span>プロジェクトフォルダを開く</span>］</span>を押します。<code class="manual-file">character-folders.txt</code>が入っているフォルダーを選んでください。同梱モードでキャラクターが自動で表示されたら、次の手順へ進みます。</li>
+						<li>メインバーの「キャラクター」欄から、使いたいキャラクターを選びます。</li>
+						<li>右パネルの「パーツ選択」タブを開き、髪や表情など、レイヤーごとに好きな画像やファイル名を選びます。中央のプレビューで組み合わせを確かめます。</li>
+						<li>メインバーの<span class="manual-button-sample">［PNG保存］</span>を押します。今の組み合わせを、現在の出力設定で保存します。
+							<div class="manual-callout manual-callout--warning">
+								<h4 class="manual-callout-title">注意：画像が欠けているときは</h4>
+								<p>「画像が欠けた状態で保存しますか？」と表示されたら、いったんキャンセルして<a href="#image-references">画像の参照先</a>を確認できます。欠けた画像を除いて保存したいときだけ<span class="manual-button-sample">［欠けた状態で保存］</span>を選び、保存したPNGを確認してください。</p>
+							</div>
+						</li>
+						<li>保存先を選ぶ画面が出たら、保存するフォルダーを選びます。保存先やブラウザーのダウンロード一覧からPNGを開き、選んだ組み合わせになっているか確かめます。
+							<div class="manual-callout manual-callout--warning">
+								<h4 class="manual-callout-title">注意：保存できたかはファイルを開いて確かめます</h4>
+								<p>「ダウンロードを要求しました」と出た時点では、ブラウザーに保存を依頼したところです。同じ名前のファイルがあるときの扱いも、ブラウザーの設定によって変わります。</p>
+							</div>
+						</li>
+					</ol>
+					<div class="manual-callout manual-callout--tip">
+						<h4 class="manual-callout-title">ヒント：キーボードでも保存できます</h4>
+						<p>通常画面では、Ctrl+Sでも<span class="manual-button-sample">［PNG保存］</span>と同じ操作ができます。ほかのショートカットは<a href="#display-and-keys">キー操作の説明</a>を参照してください。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：保存するファイル名について</h4>
+						<p>初期設定では、キャラクター名、パーツプリセット名、出力プリセット名をハイフンでつなぎます。例えば、説明用のキャラクター「サンプル」を「標準」と「原寸」で保存すると、<code class="manual-file">サンプル-標準-原寸.png</code>になります。</p>
+						<p>「標準」「原寸」は組み込みのプリセットです。命名規則は<code>&lt;characterName&gt;-&lt;partsPreset&gt;-&lt;outputPreset&gt;</code>で、変更中のプリセット名には<code>~edit</code>が付きます。詳しくは<a href="#filenames">ファイル名の設定</a>を参照してください。</p>
+					</div>
+					<p>保存先を毎回選びたいときは、<a href="#png-save-method">PNGの保存方法</a>で<span class="manual-button-sample">［名前を付けて保存］</span>を選びます。選んだ時点で保存方法が変わります。ファイル名の付け方も変えた場合は、次からメイン画面で使えるように<span class="manual-button-sample">［設定を反映］</span>を押してください。</p>
+					<p>画像の大きさや切り抜きを変えるときは、<a href="#output-size">保存する画像の大きさ・範囲</a>へ進みます。</p>
+					<p>本版ではサンプルを同梱していません。初めてキャラクターを用意する方は<a href="#first-character">自分のキャラクターを登録する</a>へ進んでください。</p>
+				</section>
+				<section id="first-character" class="manual-section" aria-labelledby="first-character-title">
+					<h3 id="first-character-title" class="manual-section-title">自分のキャラクターを登録する</h3>
+					<p>体の画像1枚と表情の画像2枚をEditorに登録します。設定を<code class="manual-file">config.json</code>に保存したら、Viewerで表情を切り替えてみましょう。Editorはフォルダ選択モードで使います。</p>
+					<h4>1．フォルダーと登録一覧を用意する</h4>
+					<p>背景を透過したPNGまたはWebPを用意してください。体と表情が重なる位置は、画像を作ったグラフィックアプリで揃えておきます。ここでは、次のフォルダー名と画像名を例に使います。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li>新しく始める場合はプロジェクト用のフォルダーを作ります。すでにプロジェクトがあれば、そのフォルダーを使います。</li>
+						<li>プロジェクトフォルダーの中に<code class="manual-folder">sample-character</code>を作り、<code class="manual-file">body.png</code>、<code class="manual-file">face-normal.png</code>、<code class="manual-file">face-smile.png</code>を入れます。<code class="manual-file">config.json</code>は後でEditorから保存します。
+							<pre class="manual-code"><code>プロジェクト/
+├─ character-folders.txt
+└─ sample-character/
+   ├─ body.png
+   ├─ face-smile.png
+   ├─ face-normal.png
+   └─ config.json  ← Editorで後から作成</code></pre>
+						</li>
+						<li>プロジェクトフォルダーの直下に、登録一覧の<code class="manual-file">character-folders.txt</code>を用意します。メモ帳などで開き、次の例のように<code class="manual-folder">sample-character</code>を1行書いて、文字コードをUTF-8にして保存します。すでに一覧がある場合は、元のファイルを別の場所にコピーします。元の行を残して末尾に1行書き足し、UTF-8で保存します。
+							<pre class="manual-code"><code>; character-folders.txt の記入例
+sample-character</code></pre>
+							<div class="manual-callout manual-callout--warning">
+								<h5 class="manual-callout-title">注意：既存のキャラクター一覧を残してください</h5>
+								<p>既存の一覧をこの例の1行だけで置き換えると、以前のキャラクターが選択肢から消えます。新しく登録するフォルダーは、元の一覧に追加します。</p>
+							</div>
+						</li>
+						<li>エクスプローラーで、保存したファイルの名前が<code class="manual-file">character-folders.txt</code>か確かめます。拡張子が見えなければ、ファイル名拡張子を表示してください。<code class="manual-file">character-folders.txt.txt</code>になっていたら直します。一覧に書いた名前と、実際のフォルダー名が同じかも確認します。</li>
+					</ol>
+					<p>一覧の1行が、キャラクターフォルダー1つに対応します。プロジェクトフォルダーから見たフォルダー名を書きます。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：画像は左上を合わせて重なります</h5>
+						<p>画像は元の大きさのまま、左上を合わせて重なります。位置が合わないときや、描き直し・切り抜きが必要なときは、画像を作ったグラフィックアプリで直してください。</p>
+					</div>
+					<h4>2．Editorで設定する</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li><code class="manual-file">エディター起動用.bat</code>を開きます。<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-package"></use></svg><span>プロジェクトフォルダを開く</span>］</span>を押し、<code class="manual-file">character-folders.txt</code>のあるプロジェクトのルートを選びます。</li>
+						<li>左側の「フォルダ」一覧から<code class="manual-folder">sample-character</code>を選びます。フォルダーがあり、<code class="manual-file">config.json</code>をまだ作っていなければ、空の設定から始められます。</li>
+						<li>「キャラクター名」欄に名前を入力します。キャンバスの「幅」「高」欄には、用意した画像のキャンバス寸法を入力します。</li>
+						<li>右側の<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-layers-plus"></use></svg><span>レイヤーを追加</span>］</span>を押し、表示名を「体」、IDを<code>body</code>にします。もう1つ追加して、表示名を「表情」、IDを<code>face</code>にします。</li>
+						<li>「体」レイヤーの<span class="manual-button-sample">［＋画像を追加］</span>を押し、<code class="manual-file">body.png</code>を選びます。選んだ画像がすべて、同じ名前・同じ内容でキャラクターフォルダーにそろっていれば、そこにあるファイルをそのまま使います。画像一覧に<code class="manual-file">body.png</code>が並んだことを確かめます。
+							<p>追加方法を聞かれたら、使う画像を確認します。すでにある画像は<span class="manual-button-sample">［既存画像を使う］</span>、プロジェクトにまだない画像は<span class="manual-button-sample">［コピーして追加］</span>を選び、<span class="manual-button-sample">［選択した画像を追加］</span>を押します。同じ名前の別画像があるときは、<a href="#image-references">追加方法の選び方</a>を確認してください。</p>
+						</li>
+						<li>「表情」レイヤーにも同じ操作で、<code class="manual-file">face-normal.png</code>と<code class="manual-file">face-smile.png</code>の2枚を追加します。</li>
+						<li>最初に表示するパーツを「初期」欄で選びます。「体」は<code class="manual-file">body.png</code>、「表情」は<code class="manual-file">face-normal.png</code>にします。この例では、両方のレイヤーで<span class="manual-button-sample">［「なし」を許可］</span>のチェックを外します。</li>
+						<li>右側のレイヤー一覧で「表情」を上、「体」を下に並べます。合成表示で、体の手前に表情が重なっているか確かめます。<span class="manual-button-sample">［全画像のリンクを確認］</span>で、登録した画像の参照先も確認します。</li>
+					</ol>
+					<div class="manual-callout manual-callout--tip">
+						<h5 class="manual-callout-title">ヒント：キャンバスの大きさを画像から取得できます</h5>
+						<p>画像を追加した後は、キャンバスサイズの<span class="manual-button-sample">［自動取得］</span>で、登録画像のうち面積が最も大きい画像の寸法を使えます。</p>
+					</div>
+					<h4>3．保存してViewerで確認する</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li><span class="manual-button-sample">［設定を作成して保存］</span>を押します。書き込みの許可を求められたら、フォルダー名を確かめて許可します。次からは<span class="manual-button-sample">［設定を上書き保存］</span>で更新できます。</li>
+						<li><code class="manual-folder">sample-character</code>フォルダーを開き、<code class="manual-file">config.json</code>が作成されたことを確かめます。</li>
+						<li><span class="manual-button-sample">［ビューアを開く］</span>でViewerへ移動します。必要なら同じプロジェクトを開き、登録したキャラクターを選びます。すでに開いていた場合は<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-refresh-cw"></use></svg><span>キャラクターを再読み込み</span>］</span>を押します。</li>
+						<li>Viewerの「表情」レイヤーで<code class="manual-file">face-normal.png</code>と<code class="manual-file">face-smile.png</code>を切り替えます。体はそのままで表情だけが変わり、狙った位置に重なれば、<a href="#first-png">PNGを1枚保存</a>してみましょう。</li>
+					</ol>
+					<p>一覧に書き足したフォルダーが見えなければ、編集中の内容を保存します。そのあとでアプリを再読み込みし、プロジェクトを開き直してください。同梱モードで<code class="manual-file">config.json</code>を新しく作りたい場合は、<a href="#startup-modes">フォルダ選択モード</a>で開き直します。</p>
+				</section>
+			</section>
+			<section id="viewer" class="manual-part" aria-labelledby="viewer-title">
+				<h2 id="viewer-title" class="manual-part-title">3．Viewerで画像を作る</h2>
+				<section id="parts-and-presets" class="manual-section" aria-labelledby="parts-and-presets-title">
+					<h3 id="parts-and-presets-title" class="manual-section-title">パーツを選び、組み合わせを残す</h3>
+					<h4>パーツ選択とロック</h4>
+					<p>右パネルの「パーツ選択」タブでパーツを選び、中央の合成プレビューで組み合わせを確かめます。<span class="manual-button-sample">［なし］</span>を選べるのは、そのレイヤーで許可されている場合だけです。</p>
+					<p>右パネルの<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-playing-cards-fan"></use></svg><span>ランダム</span>］</span>は、ロックしていないレイヤーのパーツをまとめてランダムに選びます。「パーツ選択」タブを選んでいる間は、右パネルを折りたたんでいても使えます。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：partsチェックは表示を変えず、名前と一括保存の初期対象に使います</h5>
+						<p>&lt;parts&gt;チェックを切り替えても、表示中の画像は変わりません。ファイル名の規則に&lt;parts&gt;があるときは、チェックしたレイヤーが名前に使われます。一括保存の画面を開くと、そのレイヤーには最初からチェックが入っています。詳しくは<a href="#filenames">保存するファイル名を決める</a>を参照してください。</p>
+					</div>
+					<p>今のパーツを固定したいレイヤーでは、鍵ボタンをオンにします。鍵が強調色になり、パーツの手動選択やランダムでの変更、&lt;parts&gt;チェックの変更ができなくなります。変更したいときは鍵を解除してください。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：ロック中もプリセットや取り消しは適用されます</h5>
+						<p>ロック中でも、パーツプリセットの呼び出しや［元に戻す］［やり直す］ではパーツ選択と&lt;parts&gt;対象が復元されます。ロック状態は取り消し・やり直しの対象外です。プリセットにも含まれません。</p>
+					</div>
+					<p><span class="manual-button-sample">［元に戻す］</span><span class="manual-button-sample">［やり直す］</span>は、パーツ選択、&lt;parts&gt;対象、トリミング範囲、保存サイズ、プリセットの切り替えに使えます。上部の数値は左が取り消せる回数、右がやり直せる回数です。保存済みのプリセット・命名規則・一括保存設定の変更は履歴の対象外です。</p>
+					<p>キャラクターの再読み込みで構成が変わると、そのキャラクターの履歴がリセットされます。パーツプリセットの削除ではそのキャラクターの履歴、出力プリセットの削除ではすべてのキャラクターの履歴がリセットされます。</p>
+					<h4>パーツプリセットを切り替える</h4>
+					<p>右パネルの「パーツプリセット」タブを開き、試したい組み合わせの行をクリックします。選んだ組み合わせはすぐに中央の合成プレビューに表示されます。「下書き」が付いた行では、保存前の変更も含めた組み合わせが表示されます。</p>
+					<p>メインバーの「パーツプリセット」欄からも、同じ組み合わせを選べます。どちらで選んでも、もう一方の選択表示が揃います。</p>
+					<div class="manual-callout manual-callout--tip">
+						<h5 class="manual-callout-title">ヒント：一覧で組み合わせを見比べる</h5>
+						<p>ラジオボタンにフォーカスがある間は、上下キーで隣の組み合わせに切り替えられます。タブを行き来しても、それぞれで見ていた位置に戻れます。一覧を初めて開いたときやメインバーで選び直したときは、使っている組み合わせの行まで一覧が動きます。</p>
+					</div>
+					<h4>組み合わせをプリセットへ残す</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>プレビューで、残したい組み合わせになっているか確かめます。ファイル名に&lt;parts&gt;を使う場合は、対象のチェックも決めます。</li>
+						<li>上部のパーツプリセット操作にある<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-bookmark-plus"></use></svg><span>別名保存</span>］</span>を押し、分かりやすい名前を付けます。</li>
+						<li>登録したものを編集したら<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-bookmark-check"></use></svg><span>上書き保存</span>］</span>、元の登録を残して増やすなら<span class="manual-button-sample">［別名保存］</span>を使います。</li>
+					</ol>
+					<p>パーツプリセットには、パーツの組み合わせと&lt;parts&gt;対象をキャラクターごとに保存します。名前や順序の変更、複製・削除は<span class="manual-button-sample">［管理］</span>から行います。変更はプリセットごとに下書きとして残ります。別のプリセットを選んでから戻っても、変更が残っていることがあります。保存してある組み合わせに戻すときは<span class="manual-button-sample">［<svg class="manual-button-icon" aria-hidden="true" focusable="false"><use href="#manual-icon-rotate-ccw"></use></svg><span>下書きを破棄</span>］</span>を使ってください。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：複製は保存済みの内容を使います</h5>
+						<p>管理画面の<span class="manual-button-sample">［複製］</span>は保存済みの内容をコピーします。変更中の内容を新しい名前で残すには下書き操作の<span class="manual-button-sample">［別名保存］</span>を使います。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：すべて破棄の対象を確かめてください</h5>
+						<p><span class="manual-button-sample">［すべて破棄］</span>はこのキャラクターの全プリセットの未保存変更が対象です。削除・破棄の対象を確認してください。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：保存に失敗した変更は破棄しないでください</h5>
+						<p>必要な変更を保存・書き出しできるまでは、<span class="manual-button-sample">［下書きを破棄］</span>や<span class="manual-button-sample">［すべて破棄］</span>を実行しないでください。未保存の変更が失われる可能性があります。通知を読み、プリセットを保存できなかったのか、保存はできたものの下書きを片付けられなかったのかを確かめます。現在表示中の組み合わせを残す方法と対象外の設定は、<a href="#backup-and-recovery">バックアップと設定JSON</a>を参照してください。</p>
+					</div>
+				</section>
+				<section id="output-size" class="manual-section" aria-labelledby="output-size-title">
+					<h3 id="output-size-title" class="manual-section-title">保存する画像の大きさ・範囲を変える</h3>
+					<h4>切り抜く範囲を決める</h4>
+					<p>画像の一部だけを保存したいときは、左の出力設定でトリミングします。<span class="manual-button-sample">［範囲］</span>はX・Yと幅・高さ、<span class="manual-button-sample">［余白］</span>は上下左右から切り落とす量です。同じ切り抜き範囲を、2通りの入力方法で指定します。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li><span class="manual-button-sample">［トリミング編集］</span>をオンにし、プレビューの枠、辺や四隅をドラッグして範囲を決めます。数値入力でも調整できます。</li>
+						<li>画像がある部分に枠を自動で合わせるには、自動トリミングのしきい値を決めて<span class="manual-button-sample">［実行］</span>を押します。しきい値を大きくすると、薄い部分を判定から除きます。</li>
+						<li>プレビューで切り抜く範囲を確かめます。切り抜きをやめるときは<span class="manual-button-sample">［トリミングを解除］</span>を押します。</li>
+					</ol>
+					<div class="manual-callout manual-callout--tip">
+						<h5 class="manual-callout-title">ヒント：切り抜き中も表示位置を動かせます</h5>
+						<p>トリミング編集中に表示位置を動かすには、キャンバス外からドラッグするか、Spaceを押しながらドラッグします。<span class="manual-button-sample">［手のひら移動］</span>へ切り替えて移動することもできます。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：薄い輪郭や影が切れることがあります</h5>
+						<p>自動トリミングのしきい値を上げると、薄い輪郭や影が切り抜き範囲の外になる場合があります。保存前にプレビューで確認してください。</p>
+					</div>
+					<h4>切り抜いた画像の保存サイズを決める</h4>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>保存サイズの指定</caption>
+							<thead><tr><th scope="col">方法</th><th scope="col">結果</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">等倍</th><td>切り抜き後の画像を、拡縮せず保存します。</td></tr>
+								<tr><th scope="row">幅基準／高さ基準</th><td>指定した幅または高さに合わせ、縦横比を保って拡縮します。</td></tr>
+								<tr><th scope="row">長辺基準／短辺基準</th><td>長い辺または短い辺を指定値に合わせ、縦横比を保ちます。</td></tr>
+								<tr><th scope="row">枠内に収める</th><td>指定した幅・高さの両方に収まるように、縦横比を保って拡縮します。指定した枠いっぱいの大きさになるとは限りません。</td></tr>
+								<tr><th scope="row">指定サイズ</th><td>幅・高さをそれぞれ指定します。縦横比は保たれず、画像が縦や横へ伸びることがあります。</td></tr>
+								<tr><th scope="row">倍率指定</th><td>切り抜き後の画像に対する倍率を1～1,000%で指定します。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>初期設定は<span class="manual-button-sample">［等倍］</span>で、<span class="manual-button-sample">［拡大しない］</span>はオンです。そのため、大きい数値を入力しても、切り抜いた画像の元の大きさまでで止まります。大きく出力できないときは、この設定を確認してください。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：プレビュー倍率と保存サイズは別です</h5>
+						<p>プレビューの表示倍率を変えても、PNGの保存サイズは変わりません。PNGの保存サイズは、左側の出力設定で変更します。</p>
+					</div>
+					<h4>出力プリセットに残す</h4>
+					<p>同じ切り抜き範囲と保存サイズを使いたいときは<span class="manual-button-sample">［別名保存］</span>で名前を付けます。更新は<span class="manual-button-sample">［上書き］</span>、保存済みへ戻すときは<span class="manual-button-sample">［下書きを破棄］</span>を使います。組み込みの<span class="manual-button-sample">［原寸］</span>は標準の出力状態です。</p>
+					<p>出力プリセットの名前はプロジェクト内で共通です。同じ名前を選んでも、使う出力設定はキャラクターごとに保存できます。名前・順序の変更や複製・削除は<span class="manual-button-sample">［出力プリセット管理］</span>で行います。パーツの組み合わせや命名規則は、このプリセットの保存対象ではありません。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：出力プリセットを切り替える前に変更を保存します</h5>
+						<p>保存していない出力設定は、今使っている出力プリセットの下書きに残ります。変更したまま別の出力プリセットを選ぶと、今の変更が失われることを確認する画面が出ます。残したい変更は、切り替える前に<span class="manual-button-sample">［上書き］</span>または<span class="manual-button-sample">［別名保存］</span>してください。パーツプリセットとは下書きの保持方法が異なります。</p>
+					</div>
+					<p><span class="manual-button-sample">［現在の出力設定を書き出す］</span>で作ったJSONを別サイズのキャラクターへ読む場合、メニューの<span class="manual-button-sample">［出力設定の読込方法］</span>でトリミングをピクセル基準か画像比率基準か選べます。初期はピクセル基準です。画像比率基準は切り抜き位置を元画像の比率に合わせるもので、出力サイズの数値を同じ割合で変える設定ではありません。</p>
+				</section>
+				<section id="filenames" class="manual-section" aria-labelledby="filenames-title">
+					<h3 id="filenames-title" class="manual-section-title">保存するファイル名を決める</h3>
+					<p>メインバーの<span class="manual-button-sample">［PNG保存］</span>右の矢印から<span class="manual-button-sample">［命名規則を指定して保存…］</span>を開きます（ChromeではCtrl+Shift+Sでも開けます）。EdgeのCtrl+Shift+Sはブラウザーのスクリーンショット機能のため、メニューから開いてください。ここで、ファイル名の作り方と画像の保存方法を設定します。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li><span class="manual-button-sample">［直接入力］</span>または<span class="manual-button-sample">［項目で作成］</span>を選び、変数と文字を組み合わせます。変数は<span class="manual-button-sample">［変数を挿入］</span>から選べます。</li>
+						<li>完成名プレビューで、保存するときの名前を確かめます。警告やエラーが出たら、命名規則やパーツ名の表記を見直します。拡張子の.pngは自動で付きます。</li>
+						<li>必要に応じて、&lt;parts&gt;の表記、画像の保存方法、名前の前後にある半角スペースを残すかどうかを決めます。</li>
+						<li>命名規則を今回の保存だけに使うなら<span class="manual-button-sample">［この命名規則でPNG保存］</span>を押します。次回以降のメイン<span class="manual-button-sample">［PNG保存］</span>にも使うなら<span class="manual-button-sample">［設定を反映］</span>を押します。</li>
+					</ol>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>編集画面の操作の違い</caption>
+							<thead><tr><th scope="col">操作</th><th scope="col">結果</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">この命名規則でPNG保存</th><td>編集中の内容でその回のPNGを保存します。反映前でも利用できます。</td></tr>
+								<tr><th scope="row">設定を反映</th><td>メイン画面のPNG保存に使う命名設定を更新します。</td></tr>
+								<tr><th scope="row">閉じる</th><td>編集途中の内容を残して画面を閉じます。反映済みの設定を更新する操作ではありません。</td></tr>
+								<tr><th scope="row">編集内容を破棄</th><td>編集を取り消し、反映済みの設定へ戻します。</td></tr>
+								<tr><th scope="row">履歴に追加</th><td>規則を履歴に登録します。命名設定の反映とは別です。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<h4>最初の規則と例</h4>
+					<div class="manual-example manual-example-filename">
+					<div class="manual-example-source"><p class="manual-example-label">命名規則の記入例</p>
+					<pre class="manual-code"><code>&lt;characterName&gt;-&lt;partsPreset&gt;-&lt;outputPreset&gt;</code></pre></div>
+					<div class="manual-example-result"><p class="manual-example-label">保存されるファイル名の例</p>
+					<p class="manual-filename-sample"><code class="manual-file">サンプル-標準-原寸.png</code></p></div>
+					</div>
+					<p>キャラクター名が「サンプル」、プリセットが「標準」「原寸」なら、<code class="manual-file">サンプル-標準-原寸.png</code>のようになります。これは記入例で、正式サンプルの名称ではありません。変更中のプリセット名には<code>~edit</code>が付きます。</p>
+					<div class="manual-callout manual-callout--tip">
+						<h5 class="manual-callout-title">ヒント：日時や番号を名前に加えられます</h5>
+						<p>同じ組み合わせを何度も保存する場合は、日時や番号を入れる方法もあります。例えば<code>&lt;characterName&gt;-&lt;date&gt;-&lt;time&gt;</code>です。この例では、同じ秒に保存すると同じ名前になる場合があります。</p>
+					</div>
+					<h4>&lt;parts&gt;を使う</h4>
+					<p>右側のレイヤーの&lt;parts&gt;チェックを入れたものだけを、名前に含めます。初期状態では全てオフです。このチェックは画像の表示・非表示を変えるものではありません。ロック中は変更できません。</p>
+					<p>レイヤー名とパーツ名をどの順番で並べるか、レイヤーを名前とIDのどちらで表すかなどを選べます。番号、カッコ、区切り文字も変更できます。「なし」を指定したレイヤーの表記を変えたり、レイヤー情報ごと省いたりできます。多くのレイヤーを対象にすると名前が長くなるので、完成名を確認してください。</p>
+					<h4>履歴と設定JSON</h4>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：履歴は規則を残すもので、表記設定一式の保存ではありません</h5>
+						<p>履歴から規則を選ぶと、編集欄へ読み込まれます。残しておきたい規則はピン止めできます。履歴に残るのは規則そのもので、当時のパーツ名表記の設定一式ではありません。</p>
+					</div>
+					<p>履歴欄の<span class="manual-button-sample">［書き出し］</span>では編集中または反映済みの命名設定を選べます。<span class="manual-button-sample">［読み込み］</span>では<span class="manual-button-sample">［規則を読み込む］</span>か<span class="manual-button-sample">［履歴のみ追加］</span>を選びます。読み込んだ規則を以後のメインPNG保存に使うときは、内容を確認して<span class="manual-button-sample">［設定を反映］</span>します。命名専用JSONには、キャラクター別の&lt;parts&gt;チェックや画像の保存方法を含みません。</p>
+					<h4 id="png-save-method">保存方法と名前の注意</h4>
+					<p><span class="manual-button-sample">［PNG保存］</span>右の矢印から<span class="manual-button-sample">［命名規則を指定して保存…］</span>を開きます。「画像の保存方法」欄で<span class="manual-button-sample">［名前を付けて保存］</span>を選ぶと、PNGを保存するときに保存先を指定できます。保存方法は選んだ時点で変わります。命名規則も編集した場合は、以後のメイン画面の保存に使うために<span class="manual-button-sample">［設定を反映］</span>を押します。</p>
+					<p><span class="manual-button-sample">［ブラウザ標準のダウンロード］</span>はブラウザー経由で保存し、<span class="manual-button-sample">［名前を付けて保存］</span>は保存先ダイアログを使います。この個別指定は、メインメニューの共通ダウンロード設定より優先します。前後の半角スペースは初期設定では残しますが、保存先によって扱いが変わる場合があります。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：完成名と保存先の制約を確認してください</h5>
+						<p>使えない文字や名前の長さでエラーが出たら、命名規則を直してください。アプリでは拡張子を含めて255まで使え、200を超えると警告が出ます。絵文字などは、見た目の1文字と数え方が異なることがあります。名前が短くても、保存先までのパスやブラウザーの制約で保存できない場合があります。</p>
+					</div>
+					<p>変数の一覧と番号の性質は<a href="#filename-variables">命名変数と表記の一覧</a>を参照してください。</p>
+				</section>
+				<section id="batch-export" class="manual-section" aria-labelledby="batch-export-title">
+					<h3 id="batch-export-title" class="manual-section-title">組み合わせをまとめて保存する</h3>
+					<p><span class="manual-button-sample">［PNG保存］</span>右の矢印から<span class="manual-button-sample">［パーツ組み合わせを一括保存…］</span>を開きます（Ctrl+Shift+Alt+Sでも開けます）。今のキャラクターからパーツの組み合わせをまとめて作り、保存したい画像だけを選べます。</p>
+					<h4>1．組み合わせと保存候補を選ぶ</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>「組み合わせ・命名」タブで、組み合わせるレイヤーにチェックを入れます。対象外のレイヤーは、通常画面で選ばれているパーツに固定します。</li>
+						<li>チェックしたレイヤーを開き、候補に入れたいパーツを選びます。パーツを選び直したときは、次の手順で候補を作り直してください。</li>
+						<li><span class="manual-button-sample">［一覧を更新］</span>を押して保存候補を作ります。対象やパーツを変えて更新すると、保存候補のチェックは解除されます。</li>
+						<li>保存したい候補にチェックを入れます。最初は全て未選択です。見出しのチェックは現在のページだけ、<span class="manual-button-sample">［全候補を選択］</span><span class="manual-button-sample">［全候補を解除］</span>は全ページが対象です。</li>
+						<li>候補一覧で、保存する画像とファイル名を見比べます。規則だけの変更は候補名へ自動で反映されます。</li>
+					</ol>
+					<div class="manual-callout manual-callout--tip">
+						<h5 class="manual-callout-title">ヒント：複数ページの候補をまとめて選べます</h5>
+						<p>保存候補の「保存数」は全ページの選択件数、「表示数」は1ページの件数です。パーツや候補のチェックは、押したままドラッグしてまとめて切り替えることもできます。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：候補は最大10,000件まで作れます</h5>
+						<p>1,000件まではそのまま候補を作れます。1,001～10,000件は、警告が出てから作成に進めます。10,000件を超えたら、対象のレイヤーやパーツを減らしてください。</p>
+					</div>
+					<h4>2．保存先を決めて出力する</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>「保存先・出力」タブへ切り替え、<span class="manual-button-sample">［ブラウザダウンロード］</span>または<span class="manual-button-sample">［フォルダを選択して保存］</span>を選びます。フォルダー保存の場合は<span class="manual-button-sample">［保存先フォルダを選択］</span>で許可します。</li>
+						<li>使用する出力設定を確認します。<span class="manual-button-sample">［現在の出力設定］</span>は画面を開いた時点の内容です。通常画面の変更を取り直すときは<span class="manual-button-sample">［現在の設定を取り込み直す］</span>を使います。保存済みの出力プリセットを選ぶこともできます。</li>
+						<li>保存数と名前を確認して<span class="manual-button-sample">［一括出力を開始］</span>を押します。開始できない場合は、ボタン下の案内に沿って候補・名前・保存先を見直します。途中で<span class="manual-button-sample">［中断］</span>を押すと、処理中の1枚を終えて停止します。</li>
+						<li>処理が終わったら、失敗した件数と処理できなかった件数を画面で確かめます。フォルダーに保存した場合は保存先を、ブラウザーからダウンロードした場合はダウンロード一覧と保存先を開きます。選んだ候補のPNGがそろい、組み合わせとサイズが意図したとおりか確かめてください。</li>
+					</ol>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：一括保存の規則と番号は通常PNGとは別です</h5>
+						<p>初期命名規則は<code>&lt;characterName&gt;-&lt;batchIndex&gt;(&lt;combinationIndex&gt;)-&lt;outputPreset&gt;</code>です。一括保存専用の規則で、通常PNGとは別に記憶します。&lt;batchIndex&gt;は今回の候補番号、&lt;combinationIndex&gt;はキャラクター全体の組み合わせ番号です。</p>
+					</div>
+					<h4>通常画面のチェックとロック</h4>
+					<p>レイヤー一覧のメニューで<span class="manual-button-sample">［通常画面から読み込む］</span>を使うと、通常画面の&lt;parts&gt;対象を取り込めます。<span class="manual-button-sample">［通常画面へ反映］</span>は、ロックされていないレイヤーのチェックだけを通常画面へ反映します。</p>
+					<p>一括保存画面にも鍵の表示が出ます。この画面では、ロック中のレイヤーでも今回の候補に入れるかどうかを変えたり、別のパーツを選んだりできます。PNGを保存しても、通常画面で選んだパーツはそのままです。</p>
+					<h4>同名ファイル・エラー・中断</h4>
+					<p>フォルダー保存で同名ファイルがある場合は、<span class="manual-button-sample">［全て上書き］</span><span class="manual-button-sample">［全て別名で保存］</span><span class="manual-button-sample">［中断］</span>から選びます。別名では変更後の名前を確認して<span class="manual-button-sample">［この名前で保存を開始］</span>を押します。候補同士の重複には<code>~dup001</code>、既存ファイルとの別名保存には<code>~copy001</code>などを付けます。</p>
+					<p>エラーになった候補は<span class="manual-button-sample">［このファイルをスキップして継続］</span>か<span class="manual-button-sample">［中断］</span>を選べます。進捗と、失敗・未処理の件数を確認してください。ブラウザーダウンロードでは複数ダウンロードの許可が必要な場合があり、通知件数は保存要求を送った数です。ダウンロード要求は、保存完了を確認したものではありません。</p>
+					<h4>今回の設定を次回にも使う</h4>
+					<p>今回の命名規則・パーツ名の表記・保存方法を次回も使うには、<span class="manual-button-sample">［設定を反映］</span>を押します。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：閉じる操作や出力の成功では設定を確定しません</h5>
+						<p>反映前の内容でも今回のプレビューやPNG保存はできます。<span class="manual-button-sample">［閉じる］</span>や出力の成功だけでは、これらの設定は確定しません。組み合わせるレイヤーと保存候補のチェックは、次に画面を開いたときには引き継がれません。</p>
+					</div>
+				</section>
+			</section>
+			<section id="editor" class="manual-part" aria-labelledby="editor-title">
+				<h2 id="editor-title" class="manual-part-title">4．Editorでキャラクターを編集する</h2>
+				<section id="layer-settings" class="manual-section" aria-labelledby="layer-settings-title">
+					<h3 id="layer-settings-title" class="manual-section-title">名前・キャンバス・レイヤーを設定する</h3>
+					<p>左側の「フォルダ」一覧で、編集したいキャラクターを選びます。名前やキャンバスの大きさ、レイヤーを変えたら、<code class="manual-file">config.json</code>へ保存し、Viewerで読み直します。</p>
+					<h4>キャラクター名とキャンバス</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>左側の「キャラクター名」欄に名前を入力したら、欄の外をクリックして確定します。</li>
+						<li>キャンバスの「幅」「高」欄に画像の寸法を入力します。2つの入力欄の外をクリックすると、幅と高さが確定します。エラーが出たら、画面の説明に沿って数値を直してください。</li>
+						<li>合成プレビューで、必要な範囲がキャンバスに収まっているか確かめます。まだ画像を登録していない場合は、登録後に確認します。</li>
+					</ol>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：自動取得は最大面積の画像を基準にします</h5>
+						<p><span class="manual-button-sample">［自動取得］</span>を押すと、登録した画像のうち、読み込める画像で最も面積が大きい1枚の幅と高さが入ります。</p>
+					</div>
+					<p>キャンバスの大きさは、パーツを追加したり選び直したりしても変わりません。画像よりキャンバスが小さいと外側が切れるため、必要な範囲を確認してください。</p>
+					<h4>レイヤーを作る・並べる</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>右の<span class="manual-button-sample">［レイヤーを追加］</span>を押します。今選んでいるレイヤーの上に、新しいレイヤーが加わります。</li>
+						<li>「表示名」欄と「ID」欄を確認し、必要なら変更します。新しいレイヤーには、表示名とIDの両方で空いている最小の番号が入ります。例えば「レイヤー1」と「layer1」です。</li>
+						<li>ID欄の右のテンプレートボタンを押すと、表示名とIDをセットで選べます。入力欄の補完から選ぶか、自由入力することもできます。</li>
+						<li>新しいレイヤーには、<span class="manual-button-sample">［＋画像を追加］</span>から使用する画像を登録します。詳しい操作と、追加方法を選ぶ画面が出た場合の説明は、<a href="#image-references">画像を追加し、参照先を管理する</a>を参照してください。</li>
+						<li>画像を登録したら、「初期」欄で最初に表示するパーツを選びます。画像を表示しない選択肢も使う場合は<span class="manual-button-sample">［「なし」を許可］</span>をオンにします。レイヤーだけを先に作る場合は、画像追加後に初期パーツを指定します。</li>
+						<li><span class="manual-button-sample">［前面へ移動］</span><span class="manual-button-sample">［背面へ移動］</span>、またはカードや右リストのドラッグで重なり順を調整します。画面の上に並ぶレイヤーほど前面です。</li>
+					</ol>
+					<p>同じキャラクターの中では、レイヤーごとに異なるIDを付けます。プリセットなどは、どのレイヤーかをIDで見分けます。後からIDを変えるときは、保存した組み合わせや、ファイル名に使うレイヤーへの影響を確かめてください。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：自動採番は空いている半角の番号を使います</h5>
+						<p>削除した番号は新しいレイヤーで再利用します。全角数字とは別扱いなので、レイヤー２があっても半角のレイヤー2を作る場合があります。既存の名前は自動で振り直しません。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：レイヤーの削除は確認なしで実行します</h5>
+						<p><span class="manual-button-sample">［レイヤーを削除］</span>は確認画面なしで実行します。登録先の画像ファイルは残ります。</p>
+					</div>
+				</section>
+				<section id="image-references" class="manual-section" aria-labelledby="image-references-title">
+					<h3 id="image-references-title" class="manual-section-title">画像を追加し、参照先を管理する</h3>
+					<h4>画像やフォルダーから追加する</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>レイヤー内の<span class="manual-button-sample">［＋画像を追加］</span>でPNG／WebPを選びます。画像ファイルやフォルダーをパーツ一覧へドロップすることもできます。</li>
+						<li>選んだ画像がすべて、同じ名前・同じ内容でキャラクターフォルダーにそろっていれば、そこにある画像を使います。「画像をパーツへ追加」画面が出たときは、下の表を見ながら、画像ごとに追加方法を選びます。</li>
+						<li>フォルダーから追加するときは、中のサブフォルダーも含めるか、どの階層をどの名前のフォルダーへコピーするかを確かめます。絞り込みや、表示中の画像にまとめて方法を指定する操作を使うときは、どの画像が対象かも確認します。</li>
+						<li>追加方法を選ぶ画面を使った場合は<span class="manual-button-sample">［選択した画像を追加］</span>を押します。レイヤーのパーツ一覧に画像が登録されたことを確かめ、必要なら初期パーツを変更して設定を保存します。</li>
+					</ol>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>コピーと参照の違い</caption>
+							<thead><tr><th scope="col">追加方法</th><th scope="col">実ファイルの扱い</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">コピーして追加</th><td>選んだ画像をキャラクター側へコピーして登録します。フォルダ選択モードで書き込み権限が必要です。</td></tr>
+								<tr><th scope="row">相対参照・既存画像を使う</th><td>プロジェクト内の画像を、その場所のまま使います。元の画像を動かしたり削除したりすると、参照できなくなります。</td></tr>
+								<tr><th scope="row">他キャラの画像</th><td>同じプロジェクトの別キャラクターに保存済みの<code class="manual-file">config.json</code>で登録された画像を参照します。画像自体やレイヤー設定をコピーする操作ではありません。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：一時プレビューだけでは配置済みと判断できません</h5>
+						<p>コピー先に同名の画像がある場合は、既存の画像を使うか、別名でコピーするかなどを確認します。一時プレビューが見えていても、その画像が指定先へ配置済みとは限りません。登録後に実際の参照先を確認してください。</p>
+					</div>
+					<div class="manual-table-wrap"><table class="manual-table"><caption>画像の追加方法の選び方</caption><thead><tr><th scope="col">選択肢</th><th scope="col">選ぶ場面</th></tr></thead><tbody>
+					<tr><th scope="row">既存画像を使う</th><td>現在のキャラクター側に、同じデータの画像があると確認できたとき。すでに配置した画像を、そのまま登録します。</td></tr>
+					<tr><th scope="row">相対参照で追加</th><td>同じプロジェクトの別の場所に、同じデータの画像が確認できたとき。その画像を動かさず参照します。</td></tr>
+					<tr><th scope="row">コピーして追加</th><td>コピー先に画像がなく、キャラクター側へ実ファイルを置きたいとき。</td></tr>
+					<tr><th scope="row">別名でコピーして追加</th><td>コピー先に同名の別画像があり、元の画像も残したいとき。</td></tr>
+					<tr><th scope="row">追加しない</th><td>その画像を今回登録しないとき。</td></tr>
+					</tbody></table>
+					</div>
+					<p>すでに同じ画像があるか、今のモードでファイルを書き込めるかによって、選べる追加方法が変わります。画像が見つかった場所と、同じ名前のファイルの中身を確かめてから決めてください。</p>
+					<h4>参照先・順番を変更する</h4>
+					<p><span class="manual-button-sample">［＋他キャラの画像］</span>から参照元と画像を選び、<span class="manual-button-sample">［選択した画像を追加］</span>を押せます。既存パーツの<span class="manual-button-sample">［参照先を変更］</span>では、登録済み画像から選ぶか「相対パス（直接指定）」欄へ入力し、<span class="manual-button-sample">［参照先を変更］</span>で確定します。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：画像の参照先はプロジェクト内の相対パスです</h5>
+						<p>画像の相対パスは、キャラクターフォルダーと<code class="manual-file">config.json</code>のimagePathを基準に書きます。imagePathが空なら、キャラクターフォルダーからたどります。<code class="manual-file">../shared/背景.png</code>など同じプロジェクト内の共有画像は参照できますが、外のフォルダーは参照できません。</p>
+					</div>
+					<p>パーツは<span class="manual-button-sample">［左へ移動］</span><span class="manual-button-sample">［右へ移動］</span>やドラッグで並べ替えられます。別レイヤーへ移す場合もドラッグできます。<span class="manual-button-sample">［パーツを削除］</span>は登録一覧から外す操作です。</p>
+					<h4>画像のリンクを確認する</h4>
+					<p>右リストの<span class="manual-button-sample">［全画像のリンクを確認］</span>を押すと、登録した画像をすべて確認できます。リンクが切れている、または確認できないと表示されたら、設定で指定した参照先と、実際に画像を置いた場所を見比べてください。<code class="manual-file">config.json</code>保存時に、全画像のリンク確認が自動で行われるわけではありません。</p>
+					<p>画像ファイルを手動で整理する前に、ほかのレイヤーやキャラクターからの参照も確認してください。</p>
+				</section>
+				<section id="save-character" class="manual-section" aria-labelledby="save-character-title">
+					<h3 id="save-character-title" class="manual-section-title">編集を保存し、Viewerで確認する</h3>
+					<p>キャラクター名の横の<code>*</code>は、<code class="manual-file">config.json</code>へまだ書き込んでいない変更がある印です。ブラウザーに下書きが残っている場合も、ファイルに残すには次の手順で保存します。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li>保存するキャラクターを選び、名前・キャンバス・レイヤー・初期選択が意図した内容か確かめます。必要に応じて<span class="manual-button-sample">［全画像のリンクを確認］</span>を実行します。</li>
+						<li>フォルダ選択モードでは<span class="manual-button-sample">［設定を上書き保存］</span>を押します。<code class="manual-file">config.json</code>未作成なら<span class="manual-button-sample">［設定を作成して保存］</span>になります。Ctrl+Sでも保存できます。</li>
+						<li>名前・ID・最初に表示するパーツなどについてエラーが出たら、画面の案内に従って直します。書き込みの許可を求められたり、外部で変更されたと表示されたりしたら、対象のフォルダーやファイルを確かめます。</li>
+						<li>保存通知と保存先の<code class="manual-file">config.json</code>を確かめます。Viewerを開き、<span class="manual-button-sample">［キャラクターを再読み込み］</span>で最新の設定と画像を読み直します。</li>
+					</ol>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>設定を保存する方法</caption>
+							<thead><tr><th scope="col">操作</th><th scope="col">保存先・注意</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">設定を上書き保存／設定を作成して保存</th><td>現在のキャラクターフォルダーの<code class="manual-file">config.json</code>へ直接保存します。共通ダウンロード設定の対象外です。</td></tr>
+								<tr><th scope="row">名前を付けて保存</th><td>保存ボタン右のメニュー、またはCtrl+Shift+Sから使います。別の保存先へ書き出せます。共通ダウンロード設定がオンの場合はブラウザーダウンロードになります。</td></tr>
+								<tr><th scope="row">設定を書き出す（同梱モード）</th><td><code class="manual-file">config.json</code>を外部へ書き出します。必要なキャラクターフォルダーへ、正しいファイル名で手動配置してください。</td></tr>
+								<tr><th scope="row">設定ファイルを開く</th><td>選んだJSONの内容を編集中の設定へ読み込みます。開いたファイルへ保存先が自動で切り替わる操作ではありません。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>直接保存では、読み込み後に<code class="manual-file">config.json</code>が外部で変更・作成・削除されていないかを確認します。警告が出たら、変更内容を確認してから続けます。同じキャラクターを複数のウィンドウで同時編集する場合も、保存の競合に注意してください。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：名前を付けて保存では既存ファイルを先に退避してください</h4>
+						<p><span class="manual-button-sample">［名前を付けて保存］</span>は、現在のキャラクターフォルダーへ直接保存する経路とは保護の範囲が異なります。残しておきたいファイルに上書きする場合は、先にコピーを作ってください。ファイルを選んだあとで失敗したり、キャンセルしたりすると、0KBや書き込み途中のファイルが残ることがあります。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：書き出しと編集対象への配置確認は別です</h4>
+						<p>別の場所に書き出すと、編集中のキャラクターの<code class="manual-file">config.json</code>として置けたかをアプリが確かめられず、下書きや未保存の印が残ることがあります。保存先とファイル名を確かめて、キャラクターフォルダーに置いたあと、Viewerで読み直してください。「書き込みは完了しましたが」という通知が出た場合は、<a href="#config-write-followup">書き込み後の処理に失敗したときの説明</a>を確認してください。</p>
+					</div>
+					<h4>下書き・取り消し・読み直し</h4>
+					<p>Editorは編集内容をブラウザーに自動で下書きし、キャラクターを切り替えたときなどに読み戻します。配置前の画像は、一時プレビューに出ていても下書きから戻せないことがあります。元の画像はファイルとして残しておいてください。<span class="manual-button-sample">［元に戻す］</span><span class="manual-button-sample">［やり直す］</span>は、編集中のキャラクター設定の変更に使えます。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：設定を読み込むと履歴がリセットされます</h5>
+						<p><span class="manual-button-sample">［初期状態に戻す］</span>は現在のフォルダーの<code class="manual-file">config.json</code>を読み直します。<span class="manual-button-sample">［設定ファイルを開く］</span>は選んだJSONの内容で編集中の設定を置き換えます。読み込みに成功すると、そのキャラクターの取り消し・やり直し履歴もリセットされます。必要な変更は先に保存してください。</p>
+					</div>
+					<p><span class="manual-button-sample">［編集内容を空にする］</span>は設定を空にして作り直します。元の画像ファイルは残ります。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：必要な変更をファイルへ保存するまでは画面を閉じないでください</h5>
+						<p>下書きの保存に失敗した状態でキャラクターやプロジェクトを切り替える、または<span class="manual-button-sample">［プロジェクトを閉じる］</span>を押すと、追加の確認が出ます。継続すると未保存の変更を復元できない可能性があります。必要な変更を<code class="manual-file">config.json</code>へ保存できるまでは、画面を閉じないでください。直接保存できない場合は、上の「設定を保存する方法」の表から別の場所への書き出しを試し、保存先のファイルを確認します。ブラウザーのタブを閉じるときは、この確認が表示されない場合があります。</p>
+					</div>
+				</section>
+			</section>
+			<section id="storage-and-distribution" class="manual-part" aria-labelledby="storage-and-distribution-title">
+				<h2 id="storage-and-distribution-title" class="manual-part-title">5．作業を残す・移す・配布する</h2>
+				<section id="storage" class="manual-section" aria-labelledby="storage-title">
+					<h3 id="storage-title" class="manual-section-title">保存される場所と内容を知る</h3>
+					<p>持ち出したいものがどこに保存されるか、下の表で確かめてください。PNG、キャラクターの設定、プリセットでは、保存される場所が違います。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>保存する内容と場所</caption>
+							<thead><tr><th scope="col">内容</th><th scope="col">主な保存場所</th><th scope="col">持ち出す方法</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">元画像・<code class="manual-file">config.json</code>・登録一覧・テキスト設定</th><td>プロジェクトフォルダー内の実ファイル</td><td>共通画像や別キャラクターへの参照も含めて、プロジェクトフォルダー一式をコピーします。</td></tr>
+								<tr><th scope="row">保存したPNG</th><td>選んだ保存先、またはブラウザーのダウンロード先</td><td>必要なPNGをコピーします。PNGだけでは編集用の設定や元画像は戻せません。</td></tr>
+								<tr><th scope="row">名前付きパーツプリセット・出力プリセット</th><td>ブラウザー内</td><td>Viewerの<span class="manual-button-sample">［設定を書き出す］</span>からJSONへ書き出します。</td></tr>
+								<tr><th scope="row">命名規則・履歴・キャラクター別の対象レイヤー</th><td>ブラウザー内</td><td>プロジェクト設定バックアップなどを使います。命名規則専用JSONにはキャラクター別の対象チェックを含みません。</td></tr>
+								<tr><th scope="row">Editorの下書き、Viewerの未保存・未反映の変更</th><td>ブラウザー内の作業データ</td><td>先に<code class="manual-file">config.json</code>やプリセットへ保存・反映します。現在のパーツ選択・出力設定は専用のJSONへ書き出せます。</td></tr>
+								<tr><th scope="row">ロック・表示・保存方法・フォルダー権限など</th><td>ブラウザー内など</td><td>プロジェクト設定バックアップでは丸ごと移りません。必要な項目は移行先で設定し直します。</td></tr>
+								<tr><th scope="row">Undo／Redoの履歴</th><td>開いているアプリの作業状態</td><td>バックアップJSONからの復元対象ではありません。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：フォルダーのコピーと設定JSONは両方必要です</h4>
+						<p>画像やキャラクターの設定は、プロジェクトフォルダーごとコピーします。ブラウザーに保存したプリセットなどは、設定JSONに書き出します。そのJSONに元画像や<code class="manual-file">config.json</code>は含まれません。下書きの残し方は次の節で確認してください。</p>
+					</div>
+					<p>同じWindowsユーザーでバッチ起動するViewerとEditorは、同じブラウザーの専用プロファイルを使います。ChromeとEdge、通常プロファイルと専用プロファイルの間では、設定は自動共有されません。保存先の詳細は<a href="#startup-modes">起動方法の比較</a>を参照してください。</p>
+				</section>
+				<section id="backup-and-recovery" class="manual-section" aria-labelledby="backup-and-recovery-title">
+					<h3 id="backup-and-recovery-title" class="manual-section-title">バックアップ・復旧・別環境への持ち出し</h3>
+					<p>別の環境でも同じキャラクターや設定を使えるように、プロジェクトフォルダーのコピーと、ブラウザーに保存した設定のJSONを用意します。</p>
+					<h4>バックアップを作る</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>Editorの必要な編集を<code class="manual-file">config.json</code>へ保存します。Viewerでは残したい組み合わせ・出力設定を名前付きプリセットへ保存し、命名規則は必要なら<span class="manual-button-sample">［設定を反映］</span>します。</li>
+						<li>Viewerの<span class="manual-button-sample">［設定を書き出す］</span>から<span class="manual-button-sample">［プロジェクト設定をバックアップとして書き出す］</span>を選び、JSONを保存します。書き出し前に下書きの案内が出た場合は、保存済みの内容だけを書き出してよいか確認します。</li>
+						<li>ViewerとEditorの編集を終えたら、プロジェクトフォルダーを丸ごと別の場所にコピーします。ほかのキャラクターや共通フォルダーの画像も一緒に残します。</li>
+						<li>コピー先とJSONの保存先を開き、書き出したJSON、元画像、<code class="manual-file">config.json</code>がそろっているか確かめます。更新前のバックアップは、元のファイルを上書きしない場所に用意すると戻しやすくなります。</li>
+					</ol>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>プロジェクト設定バックアップの範囲</caption>
+							<thead><tr><th scope="col">含むもの</th><th scope="col">含まないもの</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">保存済みの名前付きパーツプリセット、出力プリセット</th><td>画像、<code class="manual-file">config.json</code>、<code class="manual-file">character-folders.txt</code>などの実ファイル</td></tr>
+								<tr><th scope="row">反映済みの命名規則・表記設定・履歴</th><td>未反映の命名編集、プリセットの未保存下書き、Editorの下書き</td></tr>
+								<tr><th scope="row">キャラクター別の命名対象レイヤー</th><td>バッチ専用の命名設定・履歴・保存方式、ロック、Undo履歴、表示設定、フォルダー権限、保存先の記憶</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<h4>バックアップから戻す</h4>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：置換前の退避と途中反映の確認が必要です</h5>
+						<p>置き換えたプリセットや命名規則は、取り消し・やり直しで復元できません。置換する前に、今使っている設定のうち残したいものを別のJSONへ書き出します。読み込みが途中で止まったら、通知の「停止した処理」「反映済み」と、実際の設定を確認してください。止まった処理でも一部の変更が残ることがあります。同じJSONを追加し直すと、先に入ったプリセットが重複する場合があるので、再試行は確認してから行います。</p>
+					</div>
+					<ol class="manual-steps manual-steps--framed">
+						<li>バックアップのプロジェクトフォルダーを、使いたい場所へ丸ごとコピーします。中のフォルダーの並びとキャラクターフォルダー名はそのままにします。</li>
+						<li>使いたいブラウザー・起動方法でViewerを開き、復元したプロジェクトを開きます。</li>
+						<li><span class="manual-button-sample">［設定ファイルを開く］</span>から、退避したプロジェクト設定バックアップJSONを選びます。互換性キーが異なる、または未設定の場合は、対象のプロジェクトを確認して続行します。</li>
+						<li><span class="manual-button-sample">［追加］</span>または<span class="manual-button-sample">［置換］</span>を選びます。現在ある設定を残して取り込みたい場合は追加、バックアップの内容へ戻したい場合は置換を検討し、画面の対象件数を確認します。</li>
+						<li>キャラクターを切り替えて、画像が表示されるか確かめます。取り込んだパーツプリセット、出力プリセット、命名規則も、一覧や設定を開いて確認します。表示、保存方法、ロックなどは必要に応じて設定し直してください。</li>
+					</ol>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：追加と置換で書き換える範囲が異なります</h5>
+						<p><span class="manual-button-sample">［追加］</span>はプリセットと履歴を追加し、命名対象はまだ設定のないキャラクターにだけ追加します。反映済みの命名規則そのものは置き換えません。<span class="manual-button-sample">［置換］</span>は対象のプリセット、命名規則・履歴、一致するキャラクターの命名対象を置き換えます。フォルダー名が一致しないキャラクターの設定は適用できません。</p>
+					</div>
+					<h4>一部の設定だけ持ち出す</h4>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>Viewerの書き出しメニュー</caption>
+							<thead><tr><th scope="col">項目</th><th scope="col">持ち出せる内容</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">現在のパーツ選択を書き出す</th><td>現在の組み合わせ。名前付きプリセットやロック、命名対象チェックをまとめて保存する操作ではありません。</td></tr>
+								<tr><th scope="row">選択中のパーツプリセットを書き出す／パーツプリセットパックを書き出す</th><td>保存済みの1件／現在のキャラクターの名前付きプリセット一式。パーツ選択と&lt;parts&gt;対象を含みます。</td></tr>
+								<tr><th scope="row">現在の出力設定を書き出す</th><td>現在の保存サイズとトリミング。</td></tr>
+								<tr><th scope="row">選択中の出力プリセットを書き出す／出力プリセットパックを書き出す</th><td>保存済みの1件／プロジェクト内の出力プリセット一式。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p><span class="manual-button-sample">［設定ファイルを開く］</span>で、書き出したJSONを読み込みます。読み込んだパーツの組み合わせや出力設定を、あとで名前を選んで呼び出したいときは、プリセットとして保存してください。</p>
+				</section>
+				<section id="bundled-distribution" class="manual-section" aria-labelledby="bundled-distribution-title">
+					<h3 id="bundled-distribution-title" class="manual-section-title">Viewerを同梱してキャラクターを配布する</h3>
+					<p>キャラクターにViewerを添えて配布すると、受け取った人は、フォルダーを選ばずにパーツを切り替えたりPNGを保存したりできます。ここでは、配布版のsabunPepperで作ったプロジェクトをコピーし、配布に使う一式を用意します。</p>
+					<p>元のプロジェクトは編集用に残します。一覧を書き換えるときも、モードを切り替えるときも、ファイルを削除するときも、配布用のコピーで行ってください。</p>
+					<div id="tool-folders" class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：キャラクターのデータを置く場所</h4>
+						<p>自分のキャラクター画像や設定は、キャラクター用のフォルダーに保存します。このフォルダーは、ツールとマニュアル用の<code class="manual-folder">viewer</code>・<code class="manual-folder">editor</code>・<code class="manual-folder">common</code>・<code class="manual-folder">manual</code>と同じ階層に作ります。</p>
+						<p>既にこの4つの中へキャラクター画像や設定を保存している場合は、次の「2．コピー先のデータを整え、同梱モードにする」で配置と参照先を見直します。ファイルの移動に合わせて、<a href="#image-references">Editorで画像の参照先を変更</a>し、設定も保存します。</p>
+					</div>
+					<h4>1．編集内容を保存し、プロジェクト全体をコピーする</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>配布する各キャラクターの編集をEditorで保存します。キャラクターフォルダーの<code class="manual-file">config.json</code>へ反映できたことを確かめます。別の場所へ書き出した場合は、<a href="#save-character">設定の保存手順</a>に沿って配置します。</li>
+						<li>Viewerで各キャラクターの画像とパーツを確認したら、ViewerとEditorを閉じます。</li>
+						<li><code class="manual-file">character-folders.txt</code>があるプロジェクトのルートフォルダーを、別の場所へフォルダーごとコピーします。例えば、編集用を<code class="manual-folder">わたしのキャラクター</code>、コピー先を<code class="manual-folder">わたしのキャラクター_配布用</code>として区別します。既存の配布物へ上書きせず、新しいコピーを作ります。</li>
+					</ol>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：ブラウザー内の設定はコピーされません</h4>
+						<p>フォルダーをコピーしても、ブラウザー内のプリセット・下書き・ロックなどは移りません。同梱モードへ切り替えた場合も保存領域が変わります。受け取った人へ渡したいプリセットなどがあれば、<a href="#backup-and-recovery">対応する設定JSONへ書き出す方法</a>と、その読み込み手順を別途案内します。</p>
+					</div>
+					<h4>2．コピー先のデータを整え、同梱モードにする</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>コピー先の<code class="manual-file">character-folders.txt</code>を開き、Viewerの一覧に表示するキャラクターフォルダーだけを記載して保存します。<a href="#text-settings">設定用テキストの書式</a>も参照してください。一覧から行を外しても、フォルダーや画像自体は削除されません。</li>
+						<li>キャラクターや共有画像のフォルダーは、基本的にコピーしたときの位置関係を保ちます。一覧から外したキャラクターの画像でも、配布するキャラクターが使っているものは残してください。</li>
+						<li>コピー先が既に同梱モードの場合は、ViewerとEditorを閉じた状態で、コピー先の<code class="manual-file">動作モード切り替え.bat</code>を実行します。<code>Next mode: Folder selection</code>を確認して<code>Y</code>を選びます。フォルダ選択モードの場合、この切り替えは不要です。
+							<p>コピー先の<code class="manual-file">エディター起動用.bat</code>を実行し、<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>から配布用コピーのルートを選びます。</p>
+						</li>
+						<li>配布するキャラクターが、どの画像を使っているか確かめます。必要か分からない画像は、確認が済むまで残します。配布しない画像を参照していたら、コピー先のEditorで、配布する画像へ<a href="#image-references">参照先を変更</a>します。ツール用の4フォルダー内に自分のデータがある場合も、この段階でキャラクター用フォルダーへ配置し、参照先を合わせます。</li>
+						<li>配布する各キャラクターで<span class="manual-button-sample">［全画像のリンクを確認］</span>を実行し、リンク切れ・確認不能があれば配置と参照先を確かめます。画像の表示も確認し、変更した設定を<code class="manual-file">config.json</code>へ保存します。配布しない素材を取り除く場合は、参照先の修正と保存を済ませてから行い、取り除いた後にもリンクと表示を確認します。</li>
+						<li>コピーの中に、配布しない作業メモ、バックアップ、素材が残っていないか確認します。必要な変更を保存できていることを確かめてから、ViewerとEditorを閉じます。</li>
+						<li><code class="manual-folder">viewer</code>と<code class="manual-folder">editor</code>のモード指定ファイルを確認します。両方とも<code class="manual-file">no-bundled-mode.txt</code>なら、コピー先の<code class="manual-file">動作モード切り替え.bat</code>を実行します。表示される<code>Next mode: Bundled</code>を確認して<code>Y</code>を選び、完了後に両方が<code class="manual-file">bundled-mode.txt</code>になったことを確かめます。既に両方とも<code class="manual-file">bundled-mode.txt</code>なら、切替操作は不要です。</li>
+					</ol>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：同梱モードへの切り替えを先に済ませます</h4>
+						<p>切替バッチはViewerとEditorの両方を確認します。次の手順で<code class="manual-folder">editor</code>を削除した後は使えないため、先に同梱モードへ切り替えます。指定ファイルが片方だけにある、名前が一致しない、両方の名前がある場合は、<a href="#mode-marker-files">モード指定の説明</a>を確認してから進めます。</p>
+					</div>
+					<h4>3．コピー先からEditor関連のものを取り除く</h4>
+					<p>下の表にある4項目を、配布用のコピーから削除します。表にフォルダー名があるものは、フォルダーごと削除します。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>同梱モードへの切替後に、コピー先から削除するもの</caption>
+							<thead><tr><th scope="col">場所・名前</th><th scope="col">削除する単位と理由</th></tr></thead>
+							<tbody>
+								<tr><th scope="row"><code class="manual-folder">editor</code></th><td>フォルダーごと削除します。キャラクターを編集するEditor本体です。</td></tr>
+								<tr><th scope="row">ルートの<code class="manual-file">エディター起動用.bat</code></th><td>ファイルを削除します。Viewerだけの一式では使いません。</td></tr>
+								<tr><th scope="row">ルートの<code class="manual-file">layer-templates.txt</code></th><td>ファイルを削除します。Editorのレイヤー名・ID入力用で、Viewerでは使いません。</td></tr>
+								<tr><th scope="row">ルートの<code class="manual-file">動作モード切り替え.bat</code></th><td>切替済みであることを確認して、ファイルを削除します。Editorを取り除いた一式では動作しません。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>画像や参照先の整理は、前の「2．コピー先のデータを整え、同梱モードにする」で済ませます。この段階では、表のEditor関連4項目を取り除きます。</p>
+					<h4>4．完成したフォルダーと案内を確認する</h4>
+					<p>キャラクター1体と共有画像を一緒に配布する場合の例です。キャラクター名や画像名は例として記載しています。共有画像を使っている場合に、共有画像フォルダーも入れます。</p>
+					<pre class="manual-code"><code>わたしのキャラクター_配布用/
+├ viewer/                 Viewer本体と bundled-mode.txt
+├ common/                 共通ファイル一式
+├ manual/                 マニュアル一式
+├ character-a/            キャラクターのconfig.jsonと画像
+├ shared-images/          参照している共有画像（使う場合）
+├ ビューアー起動用.bat
+├ character-folders.txt
+├ project-settings.txt
+├ viewer-theme.txt
+├ preview-zoom-steps.txt
+├ readme.txt
+├ LICENSE
+├ LICENSE-NOTICE.txt
+├ THIRD_PARTY_NOTICES.txt
+└ キャラクターの利用条件.txt  ご自身で用意する説明</code></pre>
+					<p><code class="manual-folder">viewer</code>・<code class="manual-folder">common</code>・<code class="manual-folder">manual</code>は一式を残し、内部のファイルを削りません。ルートの設定テキストとライセンス文書、Viewer起動バッチも残します。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li>キャラクター素材の利用条件を用意します。配布フォルダー内の画像や設定ファイルは、受け取った人が参照できる状態で渡されます。ほかの作者の素材を使用している場合も、その素材の条件を確認します。</li>
+						<li>受け取った人向けに、WindowsのGoogle ChromeまたはMicrosoft Edgeを使うこと、ZIPを展開してから<code class="manual-file">ビューアー起動用.bat</code>を実行することを案内します。必要環境と起動は<a href="#preparation">使う前の準備</a>、パーツ切替とPNG保存は<a href="#first-png">まず1枚保存する</a>を参照できます。<code class="manual-file">readme.txt</code>と<code class="manual-folder">manual</code>は残し、ご自身のキャラクターの説明を別のファイルで追加できます。</li>
+						<li>ツール本体の<code class="manual-file">LICENSE</code>・<code class="manual-file">LICENSE-NOTICE.txt</code>・<code class="manual-file">THIRD_PARTY_NOTICES.txt</code>を保持します。適用範囲と配布条件は<a href="#about">このツールについて</a>を参照してください。</li>
+					</ol>
+					<h4>5．配布する一式からViewerを起動して確かめる</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>コピー先の<code class="manual-file">ビューアー起動用.bat</code>を開き、フォルダーを選ばずに同梱キャラクターが表示されるか確かめます。</li>
+						<li>すべてのキャラクターでパーツを切り替え、画像が欠けたり、読み込みエラーが出たりしないか確かめます。最初に表示されるパーツに加え、各レイヤーのほかのパーツや共有画像も確認してください。</li>
+						<li>PNGを保存し、ブラウザーのダウンロード一覧や保存先で画像を確認します。操作ガイドも開き、説明が表示されることを確かめます。</li>
+						<li>確認したフォルダーを丸ごとZIPにまとめます。そのZIPを別の場所に展開し、Viewerを開いて、パーツを切り替え、PNGを保存します。どれもできたら、そのZIPを配布します。</li>
+					</ol>
+					<div id="mode-marker-files" class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：動作モードはファイル名で決まります</h4>
+						<p>ViewerとEditorが両方ある場合は、両方のアプリを閉じて<code class="manual-file">動作モード切り替え.bat</code>を実行します。切り替えが完了すると、<code class="manual-folder">viewer</code>と<code class="manual-folder">editor</code>の両方で、モードを指定するファイルの名前が変わります。</p>
+						<p>手動で切り替えるときは、アプリを閉じて、今あるファイルの名前を次のように変更します。</p>
+						<ul>
+							<li><strong>同梱モードにする：</strong><code class="manual-file">no-bundled-mode.txt</code> を <code class="manual-file">bundled-mode.txt</code> に変更します。</li>
+							<li><strong>フォルダ選択モードにする：</strong><code class="manual-file">bundled-mode.txt</code> を <code class="manual-file">no-bundled-mode.txt</code> に変更します。</li>
+						</ul>
+						<p>Viewerだけの配布物では、<code class="manual-folder">viewer</code>フォルダーで名前を変更します。Editorもある場合は、<code class="manual-folder">editor</code>フォルダーでも同じ名前にそろえます。</p>
+						<p>各フォルダーに置くモード指定ファイルは1つです。ファイルの中身を編集する必要はありません。</p>
+						<p><strong>どちらのファイルも見当たらないとき</strong>は、そのアプリはフォルダ選択モードで起動します。<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>から、使いたいプロジェクトを選べます。</p>
+						<p><code class="manual-file">動作モード切り替え.bat</code>は、モード指定ファイルが見つからないと切り替えを中止します。アプリを閉じ、ファイルがないフォルダーに、使いたいモードの名前で空のテキストファイルを1つ作成してください。ViewerとEditorが両方ある場合は、両方のフォルダーでファイル名をそろえます。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：同梱モードで利用できる機能</h4>
+						<p>同梱モードでも、Viewerのパーツ切替、PNG保存、プリセットの利用、設定JSONの読み込み・書き出しができます。起動方法やモードによる違いは<a href="#startup-modes">起動方法・モードの比較</a>を参照してください。</p>
+					</div>
+					<p><span class="manual-pending">キャラクターに合わせて改変できる簡易Viewerマニュアルのひな形は、このマニュアルの完成後に用意します。</span></p>
+				</section>
+			</section>
+			<section id="reference" class="manual-part" aria-labelledby="reference-title">
+				<h2 id="reference-title" class="manual-part-title">6．困ったとき・設定を調べる</h2>
+				<section id="troubleshooting" class="manual-section" aria-labelledby="troubleshooting-title">
+					<h3 id="troubleshooting-title" class="manual-section-title">困ったとき</h3>
+					<p><a href="#troubleshooting-symptoms">症状から探す</a>／<a href="#message-index">メッセージから探す</a>／<a href="#launcher-errors">起動・モード切り替えバッチの表示から探す</a></p>
+					<h4 id="restart-and-recover">正常に動かないときにまず試すこと</h4>
+					<p>編集中の内容を残したいのに保存や書き出しができないときは、画面を開いたまま<a href="#troubleshooting-save">「保存できない」の対処</a>へ進んでください。</p>
+					<p>作業中の内容を保存できたら、ブラウザーを終了します。いつもの起動バッチまたはHTMLファイルから、同じブラウザーでアプリを開きます。先ほどのプロジェクトを開いてください。履歴から開けなければ、<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>でフォルダーを選びます。</p>
+					<p>先ほどできなかった操作をもう一度試します。いつもどおりに使えれば、ここで完了です。</p>
+					<p>以前のプリセットや下書きが見えない場合は、データを消去する前に<a href="#troubleshooting-missing-work">「以前のプリセット・下書きが見えない」の対処</a>へ進みます。通知が出ている場合は<a href="#message-index">メッセージから探す</a>でも対処を確認できます。</p>
+					<h4 id="site-data-recovery">開き直しても同じ不調が続くとき</h4>
+					<p>履歴からプロジェクトを開けない、履歴を消そうとしても消えない。開き直してもこうした症状が続くときは、ブラウザーに保存されたデータを消去してから試す方法があります。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：同じプロファイルで使ったほかのプロジェクトの設定も消えます</h5>
+						<p>ブラウザーは「プロファイル」ごとにデータを保存します。サイトデータを消去すると、同じプロファイルで使ったViewerとEditorの下書き、プリセット、最近開いたプロジェクトの履歴、各種設定が消えます。画像、<code class="manual-file">config.json</code>、書き出したJSONなど、ファイルとして保存したものは残ります。</p>
+						<p>普段ウェブを見るときのプロファイルで消去すると、ほかのサイトの保存データも消えます。利用中のサイトにもう一度ログインする必要がある場合もあります。</p>
+					</div>
+					<ol class="manual-steps manual-steps--framed">
+						<li>同じブラウザープロファイルで使った各プロジェクトを確認します。Editorで残したい編集を<code class="manual-file">config.json</code>へ保存し、Viewerはプロジェクトごとに<span class="manual-button-sample">［プロジェクト設定をバックアップとして書き出す］</span>でJSONを保存します。</li>
+						<li>保存先を開き、必要なファイルがそろっているか確かめます。下書きやロックはバックアップJSONに含まれません。残せる内容は<a href="#backup-and-recovery">バックアップの範囲と退避方法</a>で確認できます。残したい作業をまだファイルに保存できていないときは、消去を中止し、<a href="#troubleshooting-symptoms">症状から探す</a>へ進みます。</li>
+						<li>アプリを使っていたブラウザーのウィンドウで<kbd>Ctrl+Shift+Delete</kbd>を押し、閲覧データの消去画面を開きます。バッチで起動していた場合は、同じバッチで開いた専用プロファイルのウィンドウで操作してください。期間は「全期間」または「すべての期間」を選びます。Chromeで「全期間」が見えないときは、期間の選択肢にある「もっと見る」を開きます。</li>
+						<li>「Cookie と他のサイトデータ」または「Cookie およびその他のサイト データ」と、「キャッシュされた画像とファイル」にチェックを入れます。閲覧履歴や保存済みパスワードなど、ほかの項目のチェックが外れていることを確かめてから消去します。</li>
+						<li>消去が終わったら、そのプロファイルのウィンドウをすべて閉じます。同じ起動バッチまたはHTMLファイルから、同じプロジェクトを開き直してください。アクセス許可を求められたら、対象のフォルダーを確かめて許可します。</li>
+					</ol>
+					<p>※サイトデータ消去画面の項目が見つからないときは、使っているブラウザーの公式ヘルプを確認してください。<a href="https://support.google.com/chrome/answer/2392709?hl=ja">Chromeの閲覧データの削除</a>／<a href="https://support.microsoft.com/ja-jp/edge/view-and-delete-browser-history-in-microsoft-edge">Microsoft Edgeの閲覧データの消去</a></p>
+					<p>バックアップを読み込む前に、先ほどできなかった操作をもう一度試します。うまくいったら、<a href="#backup-and-recovery">バックアップから必要な設定を戻します</a>。</p>
+					<p>同じ症状が続くときは、<a href="#troubleshooting-symptoms">「症状から確認する」</a>で、今の状況に近い項目を探してください。画面にメッセージが出ているときは、その文面を手がかりに<a href="#message-index">「メッセージから探す」</a>で調べられます。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption id="troubleshooting-symptoms">症状から確認する</caption>
+							<thead><tr><th scope="col">症状</th><th scope="col">確認すること</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">最近開いたプロジェクトを開けない・履歴を消去できない</th>
+									<td>履歴から開けないときは、<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>から同じフォルダーを選びます。フォルダーを選び直しても履歴が使えないときは、<a href="#restart-and-recover">正常に動かないときにまず試すこと</a>へ進んでください。<br>
+									※すでにサイトデータを消去して試した場合は、もう一度消去する必要はありません。</td></tr>
+								<tr><th scope="row">プロジェクトを開けない・キャラクターが並ばない</th><td><code class="manual-file">character-folders.txt</code>が入っているフォルダーを選んだか確かめます。次に、一覧に書いたフォルダーが実際にあるか確認します。<a href="#folder-access-permission">フォルダーへのアクセス許可</a>と<a href="#first-character">登録一覧の作り方</a>も確認してください。一覧変更後の再読み込み前には、編集中の内容を保存します。</td></tr>
+								<tr><th scope="row">画像が出ない・参照エラーが出る</th><td>Viewerで、目的のキャラクターとパーツが選ばれているか確かめます。画面の下に警告が出ていれば、その内容を確認します。設定ファイルが更新されている場合は、必要なプリセット等を保存してから<span class="manual-button-sample">［キャラクターを再読み込み］</span>します。素材を編集できる人は、Editorの<span class="manual-button-sample">［全画像のリンクを確認］</span>で<a href="#image-references">参照先を確認・修正</a>してください。配布されたキャラクターの設定変更について分からない場合は、表示されたメッセージと画像が出ないキャラクター名を添えて、配布元へ相談してください。</td></tr>
+								<tr><th scope="row">PNGが空・一部が欠ける</th><td>各レイヤーの選択と「なし」を確認します。<a href="#output-size">キャンバス・切り抜きと保存サイズ</a>を確認し、画像の読み込み警告が出ている場合は参照先も確認します。</td></tr>
+								<tr id="troubleshooting-save"><th scope="row">保存できない</th><td>保存できなかったのがPNGか設定JSONかを確かめます。画面の下に通知が出たら、<a href="#message-index">メッセージから探す</a>で同じ文面を探してください。通知が見つからない場合は、PNGの<a href="#png-save-method">保存方法</a>・<a href="#filenames">ファイル名</a>・<a href="#image-limits">寸法上限</a>、または設定JSONの<a href="#save-character">保存手順</a>を確認します。</td></tr>
+								<tr><th scope="row">一括保存を開始できない</th><td><a href="#batch-export">一括保存の手順</a>で、<span class="manual-button-sample">［一覧を更新］</span>後に保存候補を選んでいるか、保存数、命名規則、保存先・出力設定と、開始ボタン下の案内を確認します。</td></tr>
+								<tr><th scope="row">ViewerへEditorの変更が反映されない</th><td>Editorで<a href="#save-character"><code class="manual-file">config.json</code>を保存</a>し、Viewerの<span class="manual-button-sample">［キャラクターを再読み込み］</span>を押します。プロジェクト一覧やテキスト設定の変更は、必要な保存を済ませてから<a href="#text-settings">アプリ自体を再読み込み</a>します。</td></tr>
+								<tr id="troubleshooting-missing-work"><th scope="row">以前のプリセット・下書きが見えない</th><td>まず、以前使っていたブラウザーと起動方法で、同じプロジェクトを開きます。サイトデータを消去すると、残っているプリセットや下書きも失われます。通常／専用プロファイルやフォルダ選択／同梱モードの違いは、<a href="#startup-modes">起動方法と保存領域</a>を参照してください。設定が見つかったら、必要な内容を<a href="#backup-and-recovery">書き出して移します</a>。</td></tr>
+								<tr><th scope="row">プリセットを選び直しても元の内容へ戻らない</th><td>変更途中の下書きが残っている場合があります。保存済みの内容へ戻したい場合は、対象を確認して<span class="manual-button-sample">［下書きを破棄］</span>を使います。<a href="#parts-and-presets">パーツプリセットの下書き</a>を確認してください。</td></tr>
+								<tr><th scope="row">下書きを復元できない・保存失敗の通知が出る</th><td>ウィンドウを閉じる前に、保存できる内容を<code class="manual-file">config.json</code>や設定JSONへ書き出します。権限・ブラウザー保存領域を確認し、成功の通知が出たか確認します。退避方法は<a href="#backup-and-recovery">バックアップと復旧</a>、Editorの保存先は<a href="#save-character">設定の保存</a>を参照してください。</td></tr>
+								<tr><th scope="row">外部変更の警告が出る</th><td>別アプリや別ウィンドウで変更された可能性があります。現在のファイルを退避し、書き込む対象と内容を確認します。迷う場合は上書きを中止します。<a href="#save-character">設定を保存する際の注意</a>も確認してください。</td></tr>
+								<tr><th scope="row">操作ガイドが出ない</th><td>HTML直接起動なら、いったん必要な編集を保存して閉じ、通常の起動バッチから開き直します。起動方法を変えるとブラウザー内の設定が分かれる点に注意してください。<a href="#startup-modes">起動方法による違い</a>を参照してください。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<h4 id="save-notifications">読み込みや保存の通知を確認する</h4>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：読めたキャラクターだけで開くことがあります</h5>
+						<p>一部のキャラクターを読み込めなくても、読み込めたキャラクターでプロジェクトが開くことがあります。どのファイルで問題が起きたかは、通知に表示されたパスで確かめます。<code class="manual-file">config.json</code>が見つからない場合と、JSONの書式が正しくない場合は、確認する内容が異なります。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：失敗通知が出ても一部が反映済みの場合があります</h5>
+						<p>プリセットの読み込みで通知が出たら、画面を閉じずに、通知と現在のプリセット一覧を確認してください。本体をブラウザーに保存できなかった場合は、読み込みが完了していません。「プリセット本体は保存しましたが」と出た場合は、本体の保存後に下書きの保存で失敗しています。</p>
+						<p>プロジェクト設定バックアップの読み込みが途中で止まった場合は、一部の設定がすでに変わっていることがあります。もう一度追加する前に、<a href="#backup-and-recovery">すでに反映した内容と止まった処理</a>を確認してください。</p>
+					</div>
+					<p>「PNGは保存しましたが、保存後の処理を完了できませんでした」という通知では、画像の書き込み自体は完了しています。再保存する前に保存先を確認してください。「ダウンロードは要求しましたが」という通知では、ブラウザーのダウンロード一覧と保存先で結果を確認します。前者はPNG保存後、後者はダウンロード要求後の処理に失敗したことを示します。</p>
+					<p id="config-write-followup">Editorで<span class="manual-button-sample">［名前を付けて保存］</span>などから書き出し、「<code class="manual-file">config.json</code> の書き込みは完了しましたが」と表示された場合も、選んだファイルへの書き込み自体は完了しています。画面を閉じず、再保存する前に保存先のファイルと通知を確認してください。失敗したのは、その後の下書き・保存状態などの処理です。</p>
+					<h4 id="save-picker-failure">保存先選択後に失敗したとき</h4>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：保存先選択後の失敗では元のファイルを確認します</h5>
+						<p><span class="manual-button-sample">［名前を付けて保存］</span>では、ブラウザーやOSが保存先を選んだ時点でファイルを作成したり、既存ファイルを空にしたりする場合があります。その後の失敗や取消で、元のファイルが必ず戻るとは限りません。大切な既存ファイルを選ぶ前に退避し、失敗後は0KBや不完全なファイルになっていないか確認してください。</p>
+					</div>
+					<h4 id="launcher-errors">起動・モード切り替えバッチに英語が出たとき</h4>
+					<p>起動やモードの切り替えで英語のメッセージが出たら、下の表で同じ文面を探してください。HTMLから直接起動する場合の違いは、<a href="#startup-modes">起動方法・モードの比較</a>を参照してください。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>バッチの代表的な表示と対処</caption>
+							<thead><tr><th scope="col">表示の一部</th><th scope="col">意味・確認すること</th></tr></thead>
+							<tbody>
+								<tr><th scope="row"><code>Chrome or Microsoft Edge was not found.</code></th><td>起動バッチが探す場所にブラウザーが見つかりません。<a href="#preparation">必要環境</a>に対応するChromeまたはEdgeのインストール先を確認します。</td></tr>
+								<tr><th scope="row"><code>Cannot create the browser profile under LOCALAPPDATA.</code></th><td>専用プロファイルを作成できません。WindowsのLOCALAPPDATA配下への書き込み権限や空き容量を確認します。<a href="#startup-modes">専用プロファイルの説明</a>も確認してください。既存プロファイルの削除を指示する表示ではありません。</td></tr>
+								<tr><th scope="row"><code>Stopped. Check editor and viewer marker files.</code></th><td>モード指定ファイルに不足・重複・両アプリの不一致などがあります。<a href="#mode-marker-files">モード指定ファイルの説明</a>に沿って配置を確認します。</td></tr>
+								<tr><th scope="row"><code>Rollback failed. Check BOTH marker filenames manually.</code></th><td>切り替え失敗後に元の名前へ戻せませんでした。両アプリを閉じたまま、ViewerとEditorそれぞれの<a href="#mode-marker-files">指定ファイル名</a>を確認して同じモードにそろえます。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div id="message-index" class="manual-message-index" aria-labelledby="message-index-title">
+						<h4 id="message-index-title">メッセージから探す</h4>
+						<p>表示されたメッセージの前半・後半のどちらからでも、ブラウザーのCtrl+Fで検索できます。下の一覧は通知の全文です。<strong>{原因の説明}、{ファイル名}、{件数}など、波カッコの箇所は表示する内容によって変わります。</strong>波カッコ自体はアプリには表示されません。変わる箇所を除いた、覚えている文章で検索してください。</p>
+						<p>条件で文面が変わる場合は、それぞれの全文を載せています。改行・空白や、複数件の説明の数は表示場所・状況によって異なります。{原因の説明}に入る定型文と画像追加・一括保存の注意文は、<a href="#message-detail-texts">一覧の後の補足</a>にも全文を載せています。入力項目ごとの説明や対象パスなど、状況に固有の内容は画面の通知を確認してください。</p>
+						<p>まずアプリと操作を確認して、該当する行を読んでください。同じ「保存できませんでした」でも、PNG・プリセット・下書きでは残る状態が異なります。「対象のファイルまたはフォルダーが見つかりません」「JSONの書式が正しくありません」などの共通の原因説明だけでなく、その前に付く通知も手がかりにします。</p>
+						<p>画面に出た文面を探し、「意味・最初にすること」を確認します。見つからなければ、<a href="#troubleshooting-symptoms">症状から探す</a>も使えます。キャンセルしたときや読み込み中、0件と表示されたときなどは、通常の通知です。バッチに出た英語は<a href="#launcher-errors">起動バッチの対処表</a>、ブラウザーやWindowsに許可を求められたときは<a href="#folder-access-permission">アクセス許可</a>を確認してください。</p>
+						<div class="manual-table-wrap">
+							<table class="manual-table manual-message-table" role="table">
+								<caption>保存するとき</caption>
+								<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">メッセージ全文</th><th scope="col" role="columnheader">発生する場面</th><th scope="col" role="columnheader">意味・最初にすること</th></tr></thead>
+								<tbody role="rowgroup">
+									<tr id="message-s01" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「PNG保存に進めません: {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／通常PNG保存</strong><span class="manual-message-place">表示：画面下部の通知欄（命名規則の保存画面を開いている場合は、その画面内の通知にも表示）</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>今回のPNG保存は、まだ始まっていません。</p><p>続く原因を読み、命名規則・保存寸法・対象キャラクターを確認します。 <a href="#filenames">詳しい説明</a></p></td></tr>
+									<tr id="message-s02" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「PNGの保存に失敗しました。選択したファイルが空（0KB）になっている可能性があります。画面を閉じずに別名で保存し直し、元のファイルを確認してください。」</p><p class="manual-message-quote">「PNGの保存に失敗しました。選択したファイルが空（0KB）になっている可能性があります。画面を閉じずに別名で保存し直し、元のファイルを確認してください。 詳細: {原因の説明}」</p><p class="manual-message-note">ダイアログは1つ目、通知欄は詳細付きの文面です。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／通常PNGの名前を付けて保存</strong><span class="manual-message-place">表示：画面下部の通知欄（命名規則の保存画面を開いている場合は、その画面内の通知にも表示）。0KBの注意はダイアログにも表示</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>0KBや不完全なファイルが残っている可能性があります。</p><p>画面を閉じず、別名で保存し直してから元のファイルを確認します。 <a href="#save-picker-failure">詳しい説明</a></p></td></tr>
+									<tr id="message-s03" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「PNG保存に失敗しました: {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／通常PNG生成・保存</strong><span class="manual-message-place">表示：画面下部の通知欄（命名規則の保存画面を開いている場合は、その画面内の通知にも表示）</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>PNGの保存完了を確認できていません。</p><p>原因の説明と画像・寸法・保存方法を確認します。実際の保存先も確かめてから再試行します。 <a href="#png-save-method">詳しい説明</a></p></td></tr>
+									<tr id="message-s04" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「PNG保存には「起動用.bat」から開いてください（file:// の画像保護による制約です）。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／通常PNG生成</strong><span class="manual-message-place">表示：画面下部の通知欄（命名規則の保存画面を開いている場合は、その画面内の通知にも表示）</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>今回の保存は完了していません。</p><p>必要な設定を退避してから、通常のビューアー起動バッチで開き直します。起動方法を変えると保存領域が分かれる点も確認します。 <a href="#startup-modes">詳しい説明</a></p></td></tr>
+									<tr id="message-s05" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「PNGは保存しましたが、保存後の処理を完了できませんでした。画像を再保存する前に、保存先を確認してください。 {原因の説明}」</p><p class="manual-message-quote">「PNGを保存しました: {ファイル名}（{幅} × {高さ}px） {ほかの注意がある場合はその文と区切り}画像は保存しましたが、命名規則の履歴を保存できませんでした。」</p><p class="manual-message-note">履歴保存だけが失敗した場合は、通常の保存通知に注意が続く2つ目の文面です。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／通常PNG保存後</strong><span class="manual-message-place">表示：画面下部の通知欄（命名規則の保存画面を開いている場合は、その画面内の通知にも表示）</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>PNGの保存は完了しています。失敗したのは、その後の処理や命名規則の履歴を保存する処理です。</p><p>再保存する前に、保存先のPNGを確認します。 <a href="#save-notifications">詳しい説明</a></p></td></tr>
+									<tr id="message-s06" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「PNGのダウンロードは要求しましたが、その後の処理を完了できませんでした。ブラウザーのダウンロード一覧を確認してください。 {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／通常PNGのダウンロード後</strong><span class="manual-message-place">表示：画面下部の通知欄（命名規則の保存画面を開いている場合は、その画面内の通知にも表示）</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>ダウンロード要求後の処理に失敗しています。実際に保存できたかは確認できていません。</p><p>ブラウザーのダウンロード一覧と保存先のPNGを確認します。 <a href="#save-notifications">詳しい説明</a></p></td></tr>
+									<tr id="message-s07" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定に不備があるため保存できません。次の内容を修正してください。
+
+{項目ごとの不備の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／設定を上書き保存／作成して保存</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>この保存操作では、ファイルを書き換えていません。</p><p>続く必須項目・ID重複・画像や初期選択の案内に従って入力を修正します。 <a href="#save-character">詳しい説明</a></p></td></tr>
+									<tr id="message-s08" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「保存先の基準状態を確認できません。ファイルは書き換えていません。キャラクターの設定を読み直してから、もう一度保存してください。」</p><p class="manual-message-quote">「保存先のファイル状態を確認できません。
+
+上書きせずに停止しました。設定を読み直すか、名前を付けて保存してください。」</p><p class="manual-message-quote">「読み込んだ保存先ファイルが見つかりません。
+
+上書きせずに停止しました。設定を読み直すか、名前を付けて保存してください。」</p><p class="manual-message-quote">「未作成だった保存先にconfig.jsonが作成されています。
+
+上書きせずに停止しました。設定を読み直すか、名前を付けて保存してください。」</p><p class="manual-message-quote">「保存先のconfig.jsonがアプリ外で変わりました。
+
+上書きせずに停止しました。設定を読み直すか、名前を付けて保存してください。」</p><p class="manual-message-quote">「確認中にconfig.jsonが再び変更または削除されました。上書きせずに停止しました。もう一度内容を確認してください。」</p><p class="manual-message-quote">「確認後にconfig.jsonが作成されました。上書きせずに停止しました。設定を読み直すか、名前を付けて保存してください。」</p><p class="manual-message-note">保存先の状態によっていずれかを表示します。通知欄では改行が空白に変わります。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／現在フォルダーへの直接保存</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>この保存操作では、上書きせずに停止しています。</p><p>現在の編集を別名で退避し、外部ファイルと編集内容を確認します。未保存の編集を退避せずに読み直さないでください。 <a href="#save-character">詳しい説明</a></p></td></tr>
+									<tr id="message-s09" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「直接保存できませんでした：{原因の説明}
+
+保存先のファイルは書き換えていません。権限や編集対象を確認してから、もう一度保存してください。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／現在フォルダーへの直接保存</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>保存先のファイルは書き換えていません。</p><p>続く原因、プロジェクトの書き込み許可、編集対象を確認してから保存します。 <a href="#folder-access-permission">詳しい説明</a></p></td></tr>
+									<tr id="message-s10" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「直接保存に失敗しました：{原因の説明}
+
+保存先のファイルが空（0KB）または不完全になっている可能性があります。画面を閉じずに別名で保存し、元のファイルを確認してください。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／現在フォルダーへの直接保存</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>0KBや不完全なファイルが残っている可能性があります。</p><p>画面を閉じず、別名で保存して元のファイルを確認します。 <a href="#save-picker-failure">詳しい説明</a></p></td></tr>
+									<tr id="message-s11" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「config.jsonの保存に失敗しました。選択したファイルが空（0KB）になっている可能性があります。画面を閉じずに別名で保存し直し、元のファイルを確認してください。」</p><p class="manual-message-quote">「config.jsonの保存に失敗しました。選択したファイルが空（0KB）になっている可能性があります。画面を閉じずに別名で保存し直し、元のファイルを確認してください。 詳細: {原因の説明}」</p><p class="manual-message-note">ダイアログは1つ目、通知欄は詳細付きの文面です。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／名前を付けて保存等の書き出し</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>0KBのファイルが残っている可能性があります。</p><p>画面を閉じず、別名で保存し直して元のファイルを確認します。 <a href="#save-picker-failure">詳しい説明</a></p></td></tr>
+									<tr id="message-s12" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「config.json の書き込みは完了しましたが、保存後の処理に失敗しました: {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／名前を付けて保存等の書き出し</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>ファイルの書き込みは完了していますが、その後の処理に失敗しています。</p><p>画面を閉じず、再保存する前に選んだファイルと通知を確認します。 <a href="#config-write-followup">詳しい説明</a></p></td></tr>
+									<tr id="message-s13" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定JSONの保存に失敗しました。選択したファイルが空（0KB）になっている可能性があります。画面を閉じずに別名で保存し直し、元のファイルを確認してください。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／設定JSONの名前を付けて保存</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>選んだファイルが0KBになっている可能性があります。</p><p>画面を閉じず、別名で保存し直し、元のファイルを確認します。 <a href="#save-picker-failure">詳しい説明</a></p></td></tr>
+									<tr id="message-s14" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定を書き出せません: {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／設定JSONの書き出し</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>設定JSONの書き出しを完了できていません。</p><p>通知に続く原因と、選んだ保存先を確認します。0KBの注意が出た場合は、<a href="#save-picker-failure">保存先選択後に失敗したときの対処</a>へ進みます。</p></td></tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="manual-table-wrap">
+							<table class="manual-table manual-message-table" role="table">
+								<caption>読み込むとき</caption>
+								<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">メッセージ全文</th><th scope="col" role="columnheader">発生する場面</th><th scope="col" role="columnheader">意味・最初にすること</th></tr></thead>
+								<tbody role="rowgroup">
+									<tr id="message-l01" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定を読み込めません: {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／設定ファイルを開く</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>設定を読み込んだ後の処理で失敗している場合もあります。</p><p>続く原因と現在の設定を確認します。異なる種類のJSONを選んでいないか、再追加で重複しないかも確かめます。 <a href="#backup-and-recovery">詳しい説明</a></p></td></tr>
+									<tr id="message-l02" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定を読み込めません: パーツプリセットをブラウザー内に保存できませんでした。読み込み元のJSONは変更していません。」</p><p class="manual-message-quote">「設定を読み込めません: 出力プリセットをブラウザー内に保存できませんでした。読み込み元のJSONは変更していません。」</p><p class="manual-message-quote">「プロジェクト設定の読み込みを完了できませんでした。停止した処理：{停止した処理}。反映済み：{反映済みの処理}。 停止した処理にも変更が残っている可能性があります。現在の設定を確認してください。 パーツプリセットをブラウザー内に保存できませんでした。読み込み元のJSONは変更していません。」</p><p class="manual-message-quote">「プロジェクト設定の読み込みを完了できませんでした。停止した処理：{停止した処理}。反映済み：{反映済みの処理}。 停止した処理にも変更が残っている可能性があります。現在の設定を確認してください。 出力プリセットをブラウザー内に保存できませんでした。読み込み元のJSONは変更していません。」</p><p class="manual-message-note">単体・パックの読み込みは最初の2文面、バックアップでは後続の文面になります。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／プリセットJSONの追加／バックアップの追加・置換</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>通知に示されたプリセットをブラウザー内へ保存できていません。画面には変更が残っている場合があります。バックアップの読み込みでは、それより前の設定が反映されている場合もあります。</p><p>画面を閉じず一覧を確認します。バックアップでは停止前に反映した内容も確認してから再試行します。 <a href="#save-notifications">詳しい説明</a></p></td></tr>
+									<tr id="message-l03" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「プロジェクト設定の読み込みを完了できませんでした。停止した処理：{停止した処理}。反映済み：{反映済みの処理}。 停止した処理にも変更が残っている可能性があります。現在の設定を確認してください。 パーツプリセット本体は保存しましたが、下書きの状態を保存できませんでした。画面を閉じずに現在の設定を確認してください。」</p><p class="manual-message-quote">「プロジェクト設定の読み込みを完了できませんでした。停止した処理：{停止した処理}。反映済み：{反映済みの処理}。 停止した処理にも変更が残っている可能性があります。現在の設定を確認してください。 出力プリセット本体は保存しましたが、下書きの状態を保存できませんでした。画面を閉じずに現在の設定を確認してください。」</p><p class="manual-message-note">バックアップ全体の通知に、該当するプリセットの原因説明が続きます。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／プロジェクト設定バックアップの置換</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>通知に示されたプリセット本体は保存済みですが、その後の下書き状態の保存に失敗しています。</p><p>プリセット一覧と通知の「反映済み」「停止した処理」を確かめ、必要な変更を残してから次の操作を選びます。<span class="manual-button-sample">［追加］</span>で読み込み直すと、同じプリセットが重複する場合があります。 <a href="#save-notifications">読み込みが一部反映された場合</a></p></td></tr>
+									<tr id="message-l04" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「プロジェクト設定の読み込みを完了できませんでした。停止した処理：{停止した処理}。反映済み：{反映済みの処理}。 停止した処理にも変更が残っている可能性があります。現在の設定を確認してください。 {原因の説明}」</p><p class="manual-message-quote">「プロジェクト設定の読み込みを完了できませんでした。停止した処理：{停止した処理}。完了を確認できた処理はありません。 停止した処理にも変更が残っている可能性があります。現在の設定を確認してください。 {原因の説明}」</p><p class="manual-message-note">完了を確認できた先行処理の有無で文面が分かれます。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／プロジェクト設定バックアップの追加・置換</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>途中まで読み込んだ設定や、失敗した処理の変更が残っている場合があります。</p><p>「停止した処理」「反映済み」と現在の設定を確認します。読み込み前の状態へ全て戻るとは限りません。同じ設定を追加し直すと、重複する場合があります。 <a href="#backup-and-recovery">詳しい説明</a></p></td></tr>
+									<tr id="message-l05" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定JSONの読み込み処理を完了できませんでした：{原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／設定ファイルを開く</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>JSONの内容がすでに読み込まれ、その後の処理で失敗している場合があります。</p><p>通知に続く原因と現在の編集内容を確認します。必要な変更を<span class="manual-button-sample">［名前を付けて保存］</span>などで別名のファイルへ残し、保存先を確かめてから、再読み込みや終了へ進みます。 <a href="#save-character">保存方法</a></p></td></tr>
+									<tr id="message-l06" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「設定を読み込めません: {原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／キャラクターフォルダーの設定読込</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>選んだキャラクターの設定を読み込めず、以前の編集対象へ戻しています。</p><p>現在どのキャラクターを編集しているかを確かめます。読み込もうとした<code class="manual-file">config.json</code>の配置・内容、画像の参照先、アクセス許可を確認します。 <a href="#save-character">詳しい説明</a></p></td></tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="manual-table-wrap">
+							<table class="manual-table manual-message-table" role="table">
+								<caption>下書き・ブラウザー内保存</caption>
+								<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">メッセージ全文</th><th scope="col" role="columnheader">発生する場面</th><th scope="col" role="columnheader">意味・最初にすること</th></tr></thead>
+								<tbody role="rowgroup">
+									<tr id="message-d01" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「プリセットをブラウザへ保存できませんでした。」</p><p class="manual-message-quote">「出力プリセットをブラウザへ保存できませんでした。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／パーツ／出力プリセットの登録・更新</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>ブラウザー内へ保存できていません。</p><p>画面を開いたまま、現在表示中の変更を<span class="manual-button-sample">［現在のパーツ選択を書き出す］</span>または<span class="manual-button-sample">［現在の出力設定を書き出す］</span>でJSONへ書き出し、保存先のファイルを確認します。</p><p>パーツ選択JSONには命名対象チェック・ロック・ほかのプリセットの未保存変更は含まれません。出力設定JSONも現在表示中の内容が対象です。 <a href="#backup-and-recovery">一部の設定だけ持ち出す方法</a></p></td></tr>
+									<tr id="message-d02" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「変更中のプリセットをブラウザへ保存できませんでした。画面を閉じずに保存を再試行してください。」</p><p class="manual-message-quote">「変更中の出力プリセットをブラウザへ保存できませんでした。画面を閉じずに保存を再試行してください。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／パーツ／出力プリセットの編集中</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>画面内の変更を、次回復元できない可能性があります。</p><p>画面を開いたまま、現在表示中のパーツ選択または出力設定をJSONへ書き出し、保存先のファイルを確認します。ほかのプリセットの未保存変更まで一度に退避する操作ではありません。</p><p>プロジェクト設定バックアップには、プリセットの未保存下書きは含まれません。現在のパーツ選択JSONには命名対象チェック・ロックも含まれません。 <a href="#backup-and-recovery">一部の設定だけ持ち出す方法</a></p></td></tr>
+									<tr id="message-d03" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「プリセット本体は保存しましたが、下書きの整理を保存できませんでした。変更中の内容を保持しています。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／パーツプリセットの保存・別名保存</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>プリセットは保存済みで、変更中の内容も保持しています。</p><p>保存済み一覧と下書きを確認します。追加を繰り返さず、画面を閉じる前に状態を確かめます。 <a href="#parts-and-presets">詳しい説明</a></p></td></tr>
+									<tr id="message-d04" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「画像ファイル名規則をブラウザへ保存できませんでした。画面を閉じると失われる可能性があります。」</p><p class="manual-message-quote">「画像ファイル名規則をブラウザへ保存できませんでした。」</p><p class="manual-message-quote">「画像ファイル名規則の下書きをブラウザへ保存できませんでした。画面を閉じると失われる可能性があります。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／命名規則・履歴・未反映編集の記憶</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>画面内の命名設定を、次回維持できない可能性があります。PNGの保存に成功したかどうかとは別です。</p><p>画面を閉じずに規則を控えるか、命名規則の書き出しで退避します。PNG保存時は画像の結果も別に確認します。 <a href="#filenames">詳しい説明</a></p></td></tr>
+									<tr id="message-d05" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「下書きを保存できませんでした。画面を閉じずに保存を再試行してください。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／編集内容の自動下書き保存</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>現在の編集を、次回復元できない可能性があります。</p><p>画面を閉じず、必要な編集を<code class="manual-file">config.json</code>へ保存して通知と保存先を確認します。 <a href="#save-character">詳しい説明</a></p></td></tr>
+									<tr id="message-d06" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「下書きを復元できませんでした。{フォルダー名}/config.json も未作成です。下書きは削除していません。」</p><p class="manual-message-quote">「下書きを復元できませんでした。config.json を読み込みました。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／キャラクターを開く</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>下書きは復元できていません。現在は<code class="manual-file">config.json</code>の内容、または空の設定を表示しています。保存済みの下書き自体は削除していません。</p><p>そのまま編集を続けると、新しい下書きで上書きされる可能性があります。必要な下書きがある場合は、編集を進める前に元の環境やバックアップを確認します。 <a href="#backup-and-recovery">詳しい説明</a></p></td></tr>
+									<tr id="message-d07" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「下書きを削除できませんでした。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／保存後などの下書き整理</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>古い下書きが残っている可能性があります。この通知だけでは、実ファイルの保存が失敗したことを意味しません。</p><p>保存後に出た場合は、保存先の<code class="manual-file">config.json</code>と現在の編集内容を確認します。次回開いたときも、表示内容がそのファイルと一致するか確かめます。</p><p>保存済みの<code class="manual-file">config.json</code>より古い内容が表示された場合は、そのまま上書き保存せず、必要な現在の編集を別名で残します。その後、<span class="manual-button-sample">［設定ファイルを開く］</span>で保存済みの<code class="manual-file">config.json</code>を読み直します。 <a href="#save-character">保存・読み直しの手順</a></p></td></tr>
+									<tr id="message-d08" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「アンドゥ・リドゥ履歴を復元できなかったため、履歴をリセットしました。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／取り消し履歴の復元</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>以前の取り消し・やり直しの履歴は利用できません。編集内容を全て削除したという通知ではありません。</p><p>現在の編集内容を確かめ、必要な内容を保存します。 <a href="#save-character">詳しい説明</a></p></td></tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="manual-table-wrap">
+							<table class="manual-table manual-message-table" role="table">
+								<caption>プロジェクト・画像・一括保存</caption>
+								<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">メッセージ全文</th><th scope="col" role="columnheader">発生する場面</th><th scope="col" role="columnheader">意味・最初にすること</th></tr></thead>
+								<tbody role="rowgroup">
+									<tr id="message-p01" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「一部のキャラクターや設定を読み込めませんでした。利用可能なキャラクターでプロジェクトを開きました。
+{対象のパスや行番号を含む問題の説明一覧}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／プロジェクトを開く</strong><span class="manual-message-place">表示：アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>読み込めたキャラクターで開いています。</p><p>通知の対象パスを確認し、欠落<code class="manual-file">config.json</code>・登録一覧・配置を確認します。 <a href="#first-character">詳しい説明</a></p></td></tr>
+									<tr id="message-p02" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「同梱プロジェクトを開けなかったため、フォルダ選択モードへ切り替えました：{原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／Editor／同梱モードで起動</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>同梱モードの起動に失敗し、フォルダ選択モードへ切り替わっています。</p><p>通知に続く原因と、同梱一式・モード指定を確認します。フォルダーを選んで開いた場合は、フォルダ選択モードでの利用になります。 <a href="#mode-marker-files">詳しい説明</a></p></td></tr>
+									<tr id="message-p03" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「プロジェクトを開けませんでした」</p><p class="manual-message-note">これは案内画面の見出しの全文です。別の説明欄に具体的な原因が表示されます。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／Editor／プロジェクトを開く</strong><span class="manual-message-place">表示：起動時のプロジェクト案内画面。原因は通知欄やダイアログにも表示される場合があります</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>案内画面に表示された原因を読み、開こうとしたフォルダーを確認します。</p><p><code class="manual-file">character-folders.txt</code>のあるプロジェクトフォルダーかを確かめ、原因に応じてフォルダーの配置・アクセス許可・設定ファイルを確認します。 <a href="#preparation">開く前の準備</a>／<a href="#message-p01">一覧・<code class="manual-file">config.json</code>の読込エラー</a></p></td></tr>
+									<tr id="message-p04" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「{レイヤー名}「{画像名}」（{リンク切れまたは確認不能}）{複数の対象があれば読点で続く}を描画できません。欠けた部分は透明のままPNGを保存します。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／画像欠落時の通常PNG保存</strong><span class="manual-message-place">表示：PNG保存前の確認画面</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>そのまま保存を続けると、読み込めなかった画像の部分は透明になります。</p><p>対象画像と参照先を確認します。完全な画像が必要なら保存を中止して参照を修正してください。 <a href="#image-references">詳しい説明</a></p></td></tr>
+									<tr id="message-p05" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「リンクを確認できませんでした：{原因の説明}」</p><p class="manual-message-quote">「リンク確認が完了しました。リンク切れ {リンク切れ件数}件、確認不能 {確認不能件数}件。」</p><p class="manual-message-quote">「レイヤーパーツ {パーツ件数}件（参照先 {参照先件数}件）：確認済み {確認済み件数}件、外部参照 {外部参照件数}件、リンク切れ {リンク切れ件数}件、確認不能 {確認不能件数}件。」</p><p class="manual-message-quote">「確認不能（{件数}件）」</p><p class="manual-message-quote">「{レイヤー名}：{参照先} — {原因の説明}」</p><p class="manual-message-note">検査結果は実際の件数を確認してください。リンク切れ・確認不能が0件なら異常を示すものではありません。後ろの2つは結果画面の見出しと個別行です。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／全画像のリンクを確認</strong><span class="manual-message-place">表示：画面下部の通知欄／リンク確認の結果画面</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>「確認不能」と表示されても、画像がないとは限りません。</p><p>必要な素材を失うおそれがあるため、確認不能という理由だけで画像を削除しないでください。対象パスと読込元・アクセス許可を確認します。 <a href="#image-references">参照先の確認方法</a></p></td></tr>
+									<tr id="message-p06" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「画像の追加は一部または全部失敗しました。成功：{成功件数}件、失敗：{失敗件数}件。
+{失敗ごとの説明一覧}」</p><p class="manual-message-note">失敗ごとの説明には対象パス、保存先の状態、コピー済みファイルや作成したフォルダーが残る旨が付く場合があります。下の補足も参照してください。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／画像の追加・コピー</strong><span class="manual-message-place">表示：画面下部の通知欄と、アプリが表示するダイアログ</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>登録した参照先、コピーした画像、作成したフォルダーが残っている場合があります。</p><p>成功・失敗件数と、保存先に残っているファイルを確認します。<a href="#image-references">詳しい説明</a></p></td></tr>
+									<tr id="message-p07" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「参照元の保存済み設定を読み込めませんでした：{原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Editor／他キャラクターから画像参照を追加</strong><span class="manual-message-place">表示：他キャラクターの画像を選ぶ画面内の通知</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>参照元の設定を確認できていません。</p><p>参照元キャラクターの保存済み<code class="manual-file">config.json</code>、プロジェクトの配置・アクセスを確認します。 <a href="#image-references">詳しい説明</a></p></td></tr>
+									<tr id="message-p08" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「保存中にエラーが発生しました
+{原因の説明}
+{対象ファイル名}」</p><p class="manual-message-note">確認欄の見出し、原因説明、対象ファイル名を順に示しています。原因の末尾に、下の残存・保存確定の注意が続く場合があります。</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／一括保存の個別ファイル保存</strong><span class="manual-message-place">表示：一括保存画面の「保存先・出力」タブ内の確認欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>すでに保存した画像や、保存に失敗したファイルが残っている可能性があります。</p><p>対象ファイル、原因の説明、ファイルが残っている可能性を知らせる注意を確認し、スキップして継続するか中断するか選びます。<a href="#batch-export">詳しい説明</a></p></td></tr>
+									<tr id="message-p09" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「一括保存を開始／継続できませんでした：{原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／一括保存の開始・実行</strong><span class="manual-message-place">表示：「パーツ組み合わせを一括保存」画面内の通知</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>途中まで保存した画像が残っている場合があります。</p><p>原因と保存先、進捗・保存済みファイルを確認してから再試行します。全件未保存とは限りません。 <a href="#batch-export">詳しい説明</a></p></td></tr>
+									<tr id="message-p10" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「バッチ保存の設定は保存されませんでした：{原因の説明}」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／一括保存の設定反映・履歴保存</strong><span class="manual-message-place">表示：「パーツ組み合わせを一括保存」画面内の通知と画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>PNGの保存に成功したかどうかとは別の通知です。</p><p>画面内の設定を控え、保存結果の通知と保存先を別に確認します。 <a href="#batch-export">詳しい説明</a></p></td></tr>
+									<tr id="message-p11" role="row"><th scope="row" role="rowheader"><p class="manual-message-quote">「操作ガイドを読み込めませんでした。通常の起動用バッチから開き直すか、ツール一式がそろっているか確認してください。」</p></th><td role="cell"><span class="manual-message-label" aria-hidden="true">発生する場面</span><strong>Viewer／Editor／操作ガイドを開く</strong><span class="manual-message-place">表示：画面下部の通知欄</span></td><td role="cell"><span class="manual-message-label" aria-hidden="true">意味・最初にすること</span><p>操作ガイドを表示できていません。アプリの操作が失敗したことを示す通知ではありません。</p><p>必要な編集を保存してから通常の起動バッチで開き直すか、ツール一式の配置を確認します。 <a href="#startup-modes">詳しい説明</a></p></td></tr>
+								</tbody>
+							</table>
+						</div>
+						<div id="message-detail-texts">
+							<h5>原因の説明・末尾の注意に入る文</h5>
+							<p>以下は{原因の説明}などに入る定型文です。前の一覧と同じ原因でも、操作や残る状態が異なるため、まず該当するアプリ・操作の行を確認してください。原因や入力内容によって、これ以外の具体的な説明が表示される場合もあります。</p>
+							<ul class="manual-message-causes">
+								<li>「対象のファイルまたはフォルダーが見つかりません。配置と名前を確認してください。」</li>
+								<li>「この操作に必要なアクセスが許可されていません。対象とブラウザーの権限を確認してください。」</li>
+								<li>「ブラウザーがこの操作を制限しています。起動方法とアクセス権限を確認してください。」</li>
+								<li>「保存領域の制限により保存できませんでした。画面を閉じず、必要な内容を別の保存先へ退避してください。」</li>
+								<li>「処理が中断されました。保存先や現在の設定を確認してから、必要ならもう一度実行してください。」</li>
+								<li>「ファイルとフォルダーの種類が指定と一致しません。対象を選び直してください。」</li>
+								<li>「対象のファイルや保存領域を現在利用できません。対象の状態を確認してください。」</li>
+								<li>「対象を読み取れません。他のアプリで使用中でないか、アクセス権限を確認してください。」</li>
+								<li>「JSONの書式が正しくありません。カンマ・引用符・カッコを確認してください。」</li>
+								<li>「原因を特定できません。画面の内容を残して、もう一度試してください。」</li>
+								<li>「参照先のファイルが見つかりません。」</li>
+								<li>「参照先を確認できません。読込権限や接続状態を確認してください。」</li>
+							</ul>
+							<p>画像追加の失敗内容や、一括保存の原因の後ろに付く注意は、状況に応じて次の文面になります。ファイルの状態には「空のファイル」「ファイルあり」「ファイルが見つからない」「確認できない」が入ります。付かない注意の箇所は空になります。</p>
+							<dl class="manual-message-supplements">
+								<dt>画像追加の失敗ごとの説明</dt><dd class="manual-message-quote">「「{追加元の相対パス}」：{原因の説明} 対象：{対象パス}。{残存ファイルの注意がある場合はその文}{作成したフォルダーの注意がある場合はその文}」</dd>
+								<dt>保存先の状態を確認できた場合</dt><dd class="manual-message-quote">「 保存先「{対象パス}」の状態：{ファイルの状態}（{サイズ}バイト）。自動削除はしていません。」</dd>
+								<dt>保存先のサイズを取得できない場合</dt><dd class="manual-message-quote">「 保存先「{対象パス}」の状態：{ファイルの状態}。自動削除はしていません。」</dd>
+								<dt>コピー後に登録などが失敗した場合</dt><dd class="manual-message-quote">「コピー済みのファイルは残っています。」</dd>
+								<dt>フォルダーを作成済みの場合</dt><dd class="manual-message-quote">「 作成したフォルダは残っています：{作成したフォルダーの一覧}」</dd>
+								<dt>一括保存で新規ファイルが残る可能性がある場合</dt><dd class="manual-message-quote">「{原因の説明} 新規の0KBファイルが残っている可能性があります。保存先を確認してください。」</dd>
+								<dt>一括保存で保存確定の成否が不明な場合</dt><dd class="manual-message-quote">「{原因の説明} 保存確定の成否が不明です。保存先の内容を確認してください。」</dd>
+							</dl>
+						</div>
+					</div>
+				</section>
+				<section id="startup-modes" class="manual-section" aria-labelledby="startup-modes-title">
+					<h3 id="startup-modes-title" class="manual-section-title">起動方法・モードの比較</h3>
+					<p>ふだんは起動バッチから開き、「フォルダ選択モード」でプロジェクトを選びます。起動方法はバッチかHTML直接起動か、動作モードはフォルダ選択か同梱かを指します。起動バッチで開いても、選んである動作モードは変わりません。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>起動方法とモード</caption>
+							<thead><tr><th scope="col">起動方法</th><th scope="col">フォルダ選択モード</th><th scope="col">同梱モード</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">通常の起動バッチ</th><td>プロジェクトを自分で選びます。操作ガイドも利用できます。</td><td>同梱プロジェクトを自動で開きます。</td></tr>
+								<tr><th scope="row"><code class="manual-file">viewer/index.html</code>・<code class="manual-file">editor/index.html</code>を直接開く</th><td>プロジェクトの選択・利用はできますが、付属のガイドJSONの読み込みが遮断され、操作ガイドを表示できません。</td><td>対応していません。起動バッチを使用してください。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>Viewerで使える機能</caption>
+							<thead><tr><th scope="col">機能</th><th scope="col">バッチ＋フォルダ選択</th><th scope="col">HTML直接＋フォルダ選択</th><th scope="col">バッチ＋同梱</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">プロジェクトの選択・切替、最近の履歴</th><td>可</td><td>可</td><td>不可</td></tr>
+								<tr><th scope="row">パーツ選択、表示設定、PNG・一括保存</th><td>可</td><td>可</td><td>可</td></tr>
+								<tr><th scope="row">プリセット・命名規則・設定JSON</th><td>可</td><td>可</td><td>可</td></tr>
+								<tr><th scope="row">画面内の操作ガイド</th><td>可</td><td>不可</td><td>可</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>Editorで使える機能</caption>
+							<thead><tr><th scope="col">機能</th><th scope="col">バッチ＋フォルダ選択</th><th scope="col">HTML直接＋フォルダ選択</th><th scope="col">バッチ＋同梱</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">プロジェクトの選択・切替、最近の履歴</th><td>可</td><td>可</td><td>不可</td></tr>
+								<tr><th scope="row">設定の編集、下書き、Undo／Redo</th><td>可</td><td>可</td><td>可</td></tr>
+								<tr><th scope="row">現在フォルダーの<code class="manual-file">config.json</code>へ直接保存</th><td>可（要書込許可）</td><td>可（要書込許可）</td><td>不可</td></tr>
+								<tr><th scope="row">設定の書き出し・名前を付けて保存</th><td>可</td><td>可</td><td>可</td></tr>
+								<tr><th scope="row"><code class="manual-file">config.json</code>のない登録済みフォルダーを開く</th><td>空の設定から作成可</td><td>空の設定から作成可</td><td>不可</td></tr>
+								<tr><th scope="row">外部画像をコピーして追加</th><td>可（要書込許可）</td><td>可（要書込許可）</td><td>不可</td></tr>
+								<tr><th scope="row">プロジェクト内画像の参照追加・参照先変更</th><td>可</td><td>可</td><td>可（画像は別途配置）</td></tr>
+								<tr><th scope="row">画面内の操作ガイド</th><td>可</td><td>不可</td><td>可</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>表で「可」とある機能は、プロジェクトを開き、必要なアクセスを許可すると使えます。同梱プロジェクトが開けないときは、フォルダ選択モードに切り替わることがあります。</p>
+					<h4>ブラウザーの保存領域</h4>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>どのプロファイルに保存するか</caption>
+							<thead><tr><th scope="col">起動方法</th><th scope="col">ブラウザー内の保存先</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">バッチ起動（Chrome）</th><td><code class="manual-folder">%LOCALAPPDATA%&#92;sabunPepper&#92;ChromeProfile</code></td></tr>
+								<tr><th scope="row">バッチ起動（Edge）</th><td><code class="manual-folder">%LOCALAPPDATA%&#92;sabunPepper&#92;EdgeProfile</code></td></tr>
+								<tr><th scope="row">HTML直接起動</th><td>そのページを開いたChrome／Edgeのプロファイル</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：プロファイルを変えると以前の設定が見えないことがあります</h5>
+						<p>同じWindowsユーザーの他のsabunPepper配布コピーも、この専用プロファイルを使います。ChromeとEdge、通常プロファイルと専用プロファイルを変えると、以前の設定が見えない場合があります。ファイルが消えたとは限りません。</p>
+					</div>
+					<p>通常のHTML直接起動では、ブラウザーが別のローカルファイルの読み込みを制限します。バッチは専用プロファイルと読み込み用の起動オプションを使用します。フォルダーへのアクセス許可と、付属ガイドJSONの読み込み可否は別です。</p>
+					<h4 id="first-browser-profile">初めてバッチから起動したとき</h4>
+					<p>起動バッチは、普段のChrome／Edgeとは別の、sabunPepper専用のブラウザープロファイルを使います。プロファイルは、ブックマーク、履歴、拡張機能、ブラウザー設定などを分けて保存するためのものです。専用プロファイルをまだ作っていない場合は、初回起動時に新しく作成します。</p>
+					<p>最初は、ブラウザーを初めて使うときの案内が出たり、普段とは違う画面が表示されたりすることがあります。何がどの順で出るかは、ブラウザーのバージョンやパソコンの設定で変わります。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>初回に見かけることがある表示と、その理由</caption>
+							<thead><tr><th scope="col">見かける表示</th><th scope="col">理由・対応</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">初期設定・ようこそ画面、サインインや同期の案内</th><td>新しいプロファイルに対するブラウザー側の案内です。内容を確認して進めます。サインインや同期を使わず続ける選択肢がある場合は、それを選んで構いません。sabunPepperの利用に、Google／Microsoftアカウントへのサインインや同期は必須ではありません。</td></tr>
+								<tr><th scope="row">普段のブックマーク・履歴・拡張機能が見当たらない</th><td>普段のプロファイルを引き継がず、別の保存領域を開いているためです。普段のデータが削除されたという意味ではありません。専用プロファイルへ追加したものも、普段のプロファイルと自動で同じになるわけではありません。</td></tr>
+								<tr><th scope="row">拡張機能の追加・復元などの案内が出る</th><td>サインイン後の同期や、ブラウザー・組織の管理設定によって起こる場合があります。すべての環境で必ず起こる処理ではありません。sabunPepperの起動バッチが独自の拡張機能をインストールすることはなく、ツールを使うために追加の拡張機能を入れる必要もありません。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：専用プロファイルは次回も再利用します</h5>
+						<p>一度作られた専用プロファイルは次回も使用します。毎回新しいプロファイルを作る仕組みではありません。普段のプロファイルで使いたい場合は、下の<a href="#use-regular-profile">HTMLから直接起動する方法</a>を参照してください。</p>
+					</div>
+					<h4 id="folder-access-permission">フォルダーへのアクセス許可が出たとき</h4>
+					<p><span class="manual-button-sample">［プロジェクトフォルダを開く］</span>でフォルダーを選ぶと、ブラウザーがアクセスの許可を求めることがあります。アプリがそのフォルダーの設定や画像を読むための確認です。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li>自分が<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>などを押した直後の確認か、表示されたアクセス先が選んだフォルダーかを確かめます。</li>
+						<li><code class="manual-file">character-folders.txt</code>が入っている、使いたいプロジェクトのルートを選んだか確認します。</li>
+						<li>そのフォルダーで作業を進める場合は、表示されている内容を確認して許可します。場所を間違えた場合や判断できない場合は、キャンセルして選び直せます。</li>
+					</ol>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>許可を求められる主な場面</caption>
+							<thead><tr><th scope="col">場面</th><th scope="col">何のための許可か</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">プロジェクトを開く</th><td>選んだフォルダー内の一覧・設定・画像を読み込むためです。ViewerとEditorのどちらでも必要です。</td></tr>
+								<tr><th scope="row">Editorで設定を直接保存・画像をコピーする</th><td>選んだプロジェクト内へ書き込むためです。読み込みの許可とは別に、変更を保存する許可を求められる場合があります。</td></tr>
+								<tr><th scope="row">一括保存で保存先フォルダーを選ぶ</th><td>出力PNGを選んだ保存先へ書き込むためです。プロジェクトを読む許可とは別です。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>アクセス許可の有効期間や保存状況によって、次回起動時や<span class="manual-button-sample">［最近開いたプロジェクト］</span>から開いた際に、再度確認される場合があります。表示されるボタン名や選択肢はブラウザーの版によって異なります。</p>
+					<p>履歴から開くときに許可の確認が出ず、権限確認に応答がない旨の案内が表示されたら、<span class="manual-button-sample">［プロジェクトフォルダを開く］</span>から同じフォルダーを選び直してください。フォルダーを選び直しても履歴が使えないときは、<a href="#restart-and-recover">正常に動かないときにまず試すこと</a>へ進んでください。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：HTML直接起動でもフォルダーの許可は必要です</h5>
+						<p>フォルダーへのアクセス許可は、HTML直接起動でも必要です。起動方法を変えるだけで、この確認を不要にすることはできません。ブラウザー全体の安全設定を無効にする必要はありません。</p>
+					</div>
+					<h4 id="use-regular-profile">普段のプロファイルで使いたい場合：HTMLから直接起動する</h4>
+					<p>新しい専用プロファイルの初期案内を避けたい場合や、普段のブックマーク・拡張機能がある環境で使いたい場合は、設定済みのChrome／EdgeでHTMLを直接開く方法があります。フォルダ選択モードで利用してください。</p>
+					<ol class="manual-steps manual-steps--framed">
+						<li>バッチ起動から切り替える場合は、必要な編集を<code class="manual-file">config.json</code>へ保存し、残したいプリセットなどを設定JSONへ書き出します。</li>
+						<li>同梱モードになっている場合は、アプリを閉じて<code class="manual-file">動作モード切り替え.bat</code>でフォルダ選択モードへ戻します。Viewerだけの同梱一式で切替バッチがない場合は、<a href="#mode-marker-files">指定ファイルの名前変更</a>で戻します。</li>
+						<li>普段のChrome／Edgeのプロファイルを使用して、画像を見る場合は<code class="manual-file">viewer/index.html</code>、設定を編集する場合は<code class="manual-file">editor/index.html</code>を開きます。HTMLの既定のアプリが別のものになっている場合は、<span class="manual-button-sample">［プログラムから開く］</span>などでChrome／Edgeを選びます。</li>
+						<li><span class="manual-button-sample">［プロジェクトフォルダを開く］</span>から対象を選び、必要なアクセスを許可します。持ち出した設定があれば、対応する読み込み操作で取り込みます。</li>
+					</ol>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>HTML直接起動で変わること・変わらないこと</caption>
+							<thead><tr><th scope="col">項目</th><th scope="col">HTML直接起動の場合</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">ブラウザーの初期案内・ブックマークなど</th><td>開いた通常プロファイルの環境を使います。設定済みのプロファイルなら、新しい専用プロファイル用の初期案内を避けられます。</td></tr>
+								<tr><th scope="row">フォルダーへのアクセス許可</th><td>引き続き必要です。許可済みかどうかも、使用するプロファイルなどによって異なります。</td></tr>
+								<tr><th scope="row">下書き・プリセットなど</th><td>専用プロファイルとは別の保存領域です。自動では引き継がれません。必要な設定は書き出し・読み込みで移します。</td></tr>
+								<tr><th scope="row">動作モードと操作ガイド</th><td>フォルダ選択モードで使います。同梱モードには対応せず、現行版の画面内操作ガイドも読み込みの制約で表示できません。このマニュアルは読めます。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<h4 id="browser-official-help">関連する公式ヘルプ</h4>
+					<p>以下は、ブラウザーのプロファイルやアクセス許可についての一般的な説明です。sabunPepper専用バッチの手順そのものではありません。リンク先は外部サイトで、閲覧にはインターネット接続が必要です。このマニュアルの本文はオフラインでも読めます。</p>
+					<ul class="manual-document-links">
+						<li><a href="https://support.google.com/chrome/answer/2364824?hl=ja" target="_blank" rel="noopener noreferrer">Google Chrome：複数のプロファイルを使用してChromeを管理する</a></li>
+						<li><a href="https://support.microsoft.com/ja-jp/edge/sign-in-and-create-multiple-profiles-in-microsoft-edge" target="_blank" rel="noopener noreferrer">Microsoft Edge：サインインして複数のプロファイルを作成する</a></li>
+						<li><a href="https://support.google.com/chrome/answer/114662?hl=ja" target="_blank" rel="noopener noreferrer">Google Chrome：サイトの権限設定を変更する（ファイルの編集など）</a></li>
+					</ul>
+				</section>
+				<section id="display-and-keys" class="manual-section" aria-labelledby="display-and-keys-title">
+					<h3 id="display-and-keys-title" class="manual-section-title">画面表示・プレビュー・キー操作</h3>
+					<h4>画面とプレビュー</h4>
+					<p>メインバーの<span class="manual-button-sample">［メニュー］</span>から、テーマをライト／ダーク／OS設定に沿うに切り替えます。初期はOS設定に沿うです。</p>
+					<p>左右パネルの幅や開閉、Viewerのサムネイル／ファイル名表示、Editorの左右／上下のレイヤーカード配置を調整できます。最大列の初期値は1です。</p>
+					<p>プレビューを拡大・縮小するには、倍率を入力するか、スライダー、ホイール、拡大縮小ボタンを使います。<span class="manual-button-sample">［全体を表示］</span>で全体が収まる倍率、<span class="manual-button-sample">［1:1］</span>で100%になります。表示位置は手のひらドラッグやSpace＋ドラッグで移動します。Editorは初期パーツの合成画像をクリックすると拡大表示します。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>表示モード</caption>
+							<thead><tr><th scope="col">モード</th><th scope="col">プレビューでの効果</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">透明境界を強調</th><td>透明部分と不透明部分の境界を線で示します。表示設定でアルファしきい値、線の位置・太さ・色を調整します。</td></tr>
+								<tr><th scope="row">単色・レイヤー別</th><td>レイヤーごとに色を付け、重なりを確認しやすくします。</td></tr>
+								<tr><th scope="row">半透明を不透明化</th><td>合成結果の薄い部分を見やすくします。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>試したい表示モードを選び、適用スイッチをオンにします。元の表示に戻すには、スイッチをオフにします。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：表示補助は保存PNGや元画像を変えません</h5>
+						<p>これらは表示補助で、保存PNGには反映されず、Editorでも元画像や<code class="manual-file">config.json</code>を変更しません。</p>
+					</div>
+					<p>吹き出しのボタンをオンにすると、プレビューのマウス位置のレイヤー名・パーツ名を表示します。Viewerではトリミング編集をオフにしてダブルクリックすると、右パネルの「パーツ選択」タブに切り替わり、該当レイヤーのパーツ一覧へ移動します。Editorでは拡大プレビューを閉じて、該当するレイヤーとパーツへ移動します。Ctrlを押している間は名前を一時的に隠します。</p>
+					<h4>ホイール・キー操作</h4>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>主な操作</caption>
+							<thead><tr><th scope="col">操作</th><th scope="col">Viewer</th><th scope="col">Editor</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">Ctrl+O</th><td>アプリへの割り当てなし。設定JSONは<span class="manual-button-sample">［設定ファイルを開く］</span>ボタンから読み込みます。</td><td>キャラクター設定JSONを開く</td></tr>
+								<tr><th scope="row">F2を押している間</th><td colspan="2">一時ガイドを表示。離すと終了（Viewer／Editor共通）</td></tr>
+								<tr><th scope="row">Ctrl+S</th><td>現在の設定でPNGを1枚保存</td><td>現在のキャラクター設定を保存／書き出し</td></tr>
+								<tr><th scope="row">Ctrl+Shift+S</th><td>Chrome：命名規則の編集・保存画面を開く。Edge：アプリへの割り当てなし（ブラウザーのスクリーンショット）。</td><td>名前を付けて保存</td></tr>
+								<tr><th scope="row">Ctrl+Shift+Alt+S</th><td>パーツ組み合わせの一括保存画面を開く</td><td>—</td></tr>
+								<tr><th scope="row">Ctrl+Z</th><td>取り消し</td><td>取り消し</td></tr>
+								<tr><th scope="row">Ctrl+Shift+Z／Ctrl+Y</th><td>やり直し</td><td>やり直し</td></tr>
+								<tr><th scope="row">PageUp／PageDown</th><td>有効にした場合、プレビューを拡大／縮小</td><td>有効にした場合、プレビューを拡大／縮小</td></tr>
+								<tr><th scope="row">Space＋ドラッグ</th><td>プレビューの表示位置を移動</td><td>拡大プレビューの表示位置を移動</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p>ViewerのCtrl+S系は、通常画面なら入力欄にフォーカスがある場合も使えます。入力中の数値を確定し、ボタンと同じ操作を行います。押し続けても連続保存しません。EdgeのCtrl+Shift+Sはアプリへ割り当てていません。</p>
+					<p>保存などの処理中や、保存画面などが開いている間は、これらのキーで別の保存を起動しません。Ctrl+Shift+SとCtrl+Shift+Alt+Sは画面を開く操作で、直ちに保存を開始するものではありません。設定JSONの読み込み・書き出しはメインバーのボタンを使います。</p>
+					<p>キーを押してブラウザーや拡張機能が反応したときは、アプリのボタンやメニューから操作してください。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：入力中のキー操作と初期設定</h5>
+						<p>テキスト入力中は、文字編集の取り消しなどを優先する場合があります。PageUp／PageDownは初期オフで、メニューで有効にします。ホイールは初期<span class="manual-button-sample">［テキストの段階］</span>で、<span class="manual-button-sample">［10%刻み］</span>へ変更することもできます。倍率段階の設定は<a href="#text-settings"><code class="manual-file">preview-zoom-steps.txt</code></a>で行います。</p>
+					</div>
+					<h4>保存に関わる共通メニュー</h4>
+					<p><span class="manual-button-sample">［ブラウザ標準ダウンロードを使用する］</span>は設定JSONなどの保存先選択をダウンロードへ切り替える設定です。初期はオフです。通常PNG・一括保存のPNGは各保存画面の指定を優先し、Editorの現在フォルダーへの直接保存はこの設定でダウンロードへ変わりません。</p>
+					<p><span class="manual-button-sample">［設定ファイルのインデント］</span>は、タブ（初期値）／スペース2文字／スペース4文字／インデントなしから選びます。Editorの直接保存も含め、両アプリが書き出すJSONの字下げへ適用します。データの意味や画像の保存結果は変わりません。同じブラウザー保存領域で両アプリが共有します。</p>
+					<p><span class="manual-button-sample">［デバッグモード］</span>は調査用です。通常はオフのまま使用してください。表示診断など、調査に関わる操作は必要になったときに使います。</p>
+				</section>
+				<section id="text-settings" class="manual-section" aria-labelledby="text-settings-title">
+					<h3 id="text-settings-title" class="manual-section-title">設定用テキストファイル</h3>
+					<p>プロジェクト名やテンプレートの候補を変えるには、下のテキストファイルを編集します。ファイルはプロジェクトフォルダーの直下、<code class="manual-file">character-folders.txt</code>と同じ場所です。文字コードはUTF-8です。</p>
+					<p>空行は読み飛ばします。行の先頭にある空白を除き、最初の文字が<code>;</code>か<code>#</code>なら、その行はコメントになります。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：コメントは独立した行に書いてください</h4>
+						<p>行末コメントは使えません。例えば<code>sample-character ; メモ</code>と書くと、メモを含む文字列がフォルダー名として扱われます。説明は独立したコメント行に書いてください。</p>
+					</div>
+					<h4>変更後の反映</h4>
+					<ol class="manual-steps manual-steps--framed">
+						<li>編集中の設定を実ファイルへ保存し、必要なプリセット・命名規則も保存・反映します。</li>
+						<li>テキストエディターで設定ファイルを変更し、保存します。</li>
+						<li>アプリのページ自体を再読み込みし、必要ならプロジェクトを開き直します。</li>
+					</ol>
+					<p>プロジェクト一覧や設定用テキストを変えたら、上の手順でアプリのページを再読み込みします。Viewerの<span class="manual-button-sample">［キャラクターを再読み込み］</span>で読み直せるのは、キャラクターの設定と画像です。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>テキスト設定ファイル</caption>
+							<thead><tr><th scope="col">ファイル</th><th scope="col">書き方・用途</th></tr></thead>
+							<tbody>
+								<tr><th scope="row"><code class="manual-file">character-folders.txt</code>（必須）</th><td>キャラクターフォルダーの相対パスを1行1件。記載順が選択一覧の基準です。実フォルダーを用意してから記入します。</td></tr>
+								<tr><th scope="row"><code class="manual-file">project-settings.txt</code></th><td><code>projectName = 名前</code>と<code>projectCompatibilityKey = 識別文字列</code>。名前が空ならプロジェクトフォルダー名を使います。キーは持ち運びJSONの互換性確認用です。</td></tr>
+								<tr><th scope="row"><code class="manual-file">layer-templates.txt</code></th><td>Editorの表示名・IDの候補。1行に表示名とIDをタブで区切って記入します。</td></tr>
+								<tr><th scope="row"><code class="manual-file">preview-zoom-steps.txt</code></th><td>プレビュー倍率を%記号なしの数値で1行1件。1～1,600、小数第2位まで。行順は自由で、重複は除きます。</td></tr>
+								<tr><th scope="row"><code class="manual-file">viewer-theme.txt</code></th><td>Viewer用の配色。<code>light.color1 = #4b5563</code>など、light／darkのcolor1～3を指定します。Editorの配色を変更するファイルではありません。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<h4>プロジェクト名と互換性キーの例</h4>
+					<pre class="manual-code"><code>projectName = マイキャラクター集
+projectCompatibilityKey = my-characters-v1</code></pre>
+					<div class="manual-callout manual-callout--warning">
+						<h5 class="manual-callout-title">注意：キーが同じでも、画像やレイヤー構成が異なる場合があります</h5>
+						<p>互換性キーは名前とは別です。通常の画像更新のたびに変更せず、以前の設定と互換性がなくなる変更で見直します。未設定・異なるキーのJSONを読む場合は確認が出ます。読み込み時は、対象のキャラクターやレイヤー構成に合う設定か確かめます。</p>
+					</div>
+					<h4>レイヤーテンプレートの例</h4>
+					<p>表示名のあとにTabキーでタブ文字を入力し、その右にIDを書きます。スペースを入れると区切りとして読めません。下の例もタブ文字で区切っています。</p>
+					<p>メニューの見本は操作できない表示例です。色や寸法は説明用に簡略化しています。メニューの右端にはIDが表示されます。</p>
+					<div class="manual-example">
+					<div class="manual-example-source"><p class="manual-example-label">記述：最上位の項目と区切り線</p>
+					<pre class="manual-code"><code>体	body
+/-
+髪	hair</code></pre></div>
+					<div class="manual-example-result"><p class="manual-example-label">メニューの表示例</p><ul class="manual-menu-sample"><li class="manual-menu-item"><span>体</span><code>body</code></li><li class="manual-menu-separator"><span class="manual-menu-separator-label">区切り線</span></li><li class="manual-menu-item"><span>髪</span><code>hair</code></li></ul></div>
+					</div>
+					<p><code>/</code>のない項目は最上位へ並び、<code>/-</code>の位置に区切り線が入ります。区切り線の右側にIDは書きません。</p>
+					<div class="manual-example">
+					<div class="manual-example-source"><p class="manual-example-label">記述：子メニューを追加する</p>
+					<pre class="manual-code"><code>体	body
+/基本/髪	hair
+/基本/眉	brow
+/-
+/効果/背景	background
+/効果/-
+/効果/透かし	overlay</code></pre></div>
+					<div class="manual-example-result"><div class="manual-menu-state"><p class="manual-example-label">「基本」を開いた表示例</p><div class="manual-menu-pair"><ul class="manual-menu-sample"><li class="manual-menu-item"><span>体</span><code>body</code></li><li class="manual-menu-item manual-menu-item-open"><span>基本</span><span class="manual-menu-arrow" aria-hidden="true">›</span></li><li class="manual-menu-separator"><span class="manual-menu-separator-label">区切り線</span></li><li class="manual-menu-item"><span>効果</span><span class="manual-menu-arrow" aria-hidden="true">›</span></li></ul><ul class="manual-menu-sample"><li class="manual-menu-item"><span>髪</span><code>hair</code></li><li class="manual-menu-item"><span>眉</span><code>brow</code></li></ul></div></div><div class="manual-menu-state"><p class="manual-example-label">「効果」を開いた表示例</p><div class="manual-menu-pair"><ul class="manual-menu-sample"><li class="manual-menu-item"><span>体</span><code>body</code></li><li class="manual-menu-item"><span>基本</span><span class="manual-menu-arrow" aria-hidden="true">›</span></li><li class="manual-menu-separator"><span class="manual-menu-separator-label">区切り線</span></li><li class="manual-menu-item manual-menu-item-open"><span>効果</span><span class="manual-menu-arrow" aria-hidden="true">›</span></li></ul><ul class="manual-menu-sample"><li class="manual-menu-item"><span>背景</span><code>background</code></li><li class="manual-menu-separator"><span class="manual-menu-separator-label">区切り線</span></li><li class="manual-menu-item"><span>透かし</span><code>overlay</code></li></ul></div></div></div>
+					</div>
+					<p>最上位は「体」「基本」「区切り線」「効果」の順です。「基本」にマウスを重ねるかクリックすると「髪」「眉」が開きます。「効果」を開くと「背景」と「透かし」の間に区切り線が入ります。上の2つの表示例は別々の状態で、実際には子メニューを同時に2つ開くわけではありません。</p>
+					<p>子メニューは1段です。<code>/-</code>は最上位の区切り線、<code>/グループ/-</code>は子メニュー内の区切り線です。同じグループは最初の登場位置へまとめます。このファイルでは<code>/</code>をメニューの階層指定に使うため、表示名・グループ名の文字としては使用できません。Editorでレイヤー表示名を手入力する場合は<code>/</code>も使用できます。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h5 class="manual-callout-title">仕様：テンプレートメニューと入力補完は異なります</h5>
+						<p>テンプレートボタンは入力済みの文字に関係なく全候補を表示し、選ぶと表示名とIDの両方を置き換えます。入力欄の補完は項目だけを提示し、階層や区切り線は表示しません。</p>
+					</div>
+					<h4>倍率段階とテーマ</h4>
+					<pre class="manual-code"><code>; preview-zoom-steps.txt の例
+25
+50
+75
+100
+150
+200</code></pre>
+					<p>倍率段階は画像ごとの表示上限を変えません。上限内で使える段階が2件未満の場合、拡大縮小ボタンやPageUp／PageDownは5ポイント刻み、ホイールの段階モードは10ポイント刻みへ切り替わります。</p>
+					<p><code class="manual-file">viewer-theme.txt</code>はライト・ダークごとに基本となる3色を指定します。例えば<code>light.color1</code>は強調色に使います。色を正しく指定できなかった項目や未指定の項目は、標準配色を使います。色を変えた場合は両テーマで文字の読みやすさを確認してください。</p>
+				</section>
+				<section id="filename-variables" class="manual-section" aria-labelledby="filename-variables-title">
+					<h3 id="filename-variables-title" class="manual-section-title">命名変数と表記の一覧</h3>
+					<p>ファイル名にキャラクター名を入れたいときは、命名規則に<code>&lt;characterName&gt;</code>と書きます。保存時にその箇所がキャラクター名に変わります。変数は半角の&lt; &gt;で囲みます。通常のPNG保存と一括保存で、使える変数が一部異なります。<span class="manual-button-sample">［変数を挿入］</span>には、その画面で使えるものが表示されます。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>命名変数</caption>
+							<thead><tr><th scope="col">変数</th><th scope="col">内容</th><th scope="col">使用できる場所</th></tr></thead>
+							<tbody>
+								<tr><th scope="row"><code>&lt;projectName&gt;</code></th><td>プロジェクト名。未指定ならプロジェクトフォルダー名。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;characterName&gt;</code></th><td>キャラクターの表示名。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;folderName&gt;</code></th><td>キャラクターフォルダー名の最後の部分。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;partsPreset&gt;</code></th><td>使用中のパーツプリセット名。</td><td>通常のみ</td></tr>
+								<tr><th scope="row"><code>&lt;outputPreset&gt;</code></th><td>使用する出力プリセット名。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;parts&gt;</code></th><td>対象レイヤーのパーツ名を、指定した表記で展開。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;combinationIndex&gt;</code></th><td>キャラクター全体での組み合わせ番号。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;batchIndex&gt;</code></th><td>今回生成した候補の通し番号。</td><td>一括のみ</td></tr>
+								<tr><th scope="row"><code>&lt;width&gt;</code>／<code>&lt;height&gt;</code></th><td>保存するPNGの幅／高さ。メニューの「出力サイズ」は<code>&lt;width&gt;x&lt;height&gt;</code>を挿入します。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;date&gt;</code>／<code>&lt;time&gt;</code></th><td>日付YYYYMMDD／時刻HHMMSS。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;year&gt;</code>／<code>&lt;month&gt;</code>／<code>&lt;day&gt;</code></th><td>年（4桁）、月・日（2桁）。</td><td>通常・一括</td></tr>
+								<tr><th scope="row"><code>&lt;hour&gt;</code>／<code>&lt;minute&gt;</code>／<code>&lt;second&gt;</code></th><td>時・分・秒（2桁）。</td><td>通常・一括</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：一括保存の日時は候補作成時の値です</h4>
+						<p>通常保存の日時は保存時に確定します。一括保存の日時は画面を開いた時点や<span class="manual-button-sample">［一覧を更新］</span>した時点を使います。出力に長時間かかっても、候補ごとに実際の保存時刻へ変わるわけではありません。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：番号は構成で変わり、選択を外しても振り直しません</h4>
+						<p>番号はそれぞれの総候補数の桁に合わせてゼロを付けます。一括保存で一部の候補を保存対象から外しても、残りを1から振り直しません。全体組み合わせ番号は画像のハッシュや固定IDではなく、レイヤー・パーツ構成の変更によって変わります。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：完成したファイル名を確認してください</h4>
+						<p>名前やパーツの表記に由来する使用不可文字は、安全な文字へ置き換わる場合があります。直接書いた規則の誤りや、展開後も残る使用不可文字はエラーになるので、完成名プレビューを確認してください。</p>
+					</div>
+				</section>
+				<section id="image-limits" class="manual-section" aria-labelledby="image-limits-title">
+					<h3 id="image-limits-title" class="manual-section-title">対応画像・寸法などの制限</h3>
+					<p>使いたいパーツ画像はPNGかWebPにしておきます。画像の形式を変えるときは、グラフィックアプリなどで書き出し直してください。Viewerでパーツを組み合わせた画像はPNGで保存します。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>主な寸法・倍率の範囲</caption>
+							<thead><tr><th scope="col">項目</th><th scope="col">範囲・扱い</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">合成キャンバスの幅・高さ</th><td>それぞれ1～16,384pxの整数。面積は67,108,864px以下。</td></tr>
+								<tr><th scope="row">出力PNG</th><td>各辺16,384px以下、面積67,108,864px以下。出力前に検査します。</td></tr>
+								<tr><th scope="row">出力の倍率指定</th><td>1～1,000%。プレビューの表示倍率とは別です。</td></tr>
+								<tr><th scope="row">画像の配置</th><td>各画像をキャンバス左上へ原寸で重ねます。キャンバス外は切れ、足りない部分は透明になります。</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：出力上限を超えると保存前に停止します</h4>
+						<p>出力上限を超える場合は、上限へ自動縮小するのではなく保存前に停止します。保存サイズを見直してください。上限内でも、画像の大きさ、枚数、使用メモリーやブラウザーの状態によって描画・保存できないことがあります。大きな画像で失敗する場合は保存サイズや同時に開いている作業を見直してください。</p>
+					</div>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：画像の参照先はプロジェクト内に置きます</h4>
+						<p>画像参照は同じプロジェクト内の相対パスを使います。<code class="manual-file">../shared/画像.png</code>など、ルートの内側で別フォルダーを参照できますが、プロジェクト外の絶対パスは使えません。設定用パスでは区切りに<code>/</code>を使い、Windowsの<code>&#92;</code>は使いません。</p>
+					</div>
+					<p>画像名・パスには、Windowsで使用できない文字、末尾の空白・点、CONなどの予約名は使用できません。PNGの名前は完成名プレビューでエラーを確認します。</p>
+				</section>
+				<section id="glossary" class="manual-section" aria-labelledby="glossary-title">
+					<h3 id="glossary-title" class="manual-section-title">用語集</h3>
+					<p>編集中や保存するときに分からない言葉があれば、この表で確認できます。</p>
+					<div class="manual-table-wrap">
+						<table class="manual-table">
+							<caption>用語集</caption>
+							<thead><tr><th scope="col">用語</th><th scope="col">説明</th></tr></thead>
+							<tbody>
+								<tr><th scope="row"><code class="manual-file">config.json</code></th><td>1キャラクターの名前、キャンバス、レイヤー、画像参照と初期選択を記録するファイルです。</td></tr>
+								<tr><th scope="row">PNG／WebP</th><td>パーツ画像に使えるファイル形式です。合成結果の書き出しはPNGです。</td></tr>
+								<tr><th scope="row">相対パス</th><td>基準フォルダーから見たファイルの場所です。<code class="manual-file">images/face.png</code>などと書きます。</td></tr>
+								<tr><th scope="row">ID</th><td>レイヤーを区別する識別文字列です。表示名と別で、1キャラクター内で重複しない値を使います。</td></tr>
+								<tr><th scope="row">初期選択</th><td>Viewerで標準状態を作る際などに使う、レイヤーごとのパーツ指定です。</td></tr>
+								<tr><th scope="row">下書き</th><td>保存済み設定へ確定する前の変更状態です。ブラウザー内に残る場合がありますが、独立したバックアップではありません。</td></tr>
+								<tr><th scope="row">出力設定</th><td>PNGの保存サイズと、切り抜く範囲の設定です。プレビュー倍率とは異なります。</td></tr>
+								<tr><th scope="row">命名規則・変数</th><td>保存ファイル名の作り方です。<code>&lt;characterName&gt;</code>などの変数は、保存時にキャラクター名などへ置き換わります。</td></tr>
+								<tr><th scope="row">プリセットパック</th><td>同じ種類の保存済みプリセットを、まとめて書き出したJSONです。</td></tr>
+								<tr><th scope="row">JSON</th><td>設定の項目と値を記録するテキスト形式です。用途の違うJSONを、どの読み込み画面でも使えるわけではありません。</td></tr>
+								<tr><th scope="row">ブラウザープロファイル</th><td>ブラウザーが設定やサイトデータを分けて保持する単位です。起動バッチはsabunPepper専用のものを使います。</td></tr>
+								<tr><th scope="row">アルファ・しきい値</th><td>アルファは画像の透明度です。しきい値は、薄い部分をどこまで判定に含めるかの基準です。</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+				<section id="cleanup" class="manual-section" aria-labelledby="cleanup-title">
+					<h3 id="cleanup-title" class="manual-section-title">利用終了時のデータ整理</h3>
+					<p>バッチから使っていたsabunPepperを片付けるときは、アプリを置いたフォルダーと、専用ブラウザープロファイルの両方を確認します。専用プロファイルには下書きや設定が残っているので、整理する前に必要なものをファイルへ保存してください。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：共有している両アプリのブラウザー内データが消えます</h4>
+						<p>専用プロファイルを削除すると、その中の両アプリの下書き・プリセット・設定・フォルダー権限などが失われます。LOCALAPPDATA全体や、普段使うChrome／Edgeのデータフォルダーは削除しないでください。ほかのアプリや普段のブラウザーのデータも失われます。削除するのは、下の手順で示すsabunPepper専用のフォルダーだけです。</p>
+					</div>
+					<ol class="manual-steps manual-steps--framed">
+						<li>必要なEditorの編集を<code class="manual-file">config.json</code>へ保存し、ViewerのプリセットなどをJSONへ書き出します。画像や設定を含むプロジェクトフォルダーも退避します。</li>
+						<li>他のキャラクター同梱版など、ほかのsabunPepperを今後も使うか確認します。同じWindowsユーザーの配布コピーは専用プロファイルを共有します。使い続けるコピーに必要なデータも退避してください。</li>
+						<li>sabunPepper用のChrome／Edgeを、バックグラウンドも含めて終了します。</li>
+						<li>エクスプローラーのアドレス欄へ<code class="manual-folder">%LOCALAPPDATA%</code>と入力します。その中の<code class="manual-folder">sabunPepper</code>フォルダーが専用保存領域です。必要な退避を終え、今後使うsabunPepperが残っていないことを確認して、そのフォルダーだけを削除します。</li>
+						<li>不要になったアプリの配布フォルダーを整理します。元画像・<code class="manual-file">config.json</code>を同じ場所に置いている場合は、必要なデータを先に退避してください。</li>
+					</ol>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：実ファイルや通常プロファイルの設定は別です</h4>
+						<p>別の場所に保存した画像や<code class="manual-file">config.json</code>は、専用プロファイルの削除対象には入りません。HTML直接起動で通常のブラウザープロファイルに保存した設定も別扱いです。この手順で通常ブラウザーのデータ全体を削除する必要はありません。</p>
+					</div>
+				</section>
+			</section>
+			<section id="about" class="manual-part" aria-labelledby="about-title">
+				<h2 id="about-title" class="manual-part-title">7．このツールについて</h2>
+				<section id="credits" class="manual-section" aria-labelledby="credits-title">
+					<h3 id="credits-title" class="manual-section-title">制作・公開元</h3>
+					<p>sabunPepper（sabunPepper Viewer／sabunPepper Editor）</p>
+					<p>Copyright (C) 2026 大腸カメラマン</p>
+					<p>制作にはCodexを使いました。この記載は制作経緯を示すもので、GPLに条件を追加するものではありません。</p>
+					<h4>公開ページ</h4>
+					<p><a href="https://github.com/mehisqo/SabunPapper-preview" target="_blank" rel="noopener">GitHub公開ページ</a></p>
+				</section>
+				<section id="application-license" class="manual-section" aria-labelledby="application-license-title">
+					<h3 id="application-license-title" class="manual-section-title">本体のライセンス</h3>
+					<p>アプリ本体は、オープンソースのGNU General Public License version 3（GPL-3.0-only）で、無保証で配布します。本体を使う、改変する、再配布するときの条件は、以下のライセンス本文で確認できます。</p>
+					<ul>
+						<li><a href="../LICENSE">GNU GPL v3本文</a></li>
+						<li><a href="../LICENSE-NOTICE.txt">適用範囲・著作権表示・制作情報</a></li>
+					</ul>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：本体・マニュアル・素材の適用範囲は別です</h4>
+						<p>アプリ本体とマニュアルでは、適用される条件が異なります。本体のGPLが、キャラクター画像や利用者が作った設定に一律に適用されるわけではありません。</p>
+					</div>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：再配布でも本体の表示とライセンスを保持してください</h4>
+						<p>本体を再配布するときは、著作権表示、GPLの適用表示・本文、第三者ライセンスなどを保ってください。改変して配布する場合も含め、本体の条件を、このマニュアルやキャラクター素材の条件で置き換えることはできません。</p>
+					</div>
+				</section>
+				<section id="manual-license" class="manual-section" aria-labelledby="manual-license-title">
+					<h3 id="manual-license-title" class="manual-section-title">このマニュアルのライセンス</h3>
+					<p>アプリ本体のGPL-3.0-onlyは、このマニュアルには適用されません。本文とマニュアル用のHTML・CSSには、現時点でCC0などの文書用ライセンスを設けていません。</p>
+					<p>本体のGPLによる改変・再配布の許可が、そのままマニュアル全体に適用されるわけではありません。</p>
+					<div class="manual-callout manual-callout--spec">
+						<h4 class="manual-callout-title">仕様：埋め込みアイコンには別のライセンスが適用されます</h4>
+						<p>ボタン見本のSVGアイコンはLucide由来で、ISC／MITライセンスに従います。著作権表示・許諾文・免責条項は、同梱の<a href="../THIRD_PARTY_NOTICES.txt">第三者ライセンス表示</a>に収録しています。アイコンを含む文書を再配布する際は、これらの表示も保持してください。</p>
+					</div>
+					<p>キャラクターと一緒に配布できる簡易マニュアルは、書き換えや再配布ができるひな形として用意する予定です。ひな形を使う場合も、アイコン、ツール本体、キャラクター素材それぞれの条件に従ってください。</p>
+				</section>
+				<section id="third-party" class="manual-section" aria-labelledby="third-party-title">
+					<h3 id="third-party-title" class="manual-section-title">第三者ライセンス</h3>
+					<p>アプリのボタンや、このマニュアルのボタン見本にはLucideアイコンを使っています。付属の文書で、LucideのISCライセンスと、元になったFeatherのMITライセンスを確認できます。</p>
+					<p><a href="../THIRD_PARTY_NOTICES.txt">第三者ライセンス表示を読む</a></p>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：第三者ライセンス表示も一緒に配布してください</h4>
+						<p>キャラクター素材と一緒に本体を再配布する場合も、この文書を同梱してください。</p>
+					</div>
+				</section>
+				<section id="material-terms" class="manual-section" aria-labelledby="material-terms-title">
+					<h3 id="material-terms-title" class="manual-section-title">キャラクター・サンプル素材の利用条件</h3>
+					<p>キャラクター画像や付属素材を使うときは、その配布物に付いている利用条件を確認してください。ツール本体には、上に記載したライセンスが適用されます。</p>
+					<div class="manual-callout manual-callout--warning">
+						<h4 class="manual-callout-title">注意：保存したPNGにも素材の利用条件が関係します</h4>
+						<p>保存したPNGを商用利用したり、他の人に配布したりするときも、使った素材の利用条件を確認してください。</p>
+					</div>
+					<p>本版にはサンプル素材を同梱していません。</p>
+				</section>
+			</section>
+			<footer class="manual-footer"><a href="#top">ページの先頭へ戻る</a></footer>
+		</main>
+	</div>
+</body>
+</html>

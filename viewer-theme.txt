@@ -1,0 +1,10 @@
+; Character Viewer テーマカラー
+; 不正な色や未指定の項目は、標準のグレー系カラーを使います
+
+light.color1 = #910000
+light.color2 = #e0ddc3
+light.color3 = #f5f3e6
+
+dark.color1 = #b5bec7
+dark.color2 = #343a40
+dark.color3 = #282d32

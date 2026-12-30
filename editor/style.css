@@ -1,0 +1,4571 @@
+/* ==========================================================
+   sabunPepper Editor CSS
+========================================================== */
+
+/* CSS構成（適用順を維持する区分を含む）
+   全体の基礎 → メインバー・画面骨格 → 左・中央・右パネル → モーダル・プレビュー → 操作ガイド → レスポンシブ
+   役割見出しを検索して移動。状態・汎用ルール・メディア条件は、既存の上書き順を優先する。
+*/
+
+/*
+   配色はここだけで管理します。
+   :rootにライト配色を定義し、html[data-theme="dark"]で
+   同じ役割名の変数をダーク配色へ切り替えます。
+*/
+
+:root {
+	/* カードの緑と競合しない、明るいニュートラルな作業領域です。 */
+	--color-app-background: #f2f4f7;
+	--color-surface: #fff;
+	--color-status-surface: rgba(255, 255, 255, 0.98);
+	--color-surface-subtle: #f4f7f5;
+	--color-settings-surface: #f2f7f4;
+	--color-thumbnail-surface: #f1f5f5;
+	--color-disabled-surface: #edf2ef;
+	--color-add-tile-surface: rgba(255, 255, 255, 0.72);
+	--color-checker: #e5ebed;
+	--color-text: #223038;
+	--color-text-ui: #2f424a;
+	--color-text-label: #3d545b;
+	--color-text-control: #405b64;
+	--color-text-muted: #597078;
+	--color-text-subtle: #778d95;
+	--color-text-placeholder: #8da1a8;
+	--color-on-accent: #fff;
+	/* パネル境界・入力欄を見分けやすくするため、従来より少し濃い枠線です。 */
+	--color-border: #c5d0d4;
+	--color-border-strong: #aebfc5;
+	--color-border-soft: #c0cdd1;
+	--color-control-border: #9fb3ba;
+	--color-secondary-border: #9fc4ae;
+	--color-accent: #24764d;
+	--color-accent-strong: #1d6e46;
+	--color-accent-hover: #195f3d;
+	--color-accent-text: #1d5d3d;
+	--color-accent-text-strong: #175b3b;
+	--color-accent-subtle: #e2f0e7;
+	--color-accent-subtle-hover: #d0e7d9;
+	--color-accent-hover-surface: #dceee3;
+	--color-accent-selection: #e9f5ee;
+	--color-save-primary: var(--color-accent);
+	/* 薄緑はドラッグ可能な領域へだけ使い、設定欄との役割を分けます。 */
+	--color-drop-border: #6ca887;
+	--color-drop-surface: #e7f5ec;
+	--color-drop-hover: #d3ebdc;
+	--color-drop-target-surface: #f3faf6;
+	--color-layer-insert: rgba(207, 238, 218, 0.9);
+	--color-layer-placeholder: rgba(207, 238, 218, 0.74);
+	--color-part-insert: rgba(207, 238, 218, 0.82);
+	--color-add-tile-text: #2f6544;
+	/* レイヤーカードには、背景と区別できる少し明るい専用の配色を使います。 */
+	--color-layer-card-border: #d4dde0;
+	--color-layer-settings-surface: #fbfefd;
+	--color-layer-parts-surface: #fff;
+	--color-layer-drop-border: #77aa90;
+	--color-layer-drop-surface: #eef8f1;
+	--color-layer-drop-hover: #e3f1e8;
+	--color-layer-drop-target-surface: #f8fcf9;
+	--color-layer-card-active: #277a50;
+	--color-layer-card-selection: #edf7f0;
+	/* スクロールバーは表示領域ごとに背景と馴染ませ、つまみだけを控えめに見せます。 */
+	--color-scrollbar-thumb: #87969c;
+	--color-scrollbar-thumb-hover: #6e8188;
+	--color-scrollbar-dock-track: var(--color-surface);
+	--color-scrollbar-main-track: var(--color-app-background);
+	--color-layer-scrollbar-track: var(--color-layer-drop-surface);
+	--color-layer-scrollbar-thumb: var(--color-layer-drop-border);
+	--color-layer-scrollbar-thumb-hover: var(--color-layer-card-active);
+	--color-danger-border: #c57777;
+	--color-danger-text: #9c3e3e;
+	--color-danger-subtle: #fbeded;
+	--color-error: #b33a3a;
+	--color-warning: #c56b15;
+	--color-warning-text: #aa5a31;
+	--color-warning-surface: #fff4df;
+	/* プレビュー検査表示の共通色。JavaScript側はこの役割名から色を取得します。 */
+	--color-boundary-magenta: #ff00ff;
+	--color-boundary-red: #ff0000;
+	--color-boundary-yellow: #ffff00;
+	--color-boundary-cyan: #00ffff;
+	--color-boundary-blue: #0080ff;
+	--color-boundary-green: #00ff00;
+	--color-boundary-white: #ffffff;
+	--color-boundary-black: #000000;
+	--color-shadow: rgba(31, 50, 58, 0.16);
+	--color-bar-shadow: rgba(31, 50, 58, 0.12);
+	--color-button-highlight: rgb(255 255 255 / 75%);
+	--color-button-shade: rgb(40 45 52 / 16%);
+	--color-dialog-backdrop: rgba(23, 35, 40, 0.34);
+	--color-preview-backdrop: rgba(23, 35, 40, 0.58);
+	/* 操作群の間隔。viewer/style.cssと同じ既定値。アイコンと文字の間隔・一覧の間隔は別管理です。 */
+	--gap-control: 3px;
+	/* 共通UIの役割寸法。ビューアーと同名・同値、編集専用部品は個別指定を維持します。 */
+	--font-control: 0.88rem;
+	--font-caption: 0.8rem;
+	--font-menu: 0.82rem;
+	--control-height: 30px;
+	--compact-control-size: 28px;
+	--icon-size: 16px;
+	--radius-control: 4px;
+	--radius-input: 4px;
+	--radius-compact: 3px;
+	--radius-group: 5px;
+	--radius-dialog: 6px;
+	--space-dialog: 8px;
+	--space-group: 10px;
+	--gap-group: 8px;
+	--gap-field: 4px;
+	--gap-heading: 6px;
+	/* 作者・操作色とは独立したキーボードフォーカスの色。 */
+	--color-focus-ring: #333333;
+	/* 両アプリ共通のパネル・ステータス寸法。色や固有操作の配置は個別に管理します。 */
+	--dock-header-min-height: 39px;
+	--dock-toggle-size: 28px;
+	--dock-icon-size: 16px;
+	--status-bar-height: 26px;
+	/* 操作ガイドはテーマ色と衝突しないよう、中立な濃色で表示します。 */
+	--help-callout-background: #404040;
+	--help-callout-text: #ffffff;
+	--help-callout-border: #202020;
+	--help-highlight: rgb(76 121 163 / 28%);
+	--help-connector: #404040;
+	--help-connector-outline: rgb(255 255 255 / 92%);
+	--help-connector-width: 3px;
+	--help-connector-dot-radius: calc(var(--help-connector-width) * 2);
+	--help-connector-outline-width: 2px;
+}
+
+/*
+   * ダークモード用の役割別配色です。
+   * テーマ設定が付与するhtml[data-theme="dark"]に応じて、
+   * 現在の画面全体が切り替わるよう、ライトモードと同じ変数を上書きします。
+   * 緑は操作・選択・ドロップ先に限定し、背景は青みを含む濃いグレーで整えます。
+*/
+
+:root[data-theme="dark"] {
+	--color-button-highlight: rgb(255 255 255 / 12%);
+	--color-button-shade: rgb(0 0 0 / 35%);
+	color-scheme: dark;
+	--color-focus-ring: #dddddd;
+	--color-app-background: #151c20;
+	--color-surface: #202a2f;
+	--color-status-surface: rgba(32, 42, 47, 0.98);
+	--color-surface-subtle: #273238;
+	--color-settings-surface: #24322b;
+	--color-thumbnail-surface: #263238;
+	--color-disabled-surface: #29343a;
+	--color-add-tile-surface: rgba(40, 60, 49, 0.8);
+	--color-checker: #313d42;
+	--color-text: #e6ecee;
+	--color-text-ui: #dce6e9;
+	--color-text-label: #c4d3d7;
+	--color-text-control: #d0dde1;
+	--color-text-muted: #a8b8bd;
+	--color-text-subtle: #92a6ad;
+	--color-text-placeholder: #82959c;
+	--color-on-accent: #fff;
+	--color-border: #42525a;
+	--color-border-strong: #5b6d75;
+	--color-border-soft: #4e6068;
+	--color-control-border: #60747c;
+	--color-secondary-border: #4e966e;
+	--color-accent: #114514;
+	--color-accent-strong: #399662;
+	--color-accent-hover: #5ac285;
+	--color-accent-text: #73d99c;
+	--color-accent-text-strong: #8ae6ae;
+	--color-accent-subtle: #294838;
+	--color-accent-subtle-hover: #315942;
+	--color-accent-hover-surface: #294d39;
+	--color-accent-selection: #284c39;
+	/* 保存ボタンは白文字とのコントラストを保つ濃い緑にします。 */
+	--color-save-primary: #24764d;
+	--color-drop-border: #4e966e;
+	--color-drop-surface: #1c3b2b;
+	--color-drop-hover: #245138;
+	--color-drop-target-surface: #284c39;
+	--color-layer-insert: rgba(63, 139, 95, 0.88);
+	--color-layer-placeholder: rgba(63, 139, 95, 0.72);
+	--color-part-insert: rgba(63, 139, 95, 0.8);
+	--color-add-tile-text: #a8e8bf;
+	--color-layer-card-border: #42525a;
+	--color-layer-settings-surface: #24322b;
+	--color-layer-parts-surface: #202a2f;
+	--color-layer-drop-border: #4e966e;
+	--color-layer-drop-surface: #1c3b2b;
+	--color-layer-drop-hover: #245138;
+	--color-layer-drop-target-surface: #284c39;
+	--color-layer-card-active: #44ae73;
+	--color-layer-card-selection: #284c39;
+	--color-scrollbar-thumb: #70838b;
+	--color-scrollbar-thumb-hover: #8ca0a8;
+	--color-scrollbar-dock-track: var(--color-surface);
+	--color-scrollbar-main-track: var(--color-app-background);
+	--color-layer-scrollbar-track: var(--color-layer-drop-surface);
+	--color-layer-scrollbar-thumb: var(--color-layer-drop-border);
+	--color-layer-scrollbar-thumb-hover: var(--color-accent);
+	--color-danger-border: #d47878;
+	--color-danger-text: #ff9a9a;
+	--color-danger-subtle: #38282b;
+	--color-error: #ff9292;
+	--color-warning: #e3ae5f;
+	--color-warning-text: #f1b476;
+	--color-warning-surface: #4a391d;
+	--color-shadow: rgba(0, 0, 0, 0.38);
+	--color-bar-shadow: rgba(0, 0, 0, 0.32);
+	--color-dialog-backdrop: rgba(0, 0, 0, 0.58);
+	--color-preview-backdrop: rgba(0, 0, 0, 0.72);
+	--help-callout-background: #f4f4f4;
+	--help-callout-text: #2c2c2c;
+	--help-callout-border: #cdcdcd;
+	--help-highlight: rgb(146 190 236 / 25%);
+	--help-connector: #f4f4f4;
+	--help-connector-outline: rgb(0 0 0 / 78%);
+}
+
+/* ==========================================================
+   全体の基礎 / リセット・文字・フォーカス・SVG・ローダー
+========================================================== */
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 14px;
+	height: 100%;
+}
+
+body {
+	height: 100%;
+	margin: 0;
+	overflow: hidden;
+	background: var(--color-app-background);
+	color: var(--color-text);
+	font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+/* キーボードの操作位置は選択色と区別。スイッチ等は代理表示側にも指定します。 */
+
+:is(button, input, select, textarea, summary, a[href], [tabindex]):focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+/* SVGスプライト本体は描画せず、各 <use> 参照だけをボタン内へ表示します。 */
+
+.icon-sprite {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+/* Lucide SVGは currentColor を使うため、ボタン状態ごとの文字色を自動継承します。 */
+
+.icon {
+	display: block;
+	width: 1em;
+	height: 1em;
+	margin: auto;
+}
+
+/* 汎用ローダー / SVG回転・動きを減らす設定 */
+
+.ui-loading-icon {
+	animation: ui-loading-spin .8s linear infinite;
+	transform-origin: center;
+}
+
+@keyframes ui-loading-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ui-loading-icon {
+		animation: none;
+	}
+}
+
+/* アプリバー・編集領域・下部ステータスを一つの画面内に収めます。 */
+
+.app-shell {
+	display: grid;
+	height: 100dvh;
+	grid-template-rows: 38px auto minmax(0, 1fr) var(--status-bar-height);
+}
+
+/* ==========================================================
+   メインバー / 文書操作・履歴・表示切替・メニュー
+========================================================== */
+
+.command-bar {
+	min-width: 0;
+	grid-row: 1;
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: var(--gap-control);
+	padding: 0 7px;
+	border-bottom: 1px solid var(--color-border);
+	box-shadow: 0 1px 2px var(--color-bar-shadow);
+	background: var(--color-surface);
+}
+
+.concurrent-editor-warning {
+	grid-row: 2;
+	display: flex;
+	min-height: 25px;
+	align-items: center;
+	padding: 3px 10px;
+	border-bottom: 1px solid var(--color-warning);
+	background: var(--color-warning-surface);
+	color: var(--color-warning-text);
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+.concurrent-editor-warning[hidden] {
+	display: none;
+}
+
+.app-mark {
+	display: grid;
+	width: 25px;
+	height: 25px;
+	place-items: center;
+	border-radius: 4px;
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	font-size: 0.66rem;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+}
+
+.editing-command-group {
+	display: flex;
+	min-width: 0;
+	align-items: stretch;
+	gap: 0;
+	border: 1px solid var(--color-border);
+	border-radius: 3px;
+	background: var(--color-surface-subtle);
+}
+
+.app-editing-context {
+	display: flex;
+	max-width: min(310px, 24vw);
+	align-items: center;
+	overflow: hidden;
+	padding: 0 7px;
+	border-radius: 2px 0 0 2px;
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ビューアーの下書き印と同じ警告色。長い編集中ラベルに隠されない独立要素です。 */
+
+.config-dirty-mark {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	padding: 0 4px;
+	color: var(--color-warning);
+	font-size: 1rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.config-dirty-mark[hidden] {
+	display: none;
+}
+
+.editing-command-group .app-command-menu {
+	/* 右端の保存ボタンを外枠へ密着させ、灰色の細い隙間を作らない。 */
+	padding: 0 0 0 2px;
+}
+
+/* 枠線を持たないコマンド項目で、Webページではなくアプリのメニューバーらしく見せます。 */
+
+.app-command-menu {
+	display: flex;
+	align-items: center;
+	gap: 1px;
+}
+
+.command-button {
+	display: inline-flex;
+	height: var(--compact-control-size);
+	align-items: center;
+	gap: 5px;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-compact);
+	background: transparent;
+	color: var(--color-text-ui);
+	font-size: 0.85rem;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.command-button:hover,
+.command-button:focus-visible {
+	background: var(--color-accent-hover-surface);
+	color: var(--color-accent-hover);
+}
+
+.command-button:disabled,
+.command-button:disabled:hover {
+	background: transparent;
+	color: var(--color-text-subtle);
+}
+
+.command-button .icon {
+	width: var(--icon-size);
+	height: var(--icon-size);
+}
+
+.command-button.is-primary {
+	color: var(--color-accent-strong);
+	font-weight: 700;
+}
+
+.command-button.is-primary:hover,
+.command-button.is-primary:focus-visible {
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+}
+
+/* 直接保存の分割ボタンは、主操作とメニューを一組に見せます。 */
+
+.config-save-command {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.config-save-command.is-split #export-config-btn {
+	border-radius: 3px 0 0 3px;
+}
+
+.config-save-menu[hidden],
+.config-save-menu-button[hidden] {
+	display: none;
+}
+
+.command-separator {
+	width: 1px;
+	height: 20px;
+	margin: 0 3px;
+	background: var(--color-border);
+}
+
+.app-command-spacer {
+	flex: 1;
+}
+
+.app-history-controls {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.history-count {
+	min-width: 2.6em;
+	color: var(--color-text-subtle);
+	font-size: 0.72rem;
+	text-align: center;
+}
+
+.app-history-button {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	place-items: center;
+	padding: 0;
+	border-color: transparent;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--color-text-control);
+}
+
+.app-history-button:hover,
+.app-history-button:focus-visible {
+	background: var(--color-accent-hover-surface);
+	color: var(--color-accent-hover);
+}
+
+.app-history-button .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.app-history-button:disabled,
+.app-history-button:disabled:hover {
+	background: transparent;
+	color: var(--color-text-subtle);
+}
+
+/* 表示方式と最大列を一つの枠へまとめる。構造用クラスはViewerと共通。 */
+
+.app-layer-view-controls {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	white-space: nowrap;
+}
+
+.app-layer-view-label {
+	margin-left: 3px;
+}
+
+.app-layer-view-group {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 1px 2px;
+	border: 1px solid var(--color-border);
+	border-radius: 3px;
+	background: var(--color-surface-subtle);
+}
+
+.app-layer-columns-label {
+	margin-left: 2px;
+}
+
+.app-layer-view-group button {
+	display: grid;
+	width: 26px;
+	height: 26px;
+	min-height: 0;
+	place-items: center;
+	padding: 0;
+	border-color: transparent;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--color-text-control);
+	font: inherit;
+}
+
+.app-layer-view-group button:hover {
+	background: var(--color-accent-hover-surface);
+	color: var(--color-accent-hover);
+}
+
+.app-layer-view-group button.is-selected {
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	font-weight: 700;
+}
+
+.app-layer-view-group .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.app-more-menu-wrap {
+	position: relative;
+}
+
+.app-more-menu-button,
+.app-help-button {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	margin-left: 0px;
+	padding: 0;
+	place-items: center;
+	border-color: transparent;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--color-text-control);
+	font-size: 1.1rem;
+}
+
+.app-more-menu-button:hover,
+.app-help-button:hover {
+	background: var(--color-accent-hover-surface);
+	color: var(--color-accent-hover);
+}
+
+.app-more-menu-button .icon,
+.app-help-button .icon {
+	width: 16px;
+	height: 16px;
+}
+
+/* メインバーのメニュー枠・項目は共通の見た目に揃えます。 */
+
+.app-more-menu-popover,
+.editor-project-menu,
+.config-save-menu {
+	position: absolute;
+	z-index: 30;
+	top: 32px;
+	width: 164px;
+	padding: 4px;
+	border: 1px solid var(--color-border-strong);
+	box-shadow: 0 3px 9px var(--color-shadow);
+	background: var(--color-surface);
+}
+
+.app-more-menu-popover {
+	right: 0;
+	display: none;
+	width: min(248px, calc(100vw - 16px));
+	/* 設定項目が増えても、小さい画面から末尾まで操作できます。 */
+	max-height: calc(100vh - var(--more-menu-top, 46px) - 8px);
+	overflow-y: auto;
+}
+
+.app-more-menu-popover.is-open {
+	display: block;
+}
+
+.app-more-menu-popover button,
+.editor-project-menu button,
+.config-save-menu button {
+	width: 100%;
+	height: 29px;
+	padding: 0 8px;
+	border-color: transparent;
+	border-radius: 2px;
+	background: transparent;
+	color: var(--color-text-ui);
+	font-size: var(--font-menu);
+	text-align: left;
+}
+
+.app-more-menu-popover button:hover,
+.editor-project-menu button:hover,
+.config-save-menu button:hover,
+.config-save-menu button:focus-visible {
+	background: var(--color-accent-hover-surface);
+	color: var(--color-accent-hover);
+}
+
+.app-more-menu-group {
+	padding: 2px 0;
+}
+
+.app-more-menu-heading {
+	padding: 3px 8px 4px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	font-weight: 700;
+}
+
+.app-more-menu-popover .theme-menu-item,
+.app-more-menu-popover .debug-mode-menu-item,
+.app-more-menu-popover .zoom-wheel-menu-item,
+.app-more-menu-popover .zoom-shortcut-menu-item,
+.app-more-menu-popover .save-download-menu-item,
+.app-more-menu-popover .json-format-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.app-more-menu-popover .menu-check {
+	display: inline-grid;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	place-items: center;
+	color: transparent;
+}
+
+.app-more-menu-popover .theme-menu-item[aria-checked="true"] .menu-check,
+.app-more-menu-popover .debug-mode-menu-item[aria-checked="true"] .menu-check,
+.app-more-menu-popover .zoom-wheel-menu-item[aria-checked="true"] .menu-check,
+.app-more-menu-popover .zoom-shortcut-menu-item[aria-checked="true"] .menu-check,
+.app-more-menu-popover .save-download-menu-item[aria-checked="true"] .menu-check,
+.app-more-menu-popover .json-format-menu-item[aria-checked="true"] .menu-check {
+	color: inherit;
+}
+
+.app-more-menu-separator {
+	height: 1px;
+	margin: 3px 4px;
+	background: var(--color-border);
+}
+
+/* ==========================================================
+   共通見出し・下部ステータスバー
+========================================================== */
+
+h1,
+h2,
+p {
+	margin-top: 0;
+}
+
+.status-bar {
+	grid-row: 4;
+	position: relative;
+	z-index: 2;
+	display: flex;
+	height: var(--status-bar-height);
+	min-height: var(--status-bar-height);
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	overflow: hidden;
+	padding: 0 10px;
+	border-top: 1px solid var(--color-border);
+	box-shadow: 0 -1px 2px var(--color-bar-shadow);
+	background: var(--color-status-surface);
+}
+
+/* 1行固定のステータスバー内では、p要素の標準行間ではなく高さ全体を基準に垂直中央へ揃えます。 */
+
+.status-bar > p {
+	display: flex;
+	height: 100%;
+	min-width: 0;
+	align-items: center;
+	margin: 0;
+	line-height: 1;
+}
+
+.status-bar .validation-message {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.document-state {
+	flex: none;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	white-space: nowrap;
+}
+
+.document-state.is-exported {
+	color: var(--color-accent);
+}
+
+/* 左右ドックと中央編集欄を、画面内のグリッドとして固定します。 */
+
+/* ==========================================================
+   画面骨格 / ドック・プロジェクトメニュー・起動画面
+========================================================== */
+
+.editor-shell {
+	grid-row: 3;
+	display: grid;
+	min-height: 0;
+	position: relative;
+	--settings-dock-width: 350px;
+	--navigator-dock-width: 250px;
+	grid-template-columns: 46px minmax(0, 1fr) 46px;
+}
+
+/* 左右ドックの開閉ボタンサイズ */
+
+.dock-toggle .icon {
+	width: var(--dock-icon-size);
+	height: var(--dock-icon-size);
+}
+
+/* プロジェクト・保存メニューと未選択・読み込み中画面 */
+
+.editor-project-menu-wrap {
+	position: relative;
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.editor-project-open-button {
+	border-radius: 3px 0 0 3px;
+}
+
+.app-help-button.editor-project-history-menu-button,
+.app-help-button.config-save-menu-button {
+	width: 20px;
+	padding: 0;
+	border-radius: 0 3px 3px 0;
+}
+
+.app-help-button.editor-project-history-menu-button {
+	border-left-color: var(--color-border);
+}
+
+/* 保存の主ボタンと三角ボタンは、ビューアーのPNG保存と同じ強調形にします。 */
+
+.config-save-command #export-config-btn,
+.config-save-command .config-save-menu-button,
+.config-save-command #export-config-btn:hover,
+.config-save-command #export-config-btn:focus-visible,
+.config-save-command .config-save-menu-button:hover,
+.config-save-command .config-save-menu-button:focus-visible {
+	border-color: var(--color-save-primary);
+	background: var(--color-save-primary);
+	color: var(--color-on-accent);
+}
+
+.config-save-command .config-save-menu-button,
+.config-save-command .config-save-menu-button:hover,
+.config-save-command .config-save-menu-button:focus-visible {
+	border-left-color: color-mix(in srgb, var(--color-on-accent) 38%, transparent);
+}
+
+.editor-project-history-menu-button .icon,
+.config-save-menu-button .icon {
+	width: 13px;
+	height: 13px;
+}
+
+.editor-project-menu {
+	left: 0;
+	width: 280px;
+	max-width: calc(100vw - 24px);
+}
+
+.config-save-menu {
+	right: 0;
+	width: 280px;
+	max-width: calc(100vw - 24px);
+}
+
+.editor-project-menu button,
+.config-save-menu button {
+	display: block;
+	white-space: nowrap;
+}
+
+.editor-project-menu-heading {
+	padding: 3px 8px 5px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	font-weight: 700;
+}
+
+.editor-recent-project-list {
+	display: grid;
+	gap: 1px;
+}
+
+.editor-project-menu .editor-recent-project-item {
+	display: grid;
+	height: auto;
+	min-height: 40px;
+	align-content: center;
+	gap: 1px;
+	padding-block: 4px;
+}
+
+.editor-recent-project-name,
+.editor-recent-project-folder {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--font-caption);
+}
+
+.editor-recent-project-name {
+	font-weight: 700;
+}
+
+.editor-recent-project-folder {
+	color: var(--color-text-muted);
+	font-size: 0.7rem;
+}
+
+.editor-recent-project-message {
+	margin: 0;
+	padding: 7px 8px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+.editor-recent-project-message[hidden] {
+	display: none;
+}
+
+/* 開始画面専用。通常のメインバー操作へ外観を波及させません。 */
+.editor-project-start {
+	width: 100%;
+	min-width: 0;
+	min-height: 220px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: safe center;
+	gap: 12px;
+	padding: 24px 20px;
+	overflow: auto;
+	text-align: center;
+	color: var(--color-text);
+	background: var(--color-app-background);
+}
+
+.editor-project-start > h2 {
+	flex: 0 0 auto;
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.editor-project-start > p {
+	flex: 0 0 auto;
+	max-width: 36em;
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.editor-project-start .command-button {
+	flex: 0 0 auto;
+	width: auto;
+	height: auto;
+	min-height: 36px;
+	margin: 0;
+	padding: 8px 12px;
+	gap: 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: var(--radius-control);
+	color: var(--color-accent-text);
+	background: var(--color-accent-subtle);
+	font-size: var(--font-control);
+	line-height: 1.5;
+	white-space: normal;
+}
+
+.editor-project-start .command-button:hover:not(:disabled) {
+	background: var(--color-accent-subtle-hover);
+	border-color: var(--color-control-border);
+}
+
+.editor-project-start .command-button:not(:disabled) {
+	box-shadow: inset 0 1px 0 var(--color-button-highlight), inset 0 -1px 0 var(--color-button-shade);
+}
+
+.editor-project-start .command-button:active:not(:disabled) {
+	box-shadow: inset 0 1px 2px var(--color-button-shade);
+}
+
+/* 未選択画面の履歴。メインバーの履歴メニューとは別の通常ボタン一覧です。 */
+
+.editor-start-recent-projects {
+	flex: 0 0 auto;
+	width: min(720px, 100%);
+	min-width: 0;
+	margin-top: 12px;
+	text-align: left;
+}
+
+.editor-start-recent-projects[hidden] {
+	display: none;
+}
+
+.editor-start-recent-projects h3 {
+	margin: 0 0 8px;
+	font-size: 0.9rem;
+}
+
+.editor-start-recent-project-list {
+	display: grid;
+	gap: 6px;
+	max-height: min(52vh, 520px);
+	overflow-y: auto;
+}
+
+.editor-start-recent-project-item {
+	font-size: var(--font-control);
+	line-height: 1.5;
+	display: grid;
+	min-width: 0;
+	min-height: 44px;
+	align-content: center;
+	gap: 2px;
+	padding: 6px 10px;
+	border: 1px solid var(--color-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	text-align: left;
+	cursor: pointer;
+}
+
+/* 開始画面の履歴はViewerと同じ名前／補足の文字階層にします。 */
+.editor-start-recent-project-item .editor-recent-project-name {
+	font-size: var(--font-control);
+}
+
+.editor-start-recent-project-item .editor-recent-project-folder {
+	font-size: var(--font-caption);
+}
+
+.editor-start-recent-project-item:hover {
+	background: var(--color-accent-subtle);
+}
+
+.editor-start-recent-project-item:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.editor-start-recent-project-message {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: 0.8rem;
+}
+
+.editor-start-recent-project-message[hidden] {
+	display: none;
+}
+
+@media (max-height: 740px) and (min-width: 700px) {
+	.editor-start-recent-project-list.two-column-eligible {
+		grid-auto-flow: column;
+		grid-template-rows: repeat(5, minmax(44px, auto));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+#editor-project-menu-wrap[hidden],
+#editor-project-menu[hidden],
+#editor-project-start[hidden],
+#editor-start-open-project[hidden] {
+	display: none;
+}
+
+body.editor-project-empty #editor-shell {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 280px;
+}
+
+body.editor-project-empty #editor-shell > :not(#editor-project-start) {
+	display: none;
+}
+
+.editor-shell.with-settings-dock {
+	grid-template-columns: var(--settings-dock-width) minmax(0, 1fr) 46px;
+}
+
+.editor-shell.with-navigator {
+	grid-template-columns: 46px minmax(0, 1fr) var(--navigator-dock-width);
+}
+
+.editor-shell.with-settings-dock.with-navigator {
+	grid-template-columns: var(--settings-dock-width) minmax(0, 1fr) var(
+			--navigator-dock-width
+		);
+}
+
+.editor-dock-resizer {
+	position: absolute;
+	z-index: 3;
+	top: 0;
+	bottom: 0;
+	width: 7px;
+	cursor: col-resize;
+	touch-action: none;
+}
+
+.editor-left-resizer {
+	left: calc(var(--settings-dock-width) - 3px);
+}
+
+.editor-right-resizer {
+	right: calc(var(--navigator-dock-width) - 3px);
+}
+
+/* リサイズの目印は境界上の2px線。ドラッグ中も強調を維持する。 */
+.editor-dock-resizer::after {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 1px;
+	width: 2px;
+	background: transparent;
+	content: "";
+	pointer-events: none;
+}
+.editor-right-resizer::after {
+	left: auto;
+	right: 1px;
+}
+.editor-dock-resizer:hover::after,
+.editor-dock-resizer.is-resizing::after {
+	background: var(--color-accent-strong);
+}
+
+.editor-layout {
+	grid-column: 2;
+	min-height: 0;
+	min-width: 0;
+	overflow: auto;
+	overflow-anchor: none;
+	padding: 10px;
+}
+
+/* 中央編集領域：トラックは周囲の作業領域に溶かし、つまみだけをグレーで示します。 */
+
+.editor-layout {
+	scrollbar-color: var(--color-scrollbar-thumb)
+		var(--color-scrollbar-main-track);
+}
+
+.editor-layout::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+.editor-layout::-webkit-scrollbar-track,
+.editor-layout::-webkit-scrollbar-corner {
+	background: var(--color-scrollbar-main-track);
+}
+
+.editor-layout::-webkit-scrollbar-thumb {
+	border: 2px solid var(--color-scrollbar-main-track);
+	border-radius: 999px;
+	background: var(--color-scrollbar-thumb);
+}
+
+.editor-layout::-webkit-scrollbar-thumb:hover {
+	background: var(--color-scrollbar-thumb-hover);
+}
+
+.settings-panel,
+.layer-navigator {
+	min-height: 0;
+	border: 0 solid var(--color-border);
+	background: var(--color-surface);
+	overflow: hidden;
+}
+
+.settings-panel {
+	/* デスクトップでは、中央編集領域に面する内側だけを少し太く区切ります。 */
+	grid-column: 1;
+	display: flex;
+	width: auto;
+	flex-direction: column;
+	border-inline-end-width: 2px;
+}
+
+.editor-shell.with-settings-dock .settings-panel {
+	width: auto;
+}
+
+.layer-navigator {
+	grid-column: 3;
+	width: auto;
+	border-inline-start-width: 2px;
+}
+
+.editor-shell.with-navigator .layer-navigator {
+	width: auto;
+}
+
+.dock-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	min-height: var(--dock-header-min-height);
+	padding: 4px;
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-accent-subtle);
+}
+
+.dock-title {
+	overflow: hidden;
+	color: var(--color-text-ui);
+	font-size: 0.9rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 0px 4px;
+}
+
+.dock-toggle {
+	display: grid;
+	width: var(--dock-toggle-size);
+	height: var(--dock-toggle-size);
+	place-items: center;
+	min-height: 0;
+	padding: 0;
+	border: 1px solid var(--color-border-soft);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-accent-text);
+	font-weight: 700;
+}
+
+.settings-panel .dock-toggle {
+	order: 2;
+	margin-left: auto;
+}
+
+.dock-toggle:hover {
+	background: var(--color-accent-subtle-hover);
+}
+
+.settings-panel-content {
+	min-height: 0;
+	padding: 12px;
+	overflow-y: auto;
+}
+
+/* 左右ドック：パネルの白地と同じトラックに、控えめなグレーのつまみを置きます。 */
+
+.settings-panel-content,
+.layer-navigator ol,
+.layer-navigator.is-collapsed .compact-layer-navigator-list {
+	scrollbar-color: var(--color-scrollbar-thumb)
+		var(--color-scrollbar-dock-track);
+}
+
+.settings-panel-content::-webkit-scrollbar,
+.layer-navigator ol::-webkit-scrollbar,
+.layer-navigator.is-collapsed .compact-layer-navigator-list::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+.settings-panel-content::-webkit-scrollbar-track,
+.settings-panel-content::-webkit-scrollbar-corner,
+.layer-navigator ol::-webkit-scrollbar-track,
+.layer-navigator ol::-webkit-scrollbar-corner,
+.layer-navigator.is-collapsed
+	.compact-layer-navigator-list::-webkit-scrollbar-track,
+.layer-navigator.is-collapsed
+	.compact-layer-navigator-list::-webkit-scrollbar-corner {
+	background: var(--color-scrollbar-dock-track);
+}
+
+.settings-panel-content::-webkit-scrollbar-thumb,
+.layer-navigator ol::-webkit-scrollbar-thumb,
+.layer-navigator.is-collapsed
+	.compact-layer-navigator-list::-webkit-scrollbar-thumb {
+	border: 2px solid var(--color-scrollbar-dock-track);
+	border-radius: 999px;
+	background: var(--color-scrollbar-thumb);
+}
+
+.settings-panel-content::-webkit-scrollbar-thumb:hover,
+.layer-navigator ol::-webkit-scrollbar-thumb:hover,
+.layer-navigator.is-collapsed
+	.compact-layer-navigator-list::-webkit-scrollbar-thumb:hover {
+	background: var(--color-scrollbar-thumb-hover);
+}
+
+.compact-preview-trigger {
+	display: none;
+}
+
+.settings-panel.is-collapsed {
+	background: var(--color-accent-subtle);
+	align-items: stretch;
+}
+
+.settings-panel.is-collapsed .dock-toolbar {
+	flex: 1;
+	align-items: center;
+	justify-content: flex-start;
+	flex-direction: column;
+	gap: var(--gap-control);
+	padding: 4px;
+}
+
+.settings-panel.is-collapsed .dock-title,
+.layer-navigator.is-collapsed .dock-title {
+	display: none;
+}
+
+.settings-panel.is-collapsed .settings-panel-content {
+	display: none;
+}
+
+.settings-panel.is-collapsed .dock-toggle {
+	order: 0;
+	width: var(--dock-toggle-size);
+	height: var(--dock-toggle-size);
+	margin-left: 0;
+}
+
+.settings-panel.is-collapsed .compact-preview-trigger {
+	order: 2;
+	display: grid;
+	width: 38px;
+	height: 38px;
+	min-height: 38px;
+	padding: 2px;
+	border: 1px solid var(--color-border-soft);
+	border-radius: 0;
+	background-color: var(--color-surface);
+	background-image: linear-gradient(
+			45deg,
+			var(--color-checker) 25%,
+			transparent 25%
+		),
+		linear-gradient(-45deg, var(--color-checker) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-checker) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-checker) 75%);
+	background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+	background-size: 8px 8px;
+}
+
+.compact-preview-trigger:hover {
+	border-color: var(--color-accent);
+	background-color: var(--color-accent-selection);
+}
+
+.compact-preview-trigger canvas {
+	display: block;
+	max-width: 32px;
+	max-height: 32px;
+	width: auto;
+	height: auto;
+}
+
+/* ==========================================================
+   左パネル・カードの基礎 / キャラクター・基本設定
+========================================================== */
+
+.panel {
+	padding: var(--space-group);
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	border-radius: var(--radius-group);
+}
+
+/* カード共通の先行定義。中央レイヤー編集の後続定義がpaddingを上書きするため、順序を維持。 */
+
+.layer-card {
+	padding: 10px;
+	border: 1px solid var(--color-layer-card-border);
+	background: var(--color-layer-parts-surface);
+}
+
+/* 設定群は下線中心。プレビューと中央カードの境界は維持します。 */
+.settings-panel-content > .panel {
+	position: relative;
+	padding: 0 0 12px;
+	border: 0;
+	border-radius: 0;
+}
+
+/* 内容の余白を親へ集約。設定間の線だけをペイン端まで延ばす。 */
+.settings-panel-content > .panel + .panel {
+	margin-top: 0;
+	padding-top: 12px;
+}
+
+.settings-panel-content > .character-panel::after {
+	content: "";
+	position: absolute;
+	left: -12px;
+	right: -12px;
+	bottom: 0;
+	height: 1px;
+	background: var(--color-border);
+	pointer-events: none;
+}
+
+.settings-panel-content > .composition-preview-panel {
+	margin-top: 0;
+}
+
+.panel + .panel {
+	margin-top: var(--gap-group);
+}
+
+.panel h2,
+.layers-heading h2 {
+	margin-bottom: var(--gap-heading);
+	font-size: 1rem;
+}
+
+.character-panel {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 104px;
+	gap: 10px;
+	align-items: start;
+}
+
+.character-info h2 {
+	margin-bottom: 0;
+}
+
+.character-info .help {
+	margin-bottom: 0;
+}
+
+.preview-trigger {
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: 0;
+	/* 透明ピクセルの下にだけ見える、市松模様の確認用背景です。 */
+	background-color: var(--color-surface);
+	background-image: linear-gradient(
+			45deg,
+			var(--color-checker) 25%,
+			transparent 25%
+		),
+		linear-gradient(-45deg, var(--color-checker) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-checker) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-checker) 75%);
+	background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+	background-size: 10px 10px;
+	color: var(--color-text-muted);
+	cursor: zoom-in;
+}
+
+.preview-trigger:hover {
+	border-color: var(--color-accent);
+	background-color: var(--color-surface);
+}
+
+.preview-trigger:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.initial-preview {
+	width: 104px;
+	min-width: 0;
+	align-content: start;
+}
+
+.initial-preview canvas {
+	display: block;
+	max-width: 102px;
+	max-height: 102px;
+	width: auto;
+	height: auto;
+}
+
+.initial-preview span {
+	display: block;
+	width: 100%;
+	padding: 4px 2px;
+	background: var(--color-surface);
+	color: var(--color-text-muted);
+	font-size: 0.66rem;
+	line-height: 1.25;
+	text-align: center;
+}
+
+.basic-fields {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 6px;
+}
+
+/* 基本設定：幅・高さを1組として編集する固定キャンバス */
+
+.canvas-size-fields {
+	min-width: 0;
+}
+
+#config-canvas-label {
+	color: var(--color-text-label);
+}
+
+.canvas-size-inputs {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	font-size: var(--font-control);
+}
+
+.canvas-size-inputs label {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+}
+
+.canvas-size-inputs input {
+	width: 4.8em;
+	box-sizing: border-box;
+	min-width: 0;
+	margin-top: 0;
+}
+
+.canvas-size-fields button {
+	max-width: 100%;
+	white-space: normal;
+	margin-top: 0;
+}
+
+.canvas-size-error {
+	color: var(--color-error);
+	font-size: var(--font-caption);
+	overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   共通フォーム・ボタン・状態 / 部品の後勝ち指定を維持する配置
+========================================================== */
+
+label {
+	display: block;
+	margin-top: var(--gap-field);
+	color: var(--color-text-label);
+	font-size: var(--font-control);
+}
+
+.inline-field {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: 7px;
+	margin-top: 0;
+	white-space: nowrap;
+}
+
+.inline-field > input[type="text"],
+.inline-field > select {
+	min-width: 0;
+	flex: 1;
+	margin-top: 0;
+}
+
+.basic-fields .inline-field > span {
+	flex: 0 0 4.5em;
+}
+
+input[type="text"],
+select {
+	width: 100%;
+	margin-top: 4px;
+}
+
+input[type="text"],
+.canvas-size-inputs input[type="number"],
+select {
+	height: var(--control-height);
+	padding: 6px 7px;
+	border: 1px solid var(--color-control-border);
+	border-radius: var(--radius-input);
+	background: var(--color-surface);
+	color: inherit;
+	font: inherit;
+}
+
+.help {
+	margin: 8px 0 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	line-height: 1.5;
+}
+
+code {
+	padding: 1px 3px;
+	background: var(--color-checker);
+}
+
+button {
+	padding: 6px 9px;
+	border: 1px solid var(--color-accent);
+	border-radius: var(--radius-control);
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	font: var(--font-control) "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+	cursor: pointer;
+}
+
+/* 無効除外で詳細度を上げず、各部品のホバー配色を優先します。 */
+
+button:hover:where(:not(:disabled)) {
+	background-color: var(--color-accent-hover);
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.secondary-button {
+	border-color: var(--color-secondary-border);
+	background: var(--color-accent-subtle);
+	color: var(--color-accent-text);
+}
+
+.secondary-button:hover:where(:not(:disabled)) {
+	background: var(--color-accent-subtle-hover);
+}
+
+/* 独立した通常操作だけの浅い陰影。メインバー・並べ替え・選択操作は除外。 */
+:where(dialog .secondary-button:not(.editor-preview-zoom-button), .part-reference-edit-button, .canvas-size-retrieve, .about-dialog-actions button):not(:disabled, [aria-pressed="true"], [aria-expanded="true"], .is-selected, .is-active) {
+	box-shadow: inset 0 1px 0 var(--color-button-highlight), inset 0 -1px 0 var(--color-button-shade);
+}
+
+:where(dialog .secondary-button:not(.editor-preview-zoom-button), .part-reference-edit-button, .canvas-size-retrieve, .about-dialog-actions button):not(:disabled, [aria-pressed="true"], [aria-expanded="true"], .is-selected, .is-active):active {
+	box-shadow: inset 0 1px 2px var(--color-button-shade);
+}
+
+.danger-button {
+	border-color: var(--color-danger-border);
+	background: var(--color-surface);
+	color: var(--color-danger-text);
+}
+
+.danger-button:hover:where(:not(:disabled)) {
+	background: var(--color-danger-subtle);
+}
+
+.validation-message {
+	color: var(--color-text-muted);
+	font-size: 0.8rem;
+	line-height: 1.5;
+}
+
+.validation-message.error {
+	color: var(--color-error);
+}
+
+.validation-message.success {
+	color: var(--color-accent);
+}
+
+/* ==========================================================
+   左パネル / 合成プレビュー・表示モード設定
+========================================================== */
+
+.composition-preview-panel {
+	margin-top: 10px;
+	padding: 10px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+}
+
+.composition-preview-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.composition-preview-heading h2 {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.composition-preview-heading span {
+	color: var(--color-text-muted);
+	font-size: 0.72rem;
+}
+
+/* 合成プレビューの表示モード操作。常設側は狭いドック幅へ収めます。 */
+
+.editor-preview-display-controls {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--gap-control);
+}
+
+.editor-preview-display-controls-constant {
+	margin-bottom: 8px;
+}
+
+.editor-preview-display-controls-constant select {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+}
+
+.editor-preview-display-controls select {
+	height: var(--compact-control-size);
+	padding: 2px 22px 2px 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	color: var(--color-text);
+	background: var(--color-surface);
+	margin-top: 0;
+}
+
+.editor-preview-display-mode-label {
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	white-space: nowrap;
+}
+
+.editor-preview-toggle {
+	position: relative;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	cursor: pointer;
+	margin-top: 0;
+}
+
+.editor-preview-toggle input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+}
+
+.editor-preview-toggle-track {
+	position: relative;
+	display: block;
+	width: 32px;
+	height: 19px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 999px;
+	background: var(--color-accent-subtle);
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.editor-preview-toggle-track::after {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 13px;
+	height: 13px;
+	border-radius: 50%;
+	background: var(--color-surface);
+	box-shadow: 0 1px 2px var(--color-shadow);
+	content: "";
+	transition: transform 0.15s ease;
+}
+
+.editor-preview-toggle input:checked + .editor-preview-toggle-track {
+	border-color: var(--color-accent);
+	background: var(--color-accent);
+}
+
+.editor-preview-toggle input:checked + .editor-preview-toggle-track::after {
+	transform: translateX(13px);
+}
+
+.editor-preview-toggle input:focus-visible + .editor-preview-toggle-track {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.editor-preview-toggle input:disabled + .editor-preview-toggle-track {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.editor-preview-display-icon-button {
+	display: grid;
+	flex: 0 0 auto;
+	width: var(--compact-control-size);
+	min-width: var(--compact-control-size);
+	height: var(--compact-control-size);
+	place-items: center;
+	padding: 0;
+	border-radius: var(--radius-compact);
+}
+
+/* 基本設定の取得ボタンも、表示設定と同じ控えめな操作色に揃えます。 */
+
+.editor-preview-display-icon-button,
+.canvas-size-retrieve {
+	border: 1px solid var(--color-control-border);
+	color: var(--color-text);
+	background: var(--color-accent-subtle);
+}
+
+.editor-preview-display-icon-button:hover:not(:disabled),
+.canvas-size-retrieve:hover:not(:disabled),
+.editor-preview-display-icon-button[aria-expanded="true"] {
+	background: var(--color-accent-subtle-hover);
+}
+
+.editor-preview-display-icon-button .icon {
+	width: var(--icon-size);
+	height: var(--icon-size);
+}
+
+.editor-preview-display-settings-panel {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 50;
+	box-sizing: border-box;
+	width: min(400px, calc(100vw - 16px));
+	max-height: calc(100vh - 16px);
+	overflow: auto;
+	padding: 12px;
+	border: 1px solid var(--color-control-border);
+	border-radius: var(--radius-group);
+	color: var(--color-text);
+	background: var(--color-surface);
+	box-shadow: 0 8px 25px var(--color-shadow);
+}
+
+.editor-preview-display-settings-panel[hidden] {
+	display: none;
+}
+
+.editor-preview-display-settings-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.editor-preview-display-settings-header strong {
+	flex: 1;
+}
+
+.editor-preview-display-settings-row {
+	display: grid;
+	grid-template-columns: 112px minmax(0, 1fr);
+	align-items: center;
+	gap: var(--gap-field);
+	margin-top: var(--gap-field);
+}
+
+.editor-preview-display-range-number {
+	display: grid;
+	grid-template-columns: minmax(90px, 1fr) 68px auto;
+	align-items: center;
+	gap: 5px;
+}
+
+.editor-preview-display-range-number input[type="range"] {
+	width: 100%;
+	min-width: 90px;
+	accent-color: var(--color-accent);
+}
+
+.editor-preview-display-range-number input[type="number"] {
+	width: 68px;
+	min-width: 0;
+	height: var(--compact-control-size);
+	padding: 3px 5px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	text-align: right;
+}
+
+.editor-preview-boundary-placement-options,
+.editor-preview-boundary-color-options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 5px 11px;
+}
+
+.editor-preview-boundary-placement-options label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	white-space: nowrap;
+}
+
+.editor-preview-boundary-placement-options input,
+.editor-preview-boundary-color-options input {
+	accent-color: var(--color-accent);
+}
+
+.editor-preview-boundary-color-option {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	cursor: pointer;
+}
+
+.editor-preview-boundary-color-option input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.editor-preview-boundary-color-swatch {
+	display: inline-grid;
+	width: 25px;
+	height: 25px;
+	place-items: center;
+	border: 1px solid var(--color-control-border);
+	border-radius: 5px;
+	background: var(--boundary-swatch);
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
+}
+
+.editor-preview-boundary-color-option input:checked + .editor-preview-boundary-color-swatch {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+.editor-preview-boundary-color-swatch > svg {
+	display: none;
+	width: 16px;
+	height: 16px;
+	color: var(--boundary-check, #fff);
+	filter: drop-shadow(0 1px 2px rgb(0 0 0 / 75%));
+}
+
+.editor-preview-boundary-color-option input:checked + .editor-preview-boundary-color-swatch > svg {
+	display: block;
+}
+
+.editor-preview-boundary-color-option input:focus-visible + .editor-preview-boundary-color-swatch {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 3px;
+}
+
+.editor-preview-display-settings-note,
+.editor-preview-display-settings-status {
+	margin: 8px 0 0;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+.editor-preview-display-settings-status {
+	min-height: 1.45em;
+	padding-top: 6px;
+	border-top: 1px solid var(--color-border);
+}
+
+.composition-preview {
+	width: 100%;
+	min-height: 120px;
+	max-height: 402px;
+	overflow: hidden;
+}
+
+.composition-preview canvas {
+	display: block;
+	max-width: 100%;
+	max-height: 400px;
+	width: auto;
+	height: auto;
+}
+
+.editor-preview-stack {
+	position: relative;
+	display: inline-grid;
+	max-width: 100%;
+	place-items: center;
+}
+
+/* レイヤー別モノクロ：元の合成Canvasをサイズ基準として残し、表示だけを重ね替えます。 */
+
+.editor-preview-stack > .layer-monochrome-overlay,
+.editor-preview-stack > .composite-opacity-overlay {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.editor-preview-stack.layer-monochrome-active > canvas:not(.layer-monochrome-overlay),
+.editor-preview-stack.layer-monochrome-active > .editor-preview-images {
+	visibility: hidden;
+}
+
+.editor-preview-stack.composite-opacity-active > canvas:not(.composite-opacity-overlay),
+.editor-preview-stack.composite-opacity-active > .editor-preview-images {
+	visibility: hidden;
+}
+
+.editor-preview-stack > canvas {
+	grid-area: 1 / 1;
+}
+
+.editor-preview-boundary-overlay {
+	z-index: 2;
+	pointer-events: none;
+	image-rendering: pixelated;
+}
+
+.editor-preview-boundary-overlay[hidden] {
+	display: none;
+}
+
+/* ==========================================================
+   中央パネル / レイヤー・パーツ編集
+========================================================== */
+
+.layers-heading {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.layers-heading h2 {
+	margin-bottom: 4px;
+}
+
+.layers-heading p {
+	margin-bottom: 0;
+	color: var(--color-text-muted);
+	font-size: 0.8rem;
+}
+
+/* 表示形式・最大列数は設定JSONではなく、作業者ごとの画面設定です。 */
+
+.layer-card-view-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: end;
+	gap: 8px;
+}
+
+.layer-card-control-group {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	white-space: nowrap;
+}
+
+.layer-card-control-group button {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	min-height: 0;
+	place-items: center;
+	padding: 0;
+}
+
+.layer-card-control-group .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.layer-card-control-group button.is-selected {
+	border-color: var(--color-accent);
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+}
+
+/* 最大列数はユーザー設定。実際の列数はJSが利用可能幅を基に --layer-card-columns へ反映します。 */
+
+#layers-list {
+	display: grid;
+	grid-template-columns: repeat(var(--layer-card-columns, 1), minmax(0, 1fr));
+	gap: 10px;
+}
+
+.layer-card {
+	position: relative;
+	min-width: 0;
+	padding: 0;
+	cursor: grab;
+}
+
+.layer-card.is-dragging {
+	opacity: 0.42;
+	cursor: grabbing;
+}
+
+.layer-card.is-active {
+	border-color: var(--color-layer-card-active);
+}
+
+.layer-card.is-scroll-target {
+	background: var(--color-layer-card-selection);
+}
+
+/* 複数列では周囲のカードを動かさず、対象レイヤーの前後どちらへ入るかを明示します。 */
+
+.layer-card.is-layer-drop-before::after,
+.layer-card.is-layer-drop-after::after {
+	position: absolute;
+	z-index: 4;
+	right: 0;
+	left: 0;
+	display: grid;
+	height: 50%;
+	place-items: center;
+	border: 2px dashed var(--color-accent);
+	background: var(--color-layer-insert);
+	color: var(--color-accent-text-strong);
+	font-size: 0.85rem;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+.layer-card.is-layer-drop-before::after {
+	top: 0;
+	content: "この前へ移動";
+}
+
+.layer-card.is-layer-drop-after::after {
+	bottom: 0;
+	content: "この後へ移動";
+}
+
+/* 1列ではカード間へ実体のプレースホルダーを挿入し、場所を作って示します。 */
+
+.layer-card-drop-placeholder {
+	display: grid;
+	min-height: 56px;
+	grid-column: 1 / -1;
+	place-items: center;
+	border: 2px dashed var(--color-accent);
+	background: var(--color-layer-placeholder);
+	color: var(--color-accent-text-strong);
+	font-size: 0.85rem;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+/* 上下分割（コンパクト）の既定レイアウトです。 */
+
+.layer-card-layout {
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+}
+
+/* 上下・左右分割とも、番号から初期設定までを一つの薄緑の設定エリアとして扱います。 */
+
+.layer-card-settings {
+	order: 0;
+	display: block;
+	background: var(--color-layer-settings-surface);
+}
+
+.layer-card-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 7px 0 0;
+	border: 0;
+	background: transparent;
+}
+
+.layer-number-badge {
+	width: 36px;
+	height: 36px;
+	min-height: 0;
+	padding: 0;
+	border-color: var(--color-secondary-border);
+	border-radius: 0 0 5px 0;
+	background: var(--color-accent-subtle);
+	color: var(--color-accent-text);
+	font-size: 1rem;
+	font-weight: 800;
+}
+
+.layer-number-badge:hover {
+	background: var(--color-accent-subtle-hover);
+}
+
+.layer-card.is-active .layer-number-badge {
+	border-color: var(--color-layer-card-active);
+	background: var(--color-layer-card-active);
+	color: var(--color-on-accent);
+}
+
+.layer-card.is-active .layer-number-badge:hover {
+	background: var(--color-accent-hover);
+}
+
+.layer-card-title {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	color: var(--color-text);
+	font-size: 1rem;
+	font-weight: 800;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.layer-order-buttons {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 5px;
+}
+
+.layer-order-buttons button {
+	display: grid;
+	width: 30px;
+	height: 30px;
+	min-height: 0;
+	place-items: center;
+	padding: 0;
+}
+
+.layer-fields {
+	order: 1;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 5px;
+	padding: 7px;
+}
+
+/* 上下分割ではグループをレイアウトへ影響させず、幅に合わせて項目を並べます。 */
+
+.layer-identity-fields,
+.layer-default-fields,
+.layer-default-meta {
+	display: contents;
+}
+
+/* ラベル幅は文字数に合わせ、各入力欄の右側には次の項目と離れる余白を残します。 */
+
+.layer-fields .inline-field {
+	gap: 4px;
+	padding-right: 1em;
+}
+
+.allow-none-label {
+	display: flex;
+	align-items: center;
+	margin-top: 0;
+	padding-right: 1em;
+	white-space: nowrap;
+}
+
+.allow-none-label input {
+	width: auto;
+	margin: 0 5px 0 0;
+}
+
+.layer-part-count {
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	white-space: nowrap;
+}
+
+/* 上下分割では、見出し内の操作ボタン手前へ表示します。 */
+
+.layer-part-count-stack {
+	margin-left: auto;
+}
+
+.layer-part-count-side {
+	display: none;
+}
+
+/* 点線の外側は白、内側だけを画像のドラッグ領域として薄緑にします。 */
+
+.layer-parts-section {
+	order: 2;
+	min-width: 0;
+	padding: 7px;
+	border-top: 1px solid var(--color-layer-card-border);
+	background: var(--color-layer-parts-surface);
+}
+
+.part-workspace {
+	min-height: 112px;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid transparent;
+	background: var(--color-layer-drop-surface);
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.part-workspace.is-file-dragover {
+	border-style: dashed;
+	border-color: var(--color-layer-card-active);
+	background: var(--color-layer-drop-hover);
+}
+
+/* パーツ移動中は全レイヤーを候補として示し、現在のドロップ先を濃く表示します。 */
+
+.part-workspace.is-part-drag-target {
+	border-style: dashed;
+	border-color: var(--color-secondary-border);
+	background: var(--color-layer-drop-target-surface);
+}
+
+.part-workspace.is-part-dragover {
+	border-style: dashed;
+	border-color: var(--color-layer-card-active);
+	background: var(--color-layer-drop-hover);
+}
+
+/* レイヤーカード内：横スクロールのトラックもドラッグ領域の一部として淡い緑にします。 */
+
+.part-list {
+	display: flex;
+	min-height: 94px;
+	gap: 8px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overflow-anchor: none;
+	padding-bottom: 2px;
+	scrollbar-color: var(--color-layer-scrollbar-thumb)
+		var(--color-layer-scrollbar-track);
+}
+
+.part-list::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+.part-list::-webkit-scrollbar-track,
+.part-list::-webkit-scrollbar-corner {
+	background: var(--color-layer-scrollbar-track);
+}
+
+.part-list::-webkit-scrollbar-thumb {
+	border: 2px solid var(--color-layer-scrollbar-track);
+	border-radius: 999px;
+	background: var(--color-layer-scrollbar-thumb);
+}
+
+.part-list::-webkit-scrollbar-thumb:hover {
+	background: var(--color-layer-scrollbar-thumb-hover);
+}
+
+.part-item {
+	position: relative;
+	width: 108px;
+	min-width: 108px;
+	padding: 6px;
+	border: 1px solid var(--color-layer-card-border);
+	background: var(--color-layer-parts-surface);
+	cursor: grab;
+}
+
+/* パーツ順の移動先は、タイルを大きく押し分けない細い挿入スロットで示します。 */
+
+.part-drop-slot {
+	align-self: stretch;
+	width: 18px;
+	min-width: 18px;
+	border: 2px dashed var(--color-accent);
+	background: var(--color-part-insert);
+	pointer-events: none;
+}
+
+/* 親タイルのドラッグを優先し、画像だけがブラウザ標準でドラッグされないようにします。 */
+
+.part-item img {
+	-webkit-user-drag: none;
+	user-select: none;
+}
+
+.part-item.is-dragging {
+	cursor: grabbing;
+}
+
+.part-item img,
+.part-preview-placeholder {
+	display: block;
+	width: 100%;
+	height: 86px;
+	object-fit: contain;
+	/* 透過部分の確認用。Canvasを使わずCSS背景だけで市松模様を表示します。 */
+	background-color: var(--color-surface);
+	background-image: linear-gradient(
+			45deg,
+			var(--color-checker) 25%,
+			transparent 25%
+		),
+		linear-gradient(-45deg, var(--color-checker) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-checker) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-checker) 75%);
+	background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+	background-size: 10px 10px;
+}
+
+.part-preview-placeholder {
+	display: grid;
+	place-items: center;
+	color: var(--color-text-placeholder);
+	font-size: 0.76rem;
+}
+
+.part-filename {
+	display: block;
+	margin-top: 4px;
+	overflow: hidden;
+	color: var(--color-text-label);
+	font-size: 0.75rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* パーツの参照状態は画像やファイル名を隠さず、短い文字付きバッジで示します。 */
+
+.part-reference-badges,
+.layer-reference-badges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+}
+
+.part-reference-badges {
+	margin-top: 3px;
+}
+
+.part-reference-badge {
+	box-sizing: border-box;
+	display: inline-block;
+	max-width: 100%;
+	padding: 1px 4px;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 3px;
+	background: var(--color-surface-subtle);
+	color: var(--color-text-muted);
+	font-size: 0.62rem;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.part-reference-badge.is-missing {
+	border-color: var(--color-danger-border);
+	background: var(--color-danger-subtle);
+	color: var(--color-danger-text);
+}
+
+.part-reference-badge.is-unverified,
+.part-reference-badge.is-different,
+.part-reference-badge.is-unknown {
+	border-color: var(--color-warning);
+	background: var(--color-warning-surface);
+	color: var(--color-warning-text);
+}
+
+.part-item button {
+	width: 100%;
+	margin-top: 4px;
+	padding: 4px;
+	font-size: 0.74rem;
+}
+
+.part-item.is-dragging {
+	opacity: 0.45;
+}
+
+.part-item.is-drop-target {
+	border-color: var(--color-accent);
+	background: var(--color-accent-selection);
+}
+
+.part-controls {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+.part-controls button {
+	margin-top: 0;
+}
+
+.part-reference-edit-button {
+	font-size: 0.7rem;
+}
+
+.add-part-tile {
+	display: grid;
+	width: 108px;
+	min-width: 108px;
+	min-height: 108px;
+	align-content: center;
+	gap: 5px;
+	padding: 8px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 0;
+	background: var(--color-add-tile-surface);
+	color: var(--color-add-tile-text);
+	text-align: center;
+	cursor: pointer;
+}
+
+.add-part-tile:hover {
+	border-color: var(--color-layer-card-active);
+	background: var(--color-layer-drop-hover);
+}
+
+.add-part-tile strong {
+	font-size: 0.9rem;
+}
+
+.add-part-tile span {
+	color: var(--color-text-muted);
+	font-size: 0.72rem;
+	line-height: 1.4;
+}
+
+.add-part-tile.is-empty {
+	grid-column: auto;
+}
+
+.missing-note {
+	color: var(--color-warning-text);
+}
+
+/* 左右分割はユーザーが明示的に選んだ時だけ適用し、ブラウザ幅では別形式へ切り替えません。 */
+
+#layers-list[data-layout="side"] .layer-card-layout {
+	display: grid;
+	height: 100%;
+	grid-template-columns: 210px minmax(0, 1fr);
+	min-height: 150px;
+}
+
+#layers-list[data-layout="side"] .layer-card-settings {
+	padding: 0;
+	border-right: 1px solid var(--color-layer-card-border);
+}
+
+#layers-list[data-layout="side"] .layer-card-topbar {
+	margin-bottom: 7px;
+	padding: 0 8px 0 0;
+}
+
+#layers-list[data-layout="side"] .layer-part-count-stack {
+	display: none;
+}
+
+#layers-list[data-layout="side"] .layer-fields {
+	display: block;
+	padding: 0 8px 8px;
+}
+
+#layers-list[data-layout="side"] .layer-identity-fields {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 5px;
+}
+
+/* 表示名・IDと、初期状態に関する設定を薄い線で区切ります。 */
+
+#layers-list[data-layout="side"] .layer-default-fields {
+	display: block;
+	margin-top: 6px;
+	padding-top: 6px;
+	border-top: 1px solid var(--color-border);
+}
+
+#layers-list[data-layout="side"] .layer-fields .inline-field {
+	gap: 7px;
+	padding-right: 0;
+}
+
+/* 左右分割だけはラベル列を固定し、表示名・ID・初期パーツの入力欄を左揃えにします。 */
+
+#layers-list[data-layout="side"] .layer-fields .inline-field > span {
+	flex: 0 0 4.8em;
+}
+
+#layers-list[data-layout="side"] .layer-default-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+#layers-list[data-layout="side"] .allow-none-label {
+	margin: 0;
+	padding-right: 0;
+}
+
+#layers-list[data-layout="side"] .layer-part-count-side {
+	display: inline;
+}
+
+/* 隣のカードだけに横スクロールバーが出ても、余った高さはドラッグ領域を広げて受け止めます。 */
+
+#layers-list[data-layout="side"] .layer-parts-section {
+	display: flex;
+	flex-direction: column;
+	padding: 8px;
+	border-top: 0;
+}
+
+#layers-list[data-layout="side"] .part-workspace {
+	flex: 1;
+}
+
+/* ==========================================================
+   右パネル / レイヤー一覧・最小化レール
+========================================================== */
+
+.layer-navigator {
+	min-height: 42px;
+}
+
+.layer-navigator-content {
+	display: flex;
+	height: calc(100% - var(--dock-header-min-height));
+	flex-direction: column;
+	/* 一覧は右端・下端まで使い、スクロールバーの外側に大きな余白を作りません。 */
+	padding: 10px 0 0 10px;
+}
+
+.layer-navigator.is-collapsed .layer-navigator-content {
+	display: none;
+}
+
+.layer-navigator h2 {
+	margin-bottom: 5px;
+	font-size: 1rem;
+}
+
+.layer-navigator .dock-title {
+	flex: 1;
+	min-width: 0;
+}
+
+.layer-navigator-actions {
+	display: flex;
+	gap: 5px;
+	margin-left: auto;
+}
+
+.layer-navigator-actions button {
+	width: 29px;
+	height: 29px;
+	padding: 0;
+	font-size: 1.05rem;
+}
+
+.layer-navigator-actions .icon {
+	width: 17px;
+	height: 17px;
+}
+
+.layer-order-buttons .icon {
+	width: 17px;
+	height: 17px;
+}
+
+.part-controls .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.layer-navigator.is-collapsed .layer-navigator-actions {
+	flex-direction: column;
+	gap: 4px;
+	margin-left: 0;
+}
+
+.layer-navigator.is-collapsed .dock-toggle {
+	width: var(--dock-toggle-size);
+	height: var(--dock-toggle-size);
+}
+
+.layer-navigator.is-collapsed .layer-navigator-actions button {
+	width: 28px;
+	height: 28px;
+}
+
+.compact-layer-navigator-rail {
+	display: none;
+}
+
+/* 最小化時もレール全体を追従させ、サムネイルだけを見えないスクロール領域にします。 */
+
+.layer-navigator.is-collapsed {
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+}
+
+.layer-navigator.is-collapsed .dock-toolbar {
+	flex-direction: column;
+	flex: none;
+	gap: 4px;
+	padding: 4px;
+}
+
+.layer-navigator.is-collapsed .compact-layer-navigator-rail {
+	background: var(--color-surface);
+	display: flex;
+	min-height: 0;
+	flex: 1;
+	flex-direction: column;
+	gap: 3px;
+	padding-top: 3px;
+}
+
+/* 汎用の .layer-navigator ol より具体的な指定で、展開中は確実に非表示にします。 */
+
+.layer-navigator .compact-layer-navigator-list {
+	display: none;
+}
+
+.layer-navigator.is-collapsed .compact-layer-navigator-list {
+	display: grid;
+	flex: 1;
+	justify-items: center;
+	gap: 4px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+	list-style: none;
+}
+
+.layer-navigator.is-collapsed .compact-layer-navigator-list::-webkit-scrollbar {
+	display: none;
+}
+
+.compact-layer-scroll-button {
+	width: 100%;
+	height: 17px;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: var(--color-accent-subtle);
+	color: var(--color-accent-text);
+	font-size: 0.72rem;
+	line-height: 1;
+}
+
+.compact-layer-scroll-button .icon {
+	width: 15px;
+	height: 15px;
+}
+
+.compact-layer-scroll-button:hover {
+	background: var(--color-accent-subtle-hover);
+}
+
+.compact-layer-scroll-button:disabled {
+	background: var(--color-disabled-surface);
+	color: var(--color-text-placeholder);
+	opacity: 1;
+}
+
+.compact-layer-navigator-item {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	padding: 2px;
+	border: 1px solid var(--color-border-soft);
+	background: var(--color-surface);
+	cursor: grab;
+}
+
+.compact-layer-navigator-item:hover,
+.compact-layer-navigator-item.is-active {
+	border-color: var(--color-accent);
+	background: var(--color-accent-selection);
+}
+
+.compact-layer-navigator-item.is-dragging {
+	opacity: 0.45;
+}
+
+.compact-layer-navigator-item.is-layer-drop-before {
+	box-shadow: inset 0 3px 0 var(--color-accent);
+}
+
+.compact-layer-navigator-item.is-layer-drop-after {
+	box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+.compact-layer-thumbnail,
+.compact-layer-thumbnail-placeholder {
+	display: block;
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+	background: var(--color-thumbnail-surface);
+}
+
+.compact-layer-thumbnail-placeholder {
+	background-color: var(--color-surface);
+	background-image: linear-gradient(
+			45deg,
+			var(--color-checker) 25%,
+			transparent 25%
+		),
+		linear-gradient(-45deg, var(--color-checker) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-checker) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-checker) 75%);
+	background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+	background-size: 8px 8px;
+}
+
+.layer-navigator p {
+	margin-bottom: 12px;
+	color: var(--color-text-muted);
+	font-size: 0.78rem;
+}
+
+.layer-navigator ol {
+	display: grid;
+	flex: 1;
+	gap: 1px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	overflow-anchor: none;
+	/* 空き領域で各レイヤー行を引き伸ばさず、一定の高さで上から積みます。 */
+	align-content: start;
+	list-style: none;
+}
+
+.layer-navigator-item {
+	display: grid;
+	grid-template-columns: 22px 40px minmax(0, 1fr) minmax(0, 0.7fr);
+	align-items: center;
+	gap: 1px;
+	/* スクロール領域は端まで使い、行だけを少し内側へ収めます。 */
+	margin-inline-end: 10px;
+	padding: 2px;
+	border: 1px solid var(--color-border-soft);
+	background: var(--color-surface);
+	color: var(--color-text-ui);
+	cursor: grab;
+	font-size: 0.84rem;
+}
+
+/* 通常一覧は行の下段、最小化レールはサムネイル右上で参照状態を示します。 */
+
+.layer-navigator-item .layer-reference-badges {
+	grid-column: 1 / -1;
+	padding: 1px 2px 0 22px;
+}
+
+.compact-layer-navigator-item .layer-reference-badges {
+	position: absolute;
+	top: -2px;
+	right: -2px;
+	pointer-events: none;
+}
+
+.part-reference-badge.is-compact {
+	min-width: 14px;
+	padding: 0 2px;
+	text-align: center;
+}
+
+.layer-navigator-item:hover,
+.layer-navigator-item.is-active {
+	border-color: var(--color-accent);
+	background: var(--color-accent-selection);
+}
+
+.layer-navigator-item.is-dragging {
+	opacity: 0.45;
+}
+
+.layer-navigator-item.is-layer-drop-before {
+	box-shadow: inset 0 3px 0 var(--color-accent);
+}
+
+.layer-navigator-item.is-layer-drop-after {
+	box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+.layer-number {
+	color: var(--color-text-subtle);
+	font-size: 0.72rem;
+	text-align: right;
+}
+
+.layer-thumbnail,
+.layer-thumbnail-placeholder {
+	width: 40px;
+	height: 32px;
+	object-fit: contain;
+	background: var(--color-thumbnail-surface);
+}
+
+.layer-navigator-thumbnail-button {
+	display: grid;
+	width: 40px;
+	height: 32px;
+	min-height: 0;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+.layer-navigator-thumbnail-button:hover {
+	outline: 1px solid var(--color-accent);
+	outline-offset: -1px;
+	background: var(--color-accent-selection);
+}
+
+.layer-navigator-thumbnail-button:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.layer-thumbnail-placeholder {
+	display: grid;
+	place-items: center;
+	color: var(--color-text-placeholder);
+	font-size: 0.62rem;
+}
+
+/* レイヤー名だけはダブルクリック編集の対象であることを、文字カーソルで示します。 */
+
+.layer-navigator-name {
+	overflow: hidden;
+	cursor: text;
+	font-size: 0.84rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+input.layer-navigator-name-input {
+	box-sizing: border-box;
+	width: 100%;
+	height: 26px;
+	min-width: 0;
+	margin: 0;
+	padding: 2px 4px;
+	border: 1px solid var(--color-accent);
+	border-radius: 3px;
+	background: var(--color-surface);
+	color: inherit;
+	font: inherit;
+	line-height: 1.2;
+}
+
+.layer-navigator-name-input:focus {
+	border-color: var(--color-accent-hover);
+}
+
+.layer-navigator-id {
+	overflow: hidden;
+	color: var(--color-text-subtle);
+	font-size: 0.7rem;
+	text-align: right;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ==========================================================
+   モーダル / 共通操作・削除確認・画像参照・取込
+========================================================== */
+
+/* ツール説明：両アプリで幅・余白・段落・操作欄を揃えます。 */
+.about-dialog {
+	box-sizing: border-box;
+	width: min(92vw, 420px);
+	max-height: 90vh;
+	overflow: auto;
+	padding: 0;
+	border: 1px solid var(--color-control-border);
+	border-radius: var(--radius-dialog);
+	color: var(--color-text);
+	background: var(--color-surface);
+}
+
+.about-dialog::backdrop {
+	background: rgb(0 0 0 / 45%);
+}
+
+.about-dialog form {
+	margin: 0;
+	padding: 0;
+}
+
+.about-dialog h2 {
+	margin: 0;
+	min-height: 37px;
+	padding: 6px 14px;
+	background: var(--color-app-background);
+	border-bottom: 1px solid var(--color-border);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.about-dialog-body {
+	padding: 12px 14px;
+}
+
+.about-dialog-body p {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--color-text-muted, var(--color-muted));
+	font-size: var(--font-caption);
+	line-height: 1.6;
+}
+
+.about-dialog-body p + p {
+	margin-top: 12px;
+}
+
+.about-dialog a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.about-dialog a[aria-disabled="true"] {
+	text-decoration: none;
+	cursor: default;
+}
+
+.about-dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0;
+	min-height: 37px;
+	padding: 3px 14px;
+	background: var(--color-app-background);
+	border-top: 1px solid var(--color-border);
+}
+
+.about-dialog-actions button {
+	min-width: 72px;
+	min-height: var(--control-height);
+	padding: 4px 12px;
+	font-size: var(--font-control);
+}
+
+.delete-dialog {
+	width: min(92vw, 380px);
+	padding: 0;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.delete-dialog::backdrop {
+	background: var(--color-dialog-backdrop);
+}
+
+.delete-dialog form {
+	padding: var(--space-group);
+}
+
+.delete-dialog h2 {
+	margin-bottom: 9px;
+	font-size: 1rem;
+}
+
+.delete-dialog p {
+	margin-bottom: 18px;
+	color: var(--color-text-muted);
+	font-size: 0.88rem;
+}
+
+.dialog-actions {
+	display: flex;
+	justify-content: end;
+	gap: var(--gap-group);
+	flex-wrap: wrap;
+}
+
+.dialog-actions button {
+	min-height: var(--control-height);
+	height: var(--control-height);
+	padding-block: 4px;
+}
+
+/* ダイアログは既存の構造を維持して通常フォームの寸法を共通化します。 */
+
+:is(.delete-dialog, .part-reference-dialog, .other-character-parts-dialog, .part-image-import-dialog, .part-link-audit-dialog) {
+	font-size: var(--font-control);
+	border-radius: var(--radius-dialog);
+}
+
+/* 参照先修復はプロジェクト内候補と直接入力を一つのダイアログにまとめます。 */
+
+.part-reference-dialog {
+	box-sizing: border-box;
+	width: min(92vw, 460px);
+	max-height: min(90vh, 620px);
+	overflow: auto;
+	padding: 0;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.part-reference-dialog::backdrop {
+	background: var(--color-dialog-backdrop);
+}
+
+.part-reference-dialog form {
+	display: grid;
+	gap: var(--gap-group);
+	padding: var(--space-group);
+}
+
+.part-reference-dialog h2 {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.part-reference-dialog p {
+	margin: 0;
+	font-size: var(--font-caption);
+}
+
+.part-reference-field {
+	display: grid;
+	gap: var(--gap-field);
+	color: var(--color-text-label);
+	font-size: var(--font-control);
+	margin-top: 0;
+}
+
+.part-reference-field select,
+.part-reference-field input {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	padding: 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font: inherit;
+}
+
+.part-reference-hint {
+	color: var(--color-text-muted);
+}
+
+.part-reference-status {
+	min-height: 1.2em;
+	color: var(--color-text-muted);
+}
+
+.part-reference-status.is-success {
+	color: var(--color-accent-text);
+}
+
+.part-reference-status.is-warning {
+	color: var(--color-warning-text);
+}
+
+.part-reference-status.is-error {
+	color: var(--color-danger-text);
+}
+
+/* 画像参照選択画面で共用する説明・状態表示。 */
+
+.part-folder-target {
+	font-weight: 600;
+}
+
+.part-folder-hint,
+.part-folder-summary {
+	color: var(--color-text-muted);
+}
+
+.part-folder-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	align-items: end;
+	gap: var(--gap-group);
+	padding: 0 8px;
+}
+
+.part-folder-columns > strong {
+	padding-bottom: 7px;
+	font-size: var(--font-control);
+}
+
+.part-folder-character-field {
+	display: grid;
+	gap: var(--gap-field);
+	min-width: 0;
+	font-size: var(--font-control);
+	font-weight: 600;
+}
+
+.part-folder-character-field select {
+	min-width: 0;
+	width: 100%;
+	padding: 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-weight: normal;
+}
+
+.part-folder-list {
+	display: grid;
+	align-content: start;
+	max-height: min(45vh, 350px);
+	overflow: auto;
+	border: 1px solid var(--color-control-border);
+}
+
+.part-folder-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	align-items: start;
+	gap: 12px;
+	padding: 7px 8px;
+	border-bottom: 1px solid var(--color-border);
+	font-size: 0.78rem;
+}
+
+.part-folder-row:last-child {
+	border-bottom: 0;
+}
+
+.part-folder-row-result {
+	display: flex;
+	align-items: flex-start;
+	gap: 7px;
+	min-width: 0;
+}
+
+.part-folder-row-result input {
+	flex: none;
+	margin: 1px 0 0;
+}
+
+.part-folder-row-name {
+	overflow-wrap: anywhere;
+}
+
+.part-folder-row-status {
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	overflow-wrap: anywhere;
+}
+
+.part-folder-row-status.is-ready {
+	color: var(--color-accent-text);
+}
+
+.part-folder-row-status.is-warning {
+	color: var(--color-warning-text);
+}
+
+.part-folder-row-status.is-error {
+	color: var(--color-danger-text);
+}
+
+.part-folder-status {
+	min-height: 1.2em;
+	color: var(--color-text-muted);
+}
+
+.part-folder-selection-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 0.82rem;
+}
+
+/* 別キャラクターの登録済み画像一覧はフォルダ照合と区別して表示します。 */
+
+.other-character-parts-dialog {
+	box-sizing: border-box;
+	width: min(94vw, 700px);
+	max-height: 90vh;
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.other-character-parts-dialog::backdrop {
+	background: var(--color-dialog-backdrop);
+}
+
+.other-character-parts-dialog form {
+	display: grid;
+	gap: var(--gap-group);
+	padding: var(--space-group);
+}
+
+.other-character-parts-dialog h2 {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.other-character-parts-dialog p {
+	margin: 0;
+	font-size: var(--font-caption);
+}
+
+.other-character-parts-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.other-character-parts-fields > label {
+	flex: 1 1 190px;
+}
+
+.other-character-parts-fields input {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	padding: 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font: inherit;
+	font-weight: normal;
+}
+
+.other-character-parts-layout {
+	display: grid;
+	grid-template-columns: minmax(145px, 0.4fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 10px;
+	min-width: 0;
+}
+
+.other-character-parts-layers {
+	display: grid;
+	align-content: start;
+	gap: 4px;
+	max-height: min(45vh, 350px);
+	overflow: auto;
+}
+
+.other-character-parts-layers button {
+	width: 100%;
+	min-height: 34px;
+	border-color: var(--color-border-soft);
+	background: var(--color-surface);
+	color: var(--color-text-ui);
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.other-character-parts-layers button:hover,
+.other-character-parts-layers button[aria-pressed="true"] {
+	border-color: var(--color-accent);
+	background: var(--color-accent-selection);
+}
+
+.other-character-parts-layers button[aria-pressed="true"] {
+	font-weight: 600;
+}
+
+.other-character-parts-layer-separator {
+	height: 1px;
+	margin: 5px 0;
+	background: var(--color-border);
+}
+
+.other-character-parts-layers .is-special {
+	border-style: dashed;
+}
+
+.other-character-parts-results {
+	min-width: 0;
+}
+
+.other-character-parts-list-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 5px 8px;
+	min-height: 30px;
+	margin-bottom: 5px;
+}
+
+#other-character-parts-count {
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+.other-character-parts-list-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+}
+
+.other-character-parts-list-actions button {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	min-height: 28px;
+	padding: 3px 6px;
+	font-size: var(--font-menu);
+}
+
+.other-character-parts-list-actions .icon {
+	width: var(--icon-size);
+	height: var(--icon-size);
+}
+
+.other-character-parts-list {
+	display: grid;
+	align-content: start;
+	min-height: 110px;
+	max-height: min(45vh, 350px);
+	overflow: auto;
+	border: 1px solid var(--color-control-border);
+}
+
+.other-character-parts-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px;
+	border-bottom: 1px solid var(--color-border);
+	font-size: 0.8rem;
+	content-visibility: auto;
+	contain-intrinsic-size: auto 58px;
+}
+
+.other-character-parts-row:last-child {
+	border-bottom: 0;
+}
+
+.other-character-parts-row input {
+	flex: none;
+	margin: 0;
+}
+
+.other-character-parts-thumbnail {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--color-border);
+	border-radius: 3px;
+	background: var(--color-thumbnail-surface);
+	font-size: 0.65rem;
+	color: var(--color-text-muted);
+}
+
+.other-character-parts-thumbnail > * {
+	grid-area: 1 / 1;
+}
+
+.other-character-parts-thumbnail img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	visibility: hidden;
+}
+
+.other-character-parts-thumbnail img.is-loaded {
+	visibility: visible;
+}
+
+.other-character-parts-row-details {
+	display: grid;
+	gap: 3px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.other-character-parts-row-origin {
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+.other-character-parts-empty {
+	padding: 16px 10px;
+	color: var(--color-text-muted);
+	font-size: 0.82rem;
+}
+
+@media (max-width: 560px) {
+	.other-character-parts-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.other-character-parts-layers {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-height: none;
+	}
+
+	.other-character-parts-layer-separator {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 560px) {
+	.part-folder-columns,
+	.part-folder-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.part-folder-columns > strong {
+		padding-bottom: 0;
+	}
+
+	.part-folder-row-result::before {
+		content: "照合結果：";
+		flex: none;
+		color: var(--color-text-muted);
+		font-size: var(--font-caption);
+	}
+}
+
+/* 外部画像の追加方法は、一行ごとに全選択肢を見渡せる配置にします。 */
+
+.part-image-import-dialog {
+	box-sizing: border-box;
+	width: min(94vw, 790px);
+	max-height: 90vh;
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.part-image-import-dialog::backdrop {
+	background: var(--color-dialog-backdrop);
+}
+
+.part-image-import-dialog form {
+	display: grid;
+	gap: var(--gap-group);
+	padding: var(--space-group);
+}
+
+.part-image-import-dialog h2 {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.part-image-import-dialog p {
+	margin: 0;
+	font-size: var(--font-caption);
+}
+
+.part-image-import-list {
+	display: grid;
+	align-content: start;
+	max-height: min(50vh, 400px);
+	overflow: auto;
+	border: 1px solid var(--color-control-border);
+}
+
+.part-image-import-row {
+	display: grid;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+	gap: 12px;
+	padding: 10px;
+	border-bottom: 1px solid var(--color-border);
+	font-size: 0.8rem;
+}
+
+.part-image-import-row:last-child {
+	border-bottom: 0;
+}
+
+.part-image-import-info {
+	display: grid;
+	align-content: start;
+	gap: 5px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.part-image-import-info small {
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+.part-image-import-options {
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+}
+
+.part-image-import-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: start;
+}
+
+.part-image-import-choices label {
+	display: flex;
+	align-items: flex-start;
+	gap: 5px;
+	font-weight: normal;
+}
+
+/* 追加先の階層設定と一覧絞り込み。hiddenはgrid/flexで上書きしません。 */
+
+.part-image-import-folder-settings:not([hidden]) {
+	display: grid;
+	gap: 9px;
+	margin: 0;
+	padding: 10px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	font-size: 0.8rem;
+}
+
+.part-image-import-folder-settings legend {
+	padding: 0 4px;
+}
+
+.part-image-import-folder-name {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.part-image-import-folder-name input,
+.part-image-import-filter input {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 5px 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font: inherit;
+}
+
+.part-image-import-folder-settings p {
+	overflow-wrap: anywhere;
+	color: var(--color-text-muted);
+}
+
+.part-image-import-filter:not([hidden]) {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 7px;
+	font-size: var(--font-control);
+}
+
+.part-image-import-filter label {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.part-image-import-filter input {
+	width: 150px;
+}
+
+.part-image-import-filter button {
+	padding: 4px 6px;
+	font-size: inherit;
+}
+
+.part-image-import-info details {
+	font-size: var(--font-caption);
+	color: var(--color-warning-text);
+}
+
+.part-image-import-info details small {
+	display: block;
+	margin-top: 3px;
+	overflow-wrap: anywhere;
+}
+
+.part-image-import-options label {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.part-image-import-options input[type="radio"] {
+	flex: none;
+	margin: 2px 0 0;
+	accent-color: var(--color-accent);
+}
+
+.part-image-import-source,
+.part-image-import-rename {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	padding: 5px 6px;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font: inherit;
+}
+
+.part-image-import-rename-wrap {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding-left: 21px;
+}
+
+.part-image-import-rename-wrap > span {
+	flex: none;
+}
+
+.part-image-import-preview {
+	padding-left: 21px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+	.part-image-import-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 7px;
+	}
+}
+
+/* 全パーツの再精査と保存前の明示確認を同じ結果画面で扱います。 */
+
+.part-link-audit-dialog {
+	box-sizing: border-box;
+	width: min(94vw, 650px);
+	max-height: 90vh;
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.part-link-audit-dialog::backdrop {
+	background: var(--color-dialog-backdrop);
+}
+
+.part-link-audit-content {
+	display: grid;
+	gap: var(--gap-group);
+	padding: var(--space-group);
+}
+
+.part-link-audit-content h2,
+.part-link-audit-content p {
+	margin: 0;
+}
+
+.part-link-audit-content h2 {
+	font-size: 1rem;
+}
+
+.part-link-audit-content p {
+	font-size: var(--font-caption);
+	line-height: 1.5;
+}
+
+.part-link-audit-details {
+	display: grid;
+	gap: 12px;
+	max-height: min(45vh, 360px);
+	overflow: auto;
+}
+
+.part-link-audit-details h3 {
+	margin: 0 0 5px;
+	font-size: 0.85rem;
+}
+
+.part-link-audit-details ul {
+	margin: 0;
+	padding-left: 1.4em;
+}
+
+.part-link-audit-details li {
+	margin: 3px 0;
+	overflow-wrap: anywhere;
+	font-size: var(--font-caption);
+}
+
+.part-link-audit-details .is-missing h3 {
+	color: var(--color-danger-text);
+}
+
+.part-link-audit-details .is-unverified h3 {
+	color: var(--color-warning-text);
+}
+
+.part-link-audit-note {
+	color: var(--color-text-muted);
+}
+
+/* V2.5：通常ダイアログは本文の余白を一段にし、上下帯を中立面へ。
+   既存フォームのスクロールを維持し、長い情報では帯も自然に広げる。 */
+:is(.delete-dialog, .part-reference-dialog, .other-character-parts-dialog, .part-image-import-dialog) > form,
+.part-link-audit-content {
+	display: grid;
+	gap: 12px;
+	padding: 12px 14px;
+}
+
+:is(.delete-dialog, .part-reference-dialog, .other-character-parts-dialog, .part-image-import-dialog) > form > h2,
+.part-link-audit-content > h2 {
+	min-height: 37px;
+	margin: -12px -14px 0;
+	padding: 6px 14px;
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-app-background);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.delete-dialog form > p {
+	margin: 0;
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+
+:is(.delete-dialog, .part-reference-dialog, .other-character-parts-dialog, .part-image-import-dialog) > form > .dialog-actions,
+.part-link-audit-content > .dialog-actions,
+.editor-dialog-footer {
+	min-width: 0;
+	min-height: 37px;
+	margin: 0 -14px -12px;
+	padding: 3px 14px;
+	border-top: 1px solid var(--color-border);
+	background: var(--color-app-background);
+	align-items: center;
+}
+
+.editor-dialog-intro {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.editor-dialog-footer {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+}
+
+.editor-dialog-footer > :is(span, .dialog-actions) {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.editor-dialog-footer .dialog-actions {
+	margin-left: auto;
+}
+
+/* ==========================================================
+   拡大プレビュー / 逆引き・倍率・パン・画像補間・HUD
+========================================================== */
+
+.preview-dialog {
+	width: min(92vw, 1000px);
+	max-width: none;
+	max-height: calc(100vh - 20px);
+	overflow: auto;
+	padding: 0;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text);
+	border-radius: var(--radius-dialog);
+}
+
+/* 拡大プレビューの逆引き：表示・解析状態は設定JSONと独立。 */
+
+.preview-part-hit-toggle {
+	position: relative;
+}
+
+.preview-part-hit-toggle[aria-pressed="true"] {
+	background: var(--color-accent-subtle);
+}
+
+.preview-part-hit-toggle.is-failed::after {
+	content: "!";
+	position: absolute;
+	right: 1px;
+	bottom: 0;
+	font-size: 10px;
+	font-weight: bold;
+	color: var(--color-warning-text);
+}
+
+.editor-preview-part-hit-status {
+	display: block;
+	text-align: right;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+.editor-preview-part-hit-status[hidden] {
+	display: none;
+}
+
+.editor-preview-part-hit-tip:not([hidden]) {
+	position: fixed;
+	z-index: 1000;
+	max-width: min(360px, calc(100vw - 16px));
+	padding: 5px 8px;
+	border: 1px solid var(--color-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-size: var(--font-caption);
+	overflow-wrap: anywhere;
+	pointer-events: none;
+}
+
+.editor-preview-part-hit-tip[hidden] {
+	display: none;
+}
+
+.part-item.is-part-hit-target {
+	outline: 2px solid var(--color-accent);
+	outline-offset: -2px;
+}
+
+.preview-dialog::backdrop {
+	background: var(--color-preview-backdrop);
+}
+
+.preview-dialog-close {
+	display: grid;
+	width: 28px;
+	min-width: 28px;
+	height: var(--compact-control-size);
+	place-items: center;
+	margin: 0;
+	padding: 0;
+	border-color: var(--color-secondary-border);
+	background: var(--color-accent-subtle);
+	color: var(--color-accent-text);
+	border-radius: var(--radius-compact);
+}
+
+.preview-dialog-close .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.editor-preview-dialog-toolbar {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--gap-control);
+	min-height: 37px;
+	padding: 4px 8px;
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-app-background);
+}
+
+.editor-preview-dialog-toolbar > strong {
+	white-space: nowrap;
+}
+
+.editor-preview-display-controls-dialog {
+	display: flex;
+	align-items: center;
+	gap: var(--gap-control);
+}
+
+.editor-preview-display-controls-dialog select {
+	width: 142px;
+	min-width: 0;
+}
+
+.editor-preview-dialog-toolbar-spacer {
+	flex: 1;
+}
+
+.editor-preview-zoom-controls {
+	display: flex;
+	align-items: center;
+	gap: var(--gap-control);
+	min-width: 0;
+}
+
+.editor-preview-zoom-range {
+	width: clamp(96px, 14vw, 180px);
+	accent-color: var(--color-accent);
+}
+
+/* 倍率の小数入力と、整数%ずつ進む小さな上下ボタンを分けます。 */
+
+.editor-preview-zoom-number-control {
+	display: inline-flex;
+	flex: 0 0 auto;
+	height: 28px;
+	align-items: stretch;
+	border: 1px solid var(--color-control-border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	overflow: hidden;
+}
+
+.editor-preview-zoom-input {
+	box-sizing: border-box;
+	width: 54px;
+	min-width: 0;
+	padding: 4px 5px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-text);
+	text-align: right;
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	appearance: textfield;
+}
+
+.editor-preview-zoom-input::-webkit-inner-spin-button,
+.editor-preview-zoom-input::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+.editor-preview-zoom-number-steps {
+	display: grid;
+	width: 21px;
+	grid-template-rows: 1fr 1fr;
+	border-left: 1px solid var(--color-control-border);
+}
+
+.editor-preview-zoom-number-step {
+	display: grid;
+	min-width: 0;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-text);
+	box-shadow: none;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.editor-preview-zoom-number-step:hover,
+.editor-preview-zoom-number-step:focus-visible {
+	background: var(--color-accent-subtle);
+}
+
+.editor-preview-zoom-unit {
+	margin-left: -3px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+}
+
+/* 倍率上限の比較試験中だけ、通常表示と取り違えないための印です。 */
+
+.editor-preview-zoom-trial-label:not([hidden]) {
+	padding: 2px 5px;
+	border: 1px solid var(--color-warning);
+	border-radius: 3px;
+	background: var(--color-warning-surface);
+	color: var(--color-warning-text);
+	font-size: 0.7rem;
+	white-space: nowrap;
+}
+
+.editor-preview-zoom-button {
+	display: grid;
+	min-width: 28px;
+	height: var(--compact-control-size);
+	place-items: center;
+	padding: 0 7px;
+	border-radius: var(--radius-compact);
+}
+
+.editor-preview-zoom-button .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.editor-preview-actual-size {
+	min-width: 34px;
+	font-size: var(--font-caption);
+	font-variant-numeric: tabular-nums;
+}
+
+.preview-dialog-view {
+	position: relative;
+}
+
+/* 倍率やパンと独立したガイド専用領域。通常の画像操作は妨げない。 */
+.editor-preview-guide-target {
+	position: absolute;
+	inset: min(80px, 12%);
+	z-index: 16;
+	pointer-events: none;
+}
+
+.preview-dialog:has(> .editor-help-overlay.is-staged) .editor-preview-guide-target {
+	pointer-events: auto;
+}
+
+.preview-dialog-canvas-wrap {
+	position: relative;
+	height: min(72vh, 720px);
+	max-height: calc(100vh - 120px);
+	overflow: auto;
+	background-color: var(--color-surface);
+	background-image: linear-gradient(
+			45deg,
+			var(--color-checker) 25%,
+			transparent 25%
+		),
+		linear-gradient(-45deg, var(--color-checker) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-checker) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-checker) 75%);
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+	background-size: 16px 16px;
+}
+
+.editor-preview-pan-area {
+	position: relative;
+}
+
+.editor-preview-zoom-surface {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: none;
+}
+
+.editor-preview-zoom-surface > canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+}
+
+/* 拡大プレビュー：各素材を左上へ原寸配置し、グループ全体に表示倍率を適用します。 */
+
+.editor-preview-images:not([hidden]),
+.editor-preview-images > img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	pointer-events: none;
+}
+
+.editor-preview-images[hidden] {
+	display: none;
+}
+
+.editor-preview-images {
+	overflow: hidden;
+}
+
+.editor-preview-images > img {
+	object-fit: fill;
+	user-select: none;
+}
+
+#preview-dialog-canvas.is-image-preview {
+	visibility: hidden;
+}
+
+/* 常設プレビュー：元画像の200%以上ではCanvas描画とCSS表示の両方で補間を切ります。 */
+
+canvas.is-sharp-preview {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+/* 拡大ダイアログ：通常画像と加工結果を鮮明に拡大。境界Canvas固有の描画は維持します。 */
+
+.editor-preview-zoom-surface.is-sharp-zoom > #preview-dialog-canvas,
+.editor-preview-zoom-surface.is-sharp-zoom .editor-preview-images > img,
+.editor-preview-zoom-surface.is-sharp-zoom > .layer-monochrome-overlay,
+.editor-preview-zoom-surface.is-sharp-zoom > .composite-opacity-overlay {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+.preview-dialog-canvas-wrap.is-preview-pan-ready,
+.preview-dialog-canvas-wrap.is-preview-pan-ready * {
+	cursor: grab !important;
+}
+
+.preview-dialog-canvas-wrap.is-preview-panning,
+.preview-dialog-canvas-wrap.is-preview-panning * {
+	cursor: grabbing !important;
+	user-select: none;
+}
+
+/* 下部の操作説明だけに適用し、ダイアログ内の操作ガイドへ波及させない。 */
+.preview-dialog > p {
+	margin: 0;
+	padding: 8px 10px;
+	color: var(--color-text-muted);
+	font-size: var(--font-caption);
+	text-align: center;
+}
+
+.editor-preview-display-hud {
+	position: absolute;
+	right: 12px;
+	bottom: 10px;
+	z-index: 15;
+	padding: 4px 8px;
+	border-radius: 4px;
+	color: #fff;
+	background: rgb(24 31 36 / 74%);
+	box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+	font-size: 0.72rem;
+	font-variant-numeric: tabular-nums;
+	white-space: pre-line;
+	cursor: text;
+	user-select: text;
+}
+
+.editor-preview-display-hud[hidden] {
+	display: none;
+}
+
+/* ==========================================================
+   操作ガイド
+   説明本文は editor-help.json へ集約し、画面側は data-help-key だけを持ちます。
+========================================================== */
+
+/* 見た目を変えず複数要素を一つのガイド対象にまとめるための囲み */
+
+.help-target-group {
+	display: contents;
+}
+
+/* 横一列の操作群を、隙間も含めて一つのガイド対象にしたいときに使う */
+
+.help-target-row {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: var(--gap-control);
+	white-space: nowrap;
+}
+
+/* 操作ガイドの表示スタイルは ../common/operation-guide.css に集約。 */
+
+/* ==========================================================
+   レスポンシブ / 適用順を維持（同条件の一括統合・並べ替えをしない）
+========================================================== */
+
+@media (max-width: 850px) {
+	.editor-preview-dialog-toolbar {
+		flex-wrap: wrap;
+	}
+
+	.editor-preview-dialog-toolbar-spacer {
+		display: none;
+	}
+
+	.editor-preview-dialog-toolbar > strong {
+		order: 0;
+	}
+
+	.preview-dialog-close {
+		order: 1;
+		margin-left: auto;
+	}
+
+	.editor-preview-display-controls-dialog {
+		order: 2;
+		width: 100%;
+	}
+
+	.editor-preview-display-controls-dialog select {
+		flex: 1;
+		width: auto;
+	}
+
+	.editor-preview-zoom-controls {
+		order: 3;
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+@media (max-width: 500px) {
+	.editor-preview-zoom-controls {
+		flex-wrap: wrap;
+	}
+
+	.editor-preview-zoom-range {
+		flex: 1 1 100px;
+	}
+}
+
+@media (max-width: 900px) {
+	/* 一部の拡大率・表示環境では dvh が実際の描画領域より短く評価されるため、
+	ここではルート要素の100%高さを基準にします。 */
+
+	html,
+	body {
+		height: 100%;
+		min-height: 100%;
+		overflow: auto;
+	}
+
+	/* 1カラムでは、min-height を持つGridは余白をfr行へ配れません。
+	   Flexへ切り替え、中央領域だけに余白を渡すことで、内容が少ない時も
+	ステータスバーを画面下へ置きつつ、レイヤーが増えた時は自然に縦へ伸ばします。 */
+
+	.app-shell {
+		display: flex;
+		min-height: 100%;
+		height: auto;
+		flex-direction: column;
+	}
+
+	.command-bar,
+	.concurrent-editor-warning,
+	.status-bar {
+		flex: 0 0 auto;
+	}
+
+	.editor-shell {
+		flex: 1 0 auto;
+	}
+
+	.command-bar {
+		min-height: 38px;
+		flex-wrap: wrap;
+		padding: 5px 7px;
+	}
+
+	.editor-shell,
+	.editor-shell.with-settings-dock,
+	.editor-shell.with-navigator,
+	.editor-shell.with-settings-dock.with-navigator {
+		grid-template-columns: 1fr;
+	}
+
+	.editor-dock-resizer {
+		display: none;
+	}
+
+	/* 1カラムでは縦線を引き継がず、各セクション間を横線一枚だけで区切ります。 */
+
+	.settings-panel {
+		grid-column: auto;
+		width: auto;
+		height: auto;
+		border-inline-end-width: 0;
+		border-block-end-width: 1px;
+	}
+
+	.editor-layout {
+		grid-column: auto;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.editor-layout {
+		overflow: visible;
+	}
+
+	.layer-navigator,
+	.layer-navigator.is-collapsed {
+		grid-column: auto;
+		border-inline-start-width: 0;
+	}
+
+	.layer-navigator:not(.is-collapsed) {
+		height: auto;
+	}
+
+	.layer-navigator.is-collapsed {
+		height: auto;
+		min-height: 102px;
+	}
+
+	.settings-panel.is-collapsed {
+		height: auto;
+		min-height: 54px;
+	}
+
+	.settings-panel.is-collapsed .dock-toolbar {
+		align-items: flex-start;
+		flex-direction: row;
+	}
+
+	.layer-navigator ol {
+		max-height: 50vh;
+	}
+}
+
+@media (max-width: 560px) {
+	.command-bar {
+		align-items: center;
+		flex-direction: row;
+	}
+
+	.status-bar {
+		align-items: center;
+		flex-direction: row;
+	}
+
+	.character-panel {
+		grid-template-columns: 1fr;
+	}
+
+	.initial-preview {
+		justify-self: start;
+	}
+
+	.editor-layout {
+		padding: 16px;
+	}
+
+	.layers-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+/* コマンドの意味を示す文字は広い画面で優先し、狭い時はアイコンだけ残します。 */
+
+@media (max-width: 1080px) {
+	.app-layer-view-label {
+		display: none;
+	}
+}
+
+@media (max-width: 1250px) {
+	.command-bar .command-button {
+		display: grid;
+		width: 28px;
+		place-items: center;
+		padding: 0;
+	}
+
+	.command-bar .command-button span:not(.icon) {
+		display: none;
+	}
+
+	.app-editing-context {
+		max-width: min(220px, 27vw);
+	}
+}
+
+@media (max-width: 820px) {
+	.app-layer-columns-label {
+		display: none;
+	}
+}
+
+/* レイヤー名・IDのセット入力ボタン（左右／上下分割共通） */
+.layer-id-field {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+.layer-id-field > .inline-field {
+	flex: 1;
+	min-width: 0;
+	padding-right: 0;
+}
+.layer-template-button {
+	display: grid;
+	place-items: center;
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	min-height: 0;
+	padding: 4px;
+}
+.layer-template-button .icon {
+	width: 18px;
+	height: 18px;
+}
+
+/* カードに重なる候補メニュー。メインバーと同じ色・項目の寸法を使う。 */
+.layer-template-menu {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	width: max-content;
+	min-width: 180px;
+	max-width: min(300px, calc(100vw - 16px));
+	max-height: calc(100vh - 16px);
+	overflow: auto;
+	padding: 4px;
+	border: 1px solid var(--color-border-strong);
+	box-shadow: 0 3px 9px var(--color-shadow);
+	background: var(--color-surface);
+	color: var(--color-text-ui);
+}
+.layer-template-menu::backdrop {
+	background: transparent;
+	pointer-events: none;
+}
+.layer-template-menu button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	width: 100%;
+	height: 29px;
+	min-height: 29px;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	background: transparent;
+	color: var(--color-text-ui);
+	font-size: var(--font-menu);
+	text-align: left;
+}
+.layer-template-menu button > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.layer-template-menu button:hover, .layer-template-menu button:focus-visible, .layer-template-menu button[aria-expanded="true"] {
+	background: var(--color-accent-hover-surface);
+	color: var(--color-accent-hover);
+}
+.layer-template-menu button:focus-visible {
+	outline: 1px solid var(--color-control-border);
+	outline-offset: -1px;
+}
+.layer-template-id {
+	color: var(--color-text-muted);
+}
+/* 子メニューの展開印は文字ではなく、見分けやすいサイズの既存SVGを使う。 */
+.layer-template-menu .layer-template-arrow {
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+}
+.layer-template-separator {
+	margin: 4px 3px;
+	border-top: 1px solid var(--color-border);
+}

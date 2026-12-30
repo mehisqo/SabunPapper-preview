@@ -1,0 +1,302 @@
+{
+	"version": 1,
+	"items": {
+		"main-project": {
+			"title": "プロジェクトを開く",
+			"description": "キャラクターが入ったプロジェクトのルートフォルダーを選ぶ",
+			"placement": "bottom"
+		},
+		"main-project-history": {
+			"title": "最近開いたプロジェクト",
+			"description": "履歴から開く。プロジェクトを閉じる操作や履歴の消去もここから選ぶ",
+			"placement": "bottom"
+		},
+		"start-project-open": {
+			"title": "プロジェクトフォルダを開く",
+			"description": "character-folders.txt がある、プロジェクトのルートフォルダーを選ぶ",
+			"placement": "bottom"
+		},
+		"start-project-recent": {
+			"title": "最近開いたプロジェクト",
+			"description": "一覧から選んで、以前使ったプロジェクトを開く。一覧にない場合は［プロジェクトフォルダを開く］から選ぶ",
+			"placement": "top"
+		},
+		"main-document-reload": {
+			"title": "初期状態に戻す",
+			"description": "現在のキャラクターフォルダーのconfig.jsonを読み直す。読み込み後はこのキャラクターの取り消し・やり直し履歴をリセット",
+			"placement": "bottom"
+		},
+		"main-document-clear": {
+			"title": "編集内容を空にする",
+			"description": "設定を空にして作り直す",
+			"placement": "bottom"
+		},
+		"main-document-import": {
+			"title": "設定ファイルを開く",
+			"description": "JSONの内容を編集画面へ読み込む。読み込み後はこのキャラクターの取り消し・やり直し履歴をリセット。直接保存先は現在のキャラクターフォルダーのまま",
+			"placement": "bottom"
+		},
+		"main-config-save": {
+			"title": "キャラクター設定の保存",
+			"description": "キャラクター名・キャンバスサイズ・レイヤー構成をconfig.jsonに保存。キャラクター名の横の*は未保存の変更を示す",
+			"placement": "bottom",
+			"bullets": [
+				"［設定を上書き保存］／［設定を作成して保存］：現在のキャラクターフォルダーへ保存（フォルダ選択モード）",
+				"［設定を書き出す］：設定ファイルを書き出す（同梱モード）"
+			]
+		},
+		"main-config-save-menu": {
+			"title": "名前を付けて保存",
+			"description": "キャラクター設定のJSONを別の保存先へ書き出す",
+			"placement": "bottom"
+		},
+		"main-history": {
+			"title": "取り消し・やり直し",
+			"description": "編集中のキャラクター設定の変更を取り消す、またはやり直す。左の数字は取り消せる回数、右はやり直せる回数",
+			"placement": "bottom",
+			"bullets": [
+				"［元に戻す］（左向き矢印）：直前の操作を取り消す",
+				"［やり直す］（右向き矢印）：取り消した操作をやり直す"
+			]
+		},
+		"main-viewer": {
+			"title": "ビューアを開く",
+			"description": "ビューアーを別のタブで開き、パーツの組み合わせやPNG保存を行う",
+			"placement": "bottom"
+		},
+		"main-layer-display": {
+			"title": "レイヤー表示",
+			"description": "レイヤーカード内の設定欄とパーツ一覧を左右、または上下に配置",
+			"placement": "bottom"
+		},
+		"main-part-columns": {
+			"title": "最大列数",
+			"description": "レイヤーカードを横に並べる最大数を指定",
+			"placement": "bottom"
+		},
+		"main-more-menu": {
+			"title": "メニュー",
+			"description": "テーマや書き出し方法、設定ファイルのインデント、プレビューのキー・ホイール操作を変更",
+			"placement": "bottom"
+		},
+		"main-settings-toggle": {
+			"title": "キャラクター設定の開閉",
+			"description": "左パネルを折りたたむ、または開く",
+			"placement": "right"
+		},
+		"main-preview-compact": {
+			"title": "合成プレビュー",
+			"description": "各レイヤーの初期パーツを重ねた結果を確認。クリックで大きく表示",
+			"placement": "bottom"
+		},
+		"main-preview": {
+			"title": "合成プレビュー",
+			"description": "各レイヤーの初期パーツを重ねた結果を確認。クリックで大きく表示",
+			"placement": "right"
+		},
+		"main-character": {
+			"title": "対象キャラクター",
+			"description": "編集するキャラクターのフォルダーを選ぶ",
+			"placement": "right"
+		},
+		"main-initial-preview": {
+			"title": "初期パーツの合成表示",
+			"description": "各レイヤーの初期パーツの組み合わせを確認。クリックで拡大表示",
+			"placement": "right"
+		},
+		"main-character-name": {
+			"title": "キャラクター名",
+			"description": "キャラクターの名前を変更。入力欄を離れると反映",
+			"placement": "right"
+		},
+		"main-canvas-size": {
+			"title": "キャンバスサイズ",
+			"description": "合成画像の幅と高さを指定。2つの入力欄の外へ移動するとまとめて反映",
+			"placement": "right"
+		},
+		"main-canvas-retrieve": {
+			"title": "自動取得",
+			"description": "読み込める登録画像のうち、最も面積の大きい画像からキャンバスサイズを取得",
+			"placement": "right"
+		},
+		"main-preview-settings": {
+			"title": "表示設定",
+			"description": "表示モードの検出しきい値や境界線の見せ方を調整（プレビューのみに反映）",
+			"placement": "bottom"
+		},
+		"preview-setting-threshold": {
+			"title": "アルファしきい値",
+			"description": "境界を検出する透明度の基準を指定。値を大きくすると、薄い部分を検出から除く",
+			"placement": "left"
+		},
+		"preview-setting-line": {
+			"title": "境界線の表示位置",
+			"description": "線を境界の外側・中央・内側へ配置",
+			"placement": "left"
+		},
+		"preview-setting-thickness": {
+			"title": "境界の太さ",
+			"description": "線の太さを元画像のpx単位で指定",
+			"placement": "left"
+		},
+		"preview-setting-color": {
+			"title": "境界色",
+			"description": "線の色を選ぶ",
+			"placement": "left"
+		},
+		"main-layer-navigator-toggle": {
+			"title": "レイヤーリストの開閉",
+			"description": "右パネルを折りたたむ、または開く",
+			"placement": "left"
+		},
+		"main-layer-add": {
+			"title": "レイヤーを追加",
+			"description": "選択中のレイヤーの上に追加",
+			"placement": "left"
+		},
+		"main-layer-delete": {
+			"title": "選択中のレイヤーを削除",
+			"description": "選択中のレイヤーを削除",
+			"placement": "left"
+		},
+		"main-layer-link-check": {
+			"title": "全画像のリンクを確認",
+			"description": "登録した画像の参照先を確認",
+			"placement": "left"
+		},
+		"main-layer-navigator-compact": {
+			"title": "レイヤーのサムネイル",
+			"description": "クリックで該当レイヤーへ移動。ドラッグで重なり順を変更",
+			"placement": "left"
+		},
+		"main-layer-navigator-content": {
+			"title": "レイヤーリスト",
+			"description": "編集するレイヤーを選び、サムネイルから移動。名前の変更や重なり順の変更もできる",
+			"bullets": [
+				"行をクリック：操作対象のレイヤーを選択",
+				"サムネイルをクリック：中央の該当レイヤーへ移動",
+				"名前をダブルクリック：表示名を変更",
+				"行をドラッグ：重なり順を変更"
+			],
+			"placement": "left"
+		},
+		"main-preview-mode": {
+			"title": "表示モード",
+			"description": "モードを選び、スイッチで適用（素材画像やconfig.jsonは変更されません）",
+			"bullets": [
+				"透明境界を強調：不透明な部分の境界を線で表示",
+				"単色・レイヤー別：レイヤーごとに色分けして表示",
+				"半透明を不透明化：合成結果の半透明部分を不透明にして表示"
+			],
+			"placement": "bottom"
+		},
+		"main-preview-names": {
+			"title": "パーツ名表示",
+			"description": "吹き出しアイコンのボタンをオンにすると、マウスを重ねた場所のレイヤー名・パーツ名を表示。ダブルクリックで拡大プレビューを閉じ、該当レイヤーとパーツへ移動。Ctrlを押している間は名前を非表示",
+			"placement": "bottom"
+		},
+		"main-preview-zoom": {
+			"title": "表示倍率",
+			"description": "スライダー・数値欄でプレビューの表示倍率を指定",
+			"placement": "bottom"
+		},
+		"main-preview-fit": {
+			"title": "全体を表示",
+			"description": "画像全体が収まる倍率へ変更",
+			"placement": "bottom"
+		},
+		"main-preview-actual": {
+			"title": "原寸で表示",
+			"description": "原寸の100%で表示",
+			"placement": "bottom"
+		},
+		"main-preview-zoom-steps": {
+			"title": "拡大・縮小",
+			"description": "段階的に倍率を変更",
+			"placement": "bottom"
+		},
+		"preview-dialog-image": {
+			"title": "拡大プレビュー",
+			"description": "初期パーツの合成結果を確認。ドラッグ、またはSpace＋ドラッグで表示位置を移動。マウスホイールの操作はメニューで変更できます",
+			"placement": "bottom"
+		},
+		"layer-help-select": {
+			"title": "レイヤーを選択",
+			"description": "番号をクリックして操作対象に選択",
+			"placement": "top"
+		},
+		"layer-help-order": {
+			"title": "レイヤーの並べ替え",
+			"description": "上下矢印で重なり順を変更。カードのドラッグでも並べ替え可能",
+			"placement": "top"
+		},
+		"layer-help-delete": {
+			"title": "レイヤーを削除",
+			"description": "確認画面なしでレイヤーを削除。元の画像ファイルは残る",
+			"placement": "top"
+		},
+		"layer-help-name": {
+			"title": "レイヤーの表示名",
+			"description": "画面に表示するレイヤーの名前",
+			"placement": "left",
+			"bullets": [
+				"新規レイヤー：空いている番号でレイヤーN・layerNを自動入力。名前とIDは後から変更できます"
+			]
+		},
+		"layer-help-id": {
+			"title": "レイヤーID",
+			"description": "レイヤーを区別する識別子。ほかのレイヤーと重複しない値を指定",
+			"placement": "left"
+		},
+		"layer-help-template": {
+			"title": "レイヤーテンプレート",
+			"description": "候補から表示名とIDをセットで入力",
+			"placement": "left"
+		},
+		"layer-help-default": {
+			"title": "初期パーツ",
+			"description": "キャラクターを開いたときに表示するパーツ",
+			"placement": "left"
+		},
+		"layer-help-none": {
+			"title": "「なし」を許可",
+			"description": "パーツを表示しない選択肢を追加",
+			"placement": "left"
+		},
+		"layer-help-add": {
+			"title": "画像を追加",
+			"description": "使用する画像を選んで追加。画像やフォルダーを一覧へドロップしても追加可能",
+			"placement": "bottom"
+		},
+		"layer-help-add-reference": {
+			"title": "他キャラの画像を参照",
+			"description": "別キャラクターに登録済みの画像を参照して追加（画像はコピーしません）",
+			"placement": "bottom"
+		},
+		"layer-help-parts": {
+			"title": "パーツをドラッグ",
+			"description": "ドラッグで並べ替えや別レイヤーへの移動が可能",
+			"placement": "bottom"
+		},
+		"layer-help-part-left": {
+			"title": "パーツを左へ移動",
+			"description": "一覧の中で、このパーツを1つ左へ移動",
+			"placement": "bottom"
+		},
+		"layer-help-part-delete": {
+			"title": "パーツを削除",
+			"description": "このパーツを一覧から削除（画像ファイルは残ります）",
+			"placement": "bottom"
+		},
+		"layer-help-part-right": {
+			"title": "パーツを右へ移動",
+			"description": "一覧の中で、このパーツを1つ右へ移動",
+			"placement": "bottom"
+		},
+		"layer-help-part-reference": {
+			"title": "参照先を変更",
+			"description": "使用する画像の参照先を変更",
+			"placement": "bottom"
+		}
+	}
+}

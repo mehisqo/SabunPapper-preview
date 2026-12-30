@@ -1,0 +1,53 @@
+/* 操作ガイド共通：色は各アプリの既存テーマ変数から取得する。 */
+/* bodyのスクロールバー上へ、固定配置の子要素も描画・判定を広げない。 */
+.operation-guide-overlay { position: fixed; top: 0; left: 0; width: var(--guide-viewport-width, 100%); height: var(--guide-viewport-height, 100%); clip-path: inset(0); z-index: 200; pointer-events: none; }
+.operation-guide-backdrop, .operation-guide-frames, .operation-guide-callouts, .operation-guide-connectors { position: fixed; inset: 0; pointer-events: none; }
+.operation-guide-backdrop { z-index: 0; }
+.operation-guide-shade { position: fixed; background: var(--help-overlay-background, rgb(0 0 0 / 60%)); }
+.operation-guide-shade-idle { background: var(--help-idle-overlay-background, rgb(0 0 0 / 30%)); }
+.operation-guide-frames { z-index: 1; }
+.operation-guide-connectors { z-index: 3; width: var(--guide-viewport-width, 100%); height: var(--guide-viewport-height, 100%); overflow: visible; }
+.operation-guide-callouts { z-index: 5; }
+.operation-guide-frame { position: fixed; visibility: hidden; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; pointer-events: none; }
+.operation-guide-frame[hidden] { display: none; }
+.operation-guide-frame.is-active { visibility: visible; background: var(--help-highlight); border-color: var(--help-callout-border); }
+.operation-guide-callout { position: fixed; box-sizing: border-box; width: min(240px, calc(var(--guide-viewport-width, 100vw) - 20px)); max-height: calc(var(--guide-viewport-height, 100vh) - 16px); overflow: auto; padding: 4px 7px; border: 1px solid var(--help-callout-border); border-radius: 5px; box-shadow: 0 2px 8px rgb(0 0 0 / 22%); color: var(--help-callout-text); background: var(--help-callout-background); font-size: var(--font-caption); line-height: 1.45; left: 8px; top: 8px; visibility: hidden; opacity: 0; pointer-events: none; }
+.operation-guide-callout strong { display: block; margin-bottom: 2px; font-size: .86rem; }
+.operation-guide-callout p, .operation-guide-callout ul { margin: 0; }
+.operation-guide-callout ul { padding-left: 1.25em; }
+.operation-guide-callout li + li { margin-top: 3px; }
+/* 非表示の説明は当たり判定を持たない。フェード遷移は判定のちらつきを避けるため付けない。 */
+.operation-guide-callout.is-active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 3; }
+.operation-guide-callout[hidden] { display: none; }
+.operation-guide-connector-outline-line { stroke: var(--help-connector-outline); stroke-width: calc(var(--help-connector-width) + var(--help-connector-outline-width) * 2); stroke-linecap: round; }
+.operation-guide-connector-outline-dot { r: calc(var(--help-connector-dot-radius) + var(--help-connector-outline-width)); fill: var(--help-connector-outline); }
+.operation-guide-connector-line { stroke: var(--help-connector); stroke-width: var(--help-connector-width); stroke-linecap: round; }
+.operation-guide-connector-dot { r: var(--help-connector-dot-radius); fill: var(--help-connector); }
+.operation-guide-hint { position: fixed; z-index: 2; right: calc(8px + var(--guide-inset-right, 0px)); bottom: calc(8px + var(--guide-inset-bottom, 0px)); max-width: calc(var(--guide-viewport-width, 100vw) - 16px); box-sizing: border-box; padding: 4px 7px; border-radius: 3px; color: var(--help-callout-text); background: var(--help-callout-background); font-size: var(--font-caption); pointer-events: none; }
+/* メイン画面の浮動操作。説明と線より後面に置き、周囲8pxも配置候補から除外する。 */
+.operation-guide-controls { position: fixed; z-index: 2; right: calc(8px + var(--guide-inset-right, 0px)); bottom: calc(8px + var(--guide-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 6px; width: max-content; max-width: calc(var(--guide-viewport-width, 100vw) - 16px); box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--color-text-muted, var(--color-text)); border-radius: 6px; background: var(--color-surface); color: var(--color-text); box-shadow: 0 3px 14px rgb(0 0 0 / 35%); pointer-events: auto; }
+.operation-guide-controls .operation-guide-hint { position: static; max-width: 100%; padding: 0; border-radius: 0; color: var(--color-text); background: transparent; line-height: 1.5; pointer-events: auto; }
+.operation-guide-toolbar { display: flex; flex-wrap: nowrap; align-items: flex-start; min-width: 0; max-width: 100%; box-sizing: border-box; gap: var(--gap-control, 3px); font-size: var(--font-caption); pointer-events: auto; }
+.operation-guide-toolbar strong { flex: 0 0 auto; font-weight: 700; margin-right: 5px; padding-top: 5px; white-space: nowrap; }
+/* エリアだけ横へ送る。閉じるボタンはスクロール領域の外に残す。 */
+.operation-guide-area-buttons { display: flex; flex: 1 1 auto; gap: var(--gap-control, 3px); min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.operation-guide-area-buttons button:focus-visible { outline-offset: -2px; }
+.operation-guide-toolbar button { flex: 0 0 auto; white-space: nowrap; background: var(--color-accent-subtle); }
+.operation-guide-toolbar button[aria-pressed="true"] { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.operation-guide-close { margin-left: auto; }
+
+/* 段階表示：見出しの配置を維持し、詳細を読む間はほかの見出しを隠す。 */
+.operation-guide-labels { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.operation-guide-overlay .operation-guide-label { position: fixed; box-sizing: border-box; width: max-content; max-width: min(200px, calc(var(--guide-viewport-width, 100vw) - 16px)); min-height: 28px; margin: 0; padding: 4px 7px; border: 1px solid var(--help-callout-border); border-radius: 4px; background: var(--help-callout-background); color: var(--help-callout-text); box-shadow: 0 1px 4px rgb(0 0 0 / 22%); font: inherit; font-size: .86rem; line-height: 1.45; text-align: left; overflow-wrap: anywhere; cursor: help; pointer-events: auto; }
+.operation-guide-overlay .operation-guide-label:hover:not(:disabled), .operation-guide-overlay .operation-guide-label[aria-expanded="true"] { background: var(--help-callout-background); color: var(--help-callout-text); border-color: var(--help-callout-text); }
+.operation-guide-overlay .operation-guide-label:focus-visible { outline-color: var(--help-callout-text); }
+.operation-guide-overlay .operation-guide-label[hidden] { display: none; }
+/* 詳細を読む間はほかの見出しを隠す。寸法は残し、解除後の配置を保つ。 */
+.operation-guide-overlay.has-active-callout .operation-guide-labels,
+.operation-guide-overlay.has-active-callout .operation-guide-label { opacity: 0; pointer-events: none; }
+/* キーボードで選んだ入口が展開中は、詳細側にフォーカス位置を示す。 */
+.operation-guide-overlay:has(.operation-guide-label[aria-expanded="true"]:focus-visible) .operation-guide-callout.is-active { outline: 2px solid var(--help-callout-text); outline-offset: 2px; }
+
+/* F2一時ガイド：暗幕やフォーカス移動なしで、対象外の説明だけを読む。 */
+.operation-guide-temporary .operation-guide-callout { z-index: 5; }
+.operation-guide-temporary .operation-guide-hint { max-width: min(380px, calc(var(--guide-viewport-width, 100vw) - 16px)); }

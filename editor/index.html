@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>sabunPepper Editor</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="../common/operation-guide.css">
+</head>
+<body>
+<!--
+  Lucide Icons（ISC License）の再利用用SVGスプライトです。
+  新しいアイコンはここへ symbol を一度だけ追加し、各ボタンから <use> で参照します。
+-->
+<svg class="icon-sprite" aria-hidden="true">
+	<symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="icon-loader-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+		<symbol id="icon-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+		<symbol id="icon-message-square-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 19H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 1.184-1.826"/><path d="m2 2 20 20"/><path d="M8.656 3H20a2 2 0 0 1 2 2v11.344"/></symbol>
+	<symbol id="icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>
+	</symbol>
+	<!-- Lucide Icon: circle-question-mark（操作ガイド） -->
+	<symbol id="icon-circle-question-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+	</symbol>
+	<!-- Lucide Icons: layers-plus -->
+	<symbol id="icon-layers-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 .83.18 2 2 0 0 0 .83-.18l8.58-3.9a1 1 0 0 0 0-1.831z"/>
+		<path d="M16 17h6"/><path d="M19 14v6"/>
+		<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 .825.178"/>
+		<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l2.116-.962"/>
+	</symbol>
+	<!-- Lucide Icons: trash-2 -->
+	<symbol id="icon-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M10 11v6"/><path d="M14 11v6"/>
+		<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+		<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+	</symbol>
+	<!-- Lucide Icons: layer-arrow-up -->
+	<symbol id="icon-layer-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 14V4"/>
+		<path d="M7.674 10.774 2.58 13.09a1 1 0 0 0 0 1.822l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 .59-.92 1 1 0 0 0-.59-.922l-5.078-2.308"/>
+		<path d="m9 7 3-3 3 3"/>
+	</symbol>
+	<!-- Lucide Icons: layer-arrow-down -->
+	<symbol id="icon-layer-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 10v10"/>
+		<path d="M22 10a1 1 0 0 1-.59.92l-5.077 2.308"/>
+		<path d="M22.017 10.005a1 1 0 0 0-.597-.916l-8.59-3.91a2 2 0 0 0-1.66.001L2.6 9.08a1 1 0 0 0-.02 1.831l5.093 2.316"/>
+		<path d="m9 17 3 3 3-3"/>
+	</symbol>
+	<!-- Lucide Icons: panel-left-close / panel-left-open -->
+	<symbol id="icon-panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>
+	</symbol>
+	<symbol id="icon-panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>
+	</symbol>
+	<!-- Lucide Icons: panel-right-close / panel-right-open -->
+	<symbol id="icon-panel-right-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/>
+	</symbol>
+	<symbol id="icon-panel-right-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/>
+	</symbol>
+	<!-- ビューアーと共通: scan / zoom-out / zoom-in -->
+	<symbol id="icon-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+	<symbol id="icon-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+	<symbol id="icon-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+	<!-- Lucide Icons: chevron-up / chevron-down（最小化レール内の一覧スクロール） -->
+	<symbol id="icon-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m18 15-6-6-6 6"/>
+	</symbol>
+	<symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m6 9 6 6 6-6"/>
+	</symbol>
+	<!-- Lucide Icons: chevron-left / chevron-right（パーツの左右並べ替え） -->
+	<symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m15 18-6-6 6-6"/>
+	</symbol>
+	<symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m9 18 6-6-6-6"/>
+	</symbol>
+	<!-- Lucide Icons: eraser / refresh-cw / folder-open / save / image-play（設定ファイルとビューアー操作） -->
+	<!-- Lucide Icons: eraser（現在の編集内容を空にする） -->
+	<symbol id="icon-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/>
+	</symbol>
+	<!-- Lucide Icons: refresh-cw（対象フォルダの config.json を読み直す） -->
+	<symbol id="icon-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+	</symbol>
+	<!-- Lucide Icons: undo-2 / redo-2（現在のキャラクター編集の履歴操作） -->
+	<symbol id="icon-undo-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M9 14 4 9l5-5"/><path d="M4 9h10a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5H9"/>
+	</symbol>
+	<symbol id="icon-redo-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m15 14 5-5-5-5"/><path d="M20 9H10a5 5 0 0 0-5 5v1a5 5 0 0 0 5 5h5"/>
+	</symbol>
+	<symbol id="icon-folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
+	</symbol>
+	<symbol id="icon-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+	</symbol>
+	<symbol id="icon-image-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M15 15.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z"/><path d="M21 12.17V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/><path d="m6 21 5-5"/><circle cx="9" cy="9" r="2"/>
+	</symbol>
+	<!-- Lucide Icons: square-menu（アプリの追加メニュー） -->
+	<symbol id="icon-square-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h10"/>
+	</symbol>
+	<symbol id="icon-sliders-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+	<symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+	<symbol id="icon-check-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+	<!-- レイヤーカードの表示形式を示す、エディター固有のレイアウトアイコンです。 -->
+	<symbol id="icon-layout-side" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M10 4v16"/>
+	</symbol>
+	<symbol id="icon-layout-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 11h18"/>
+	</symbol>
+</svg>
+<!--
+  画面内に大きなキャラクター名は置かず、ブラウザのタブ名でツールを識別します。
+  ここは全体操作をまとめた、フラットなアプリコマンドバーです。
+-->
+<div class="app-shell">
+<header class="command-bar">
+	<span class="app-mark" title="sabunPepper Editor" aria-label="sabunPepper Editor">CV</span>
+	<div id="editor-project-menu-wrap" class="editor-project-menu-wrap" hidden>
+		<button id="editor-project-menu-button" class="app-help-button editor-project-open-button" type="button" title="プロジェクトフォルダを開く" aria-label="プロジェクトフォルダを開く" data-help-key="main-project"><svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg></button>
+		<button id="editor-project-history-menu-button" class="app-help-button editor-project-history-menu-button" type="button" title="最近開いたプロジェクト" aria-label="最近開いたプロジェクト" aria-haspopup="menu" aria-expanded="false" aria-controls="editor-project-menu" data-help-key="main-project-history"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+		<div id="editor-project-menu" class="editor-project-menu" role="menu" hidden>
+			<div class="editor-project-menu-heading">最近開いたプロジェクト</div>
+			<div id="editor-recent-project-list" class="editor-recent-project-list"></div>
+			<p id="editor-recent-project-message" class="editor-recent-project-message">履歴はありません</p>
+			<div class="app-more-menu-separator" role="separator"></div>
+			<button id="editor-close-project" type="button" role="menuitem" disabled>プロジェクトを閉じる</button>
+			<button id="editor-clear-recent-projects" type="button" role="menuitem" disabled>最近開いた履歴を消去</button>
+		</div>
+	</div>
+	<input id="config-import-input" type="file" accept="application/json,.json" hidden>
+	<!-- パーツ追加用。キャラクター素材は PNG / WebP の静止画だけを扱います。 -->
+	<input id="part-image-input" type="file" accept=".png,.webp,image/png,image/webp" multiple hidden>
+	<!-- 現在の対象表示と、そのキャラクターに対する操作を一つのグループとして見せます。 -->
+	<div class="editing-command-group">
+	<span id="editing-context" class="app-editing-context" title="編集中：フォルダ未選択">編集中：フォルダ未選択</span>
+	<span id="config-dirty-mark" class="config-dirty-mark" title="未書き出しの変更あり" aria-label="未書き出しの変更あり" hidden>*</span>
+	<nav class="app-command-menu" aria-label="編集中のキャラクターに対する操作">
+		<button id="reload-folder-config-btn" class="command-button" type="button" title="対象フォルダのconfig.jsonを読み直す" data-help-key="main-document-reload">
+			<svg class="icon icon-refresh-cw" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg><span>初期状態に戻す</span>
+		</button>
+		<button id="new-config-btn" class="command-button" type="button" title="編集内容を空にする" data-help-key="main-document-clear">
+			<svg class="icon icon-eraser" aria-hidden="true"><use href="#icon-eraser"></use></svg><span>編集内容を空にする</span>
+		</button>
+		<button id="import-config-btn" class="command-button" type="button" title="設定ファイルを開く（Ctrl+O）" data-help-key="main-document-import">
+			<svg class="icon icon-folder-open" aria-hidden="true"><use href="#icon-folder-open"></use></svg><span>設定ファイルを開く</span>
+		</button>
+		<div class="config-save-command">
+			<button id="export-config-btn" class="command-button is-primary" type="button" title="設定を書き出す（Ctrl+S）" data-help-key="main-config-save">
+				<svg class="icon icon-save" aria-hidden="true"><use href="#icon-save"></use></svg><span>設定を書き出す</span>
+			</button>
+			<button id="config-save-menu-button" class="app-help-button config-save-menu-button" type="button" aria-label="保存方法を選択" aria-haspopup="menu" aria-expanded="false" aria-controls="config-save-menu" title="保存方法のメニューを開く" hidden data-help-key="main-config-save-menu"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+			<div id="config-save-menu" class="config-save-menu" role="menu" hidden>
+				<button id="config-save-as-button" type="button" role="menuitem">名前を付けて保存（Ctrl+Shift+S）</button>
+			</div>
+		</div>
+	</nav>
+	</div>
+	<span class="command-separator" aria-hidden="true"></span>
+	<div class="app-history-controls" aria-label="アンドゥ・リドゥ" data-help-key="main-history">
+		<button id="undo-btn" class="app-history-button" type="button" title="元に戻す（Ctrl+Z）" aria-label="元に戻す（Ctrl+Z）" disabled>
+			<svg class="icon icon-undo-2" aria-hidden="true"><use href="#icon-undo-2"></use></svg>
+		</button>
+		<span id="history-count" class="history-count" title="Undo回数 : Redo回数" aria-label="Undo回数 0、Redo回数 0">0:0</span>
+		<button id="redo-btn" class="app-history-button" type="button" title="やり直す（Ctrl+Y）" aria-label="やり直す（Ctrl+Y）" disabled>
+			<svg class="icon icon-redo-2" aria-hidden="true"><use href="#icon-redo-2"></use></svg>
+		</button>
+	</div>
+	<span class="command-separator" aria-hidden="true"></span>
+	<a class="command-button" href="../viewer/index.html" target="_blank" title="ビューアを開く" data-help-key="main-viewer">
+		<svg class="icon icon-image-play" aria-hidden="true"><use href="#icon-image-play"></use></svg><span>ビューアを開く</span>
+	</a>
+	<span class="app-command-spacer"></span>
+	<!-- レイヤーカードの見せ方は、中央をスクロールしても操作できる右側へ移します。 -->
+	<div class="app-layer-view-controls" aria-label="レイヤー表示設定">
+		<span class="app-layer-view-label">レイヤー表示</span>
+		<div class="app-layer-view-group">
+			<span class="help-target-group" data-help-key="main-layer-display">
+				<button class="layer-layout-button" type="button" data-layer-layout="side" title="左右分割" aria-label="左右分割">
+					<svg class="icon" aria-hidden="true"><use href="#icon-layout-side"></use></svg>
+				</button>
+				<button class="layer-layout-button" type="button" data-layer-layout="stack" title="上下分割" aria-label="上下分割">
+					<svg class="icon" aria-hidden="true"><use href="#icon-layout-stack"></use></svg>
+				</button>
+			</span>
+			<span class="command-separator" aria-hidden="true"></span>
+			<span class="help-target-group" data-help-key="main-part-columns">
+				<span class="app-layer-columns-label">最大列</span>
+				<button class="layer-column-button" type="button" data-layer-columns="1" title="最大1列" aria-label="最大1列">1</button>
+				<button class="layer-column-button" type="button" data-layer-columns="2" title="最大2列" aria-label="最大2列">2</button>
+				<button class="layer-column-button" type="button" data-layer-columns="3" title="最大3列" aria-label="最大3列">3</button>
+			</span>
+		</div>
+	</div>
+	<div class="app-more-menu-wrap">
+		<button id="app-more-menu-button" class="app-more-menu-button" type="button" title="メニュー" aria-label="メニュー" aria-expanded="false" data-help-key="main-more-menu">
+			<svg class="icon icon-square-menu" aria-hidden="true"><use href="#icon-square-menu"></use></svg>
+		</button>
+		<div id="app-more-menu-popover" class="app-more-menu-popover" role="menu">
+			<!-- テーマは画面の表示設定なので、常時操作するコマンドではなく追加メニューへまとめます。 -->
+			<div class="app-more-menu-group" role="group" aria-label="テーマ">
+				<div class="app-more-menu-heading">テーマ</div>
+				<button class="theme-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-setting="light">
+					<svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>ライト</span>
+				</button>
+				<button class="theme-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-setting="dark">
+					<svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>ダーク</span>
+				</button>
+				<button class="theme-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-setting="system">
+					<svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>OS設定に沿う</span>
+				</button>
+			</div>
+			<div class="app-more-menu-separator" aria-hidden="true"></div>
+			<div class="app-more-menu-group" role="group" aria-label="プレビューのホイール操作">
+				<div class="app-more-menu-heading">プレビューのホイール操作</div>
+				<button class="zoom-wheel-menu-item" type="button" role="menuitemradio" data-preview-wheel-mode="ten-point" aria-checked="false"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>10%刻み</span></button>
+				<button class="zoom-wheel-menu-item" type="button" role="menuitemradio" data-preview-wheel-mode="stages" aria-checked="true"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>テキストの段階</span></button>
+			</div>
+			<div class="app-more-menu-separator" aria-hidden="true"></div>
+			<div class="app-more-menu-group" role="group" aria-label="プレビューのキー操作">
+				<div class="app-more-menu-heading">プレビューのキー操作</div>
+				<button id="editor-page-zoom-shortcut" class="zoom-shortcut-menu-item" type="button" role="menuitemcheckbox" aria-checked="false" title="オンの時、通常キーとNumLockオフのテンキーのPageUp/PageDownで倍率を変更"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>PageUp/PageDownで拡大・縮小</span></button>
+			</div>
+			<div class="app-more-menu-separator" aria-hidden="true"></div>
+			<div class="app-more-menu-group" role="group" aria-label="画像・設定ファイルの書き出し方法">
+				<div class="app-more-menu-heading">画像・設定ファイルの書き出し方法</div>
+				<button id="editor-download-save-menu-item" class="save-download-menu-item" type="button" role="menuitemcheckbox" aria-checked="false" title="名前を付けて保存をブラウザ標準のダウンロードへ切り替える。直接上書き保存には影響しません。"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>ブラウザ標準ダウンロードを使用する</span></button>
+			</div>
+			<div class="app-more-menu-separator" aria-hidden="true"></div>
+			<div class="app-more-menu-group" role="group" aria-label="設定ファイルのインデント">
+				<div class="app-more-menu-heading">設定ファイルのインデント</div>
+				<button class="json-format-menu-item" type="button" role="menuitemradio" data-json-format="tab" aria-checked="true"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>タブ</span></button>
+				<button class="json-format-menu-item" type="button" role="menuitemradio" data-json-format="spaces-2" aria-checked="false"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>スペース2文字</span></button>
+				<button class="json-format-menu-item" type="button" role="menuitemradio" data-json-format="spaces-4" aria-checked="false"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>スペース4文字</span></button>
+				<button class="json-format-menu-item" type="button" role="menuitemradio" data-json-format="compact" aria-checked="false"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>インデントなし</span></button>
+			</div>
+			<div class="app-more-menu-separator" aria-hidden="true"></div>
+			<div class="app-more-menu-group" role="group" aria-label="開発者向け">
+				<div class="app-more-menu-heading">開発者向け</div>
+				<button id="editor-debug-mode-menu-item" class="debug-mode-menu-item" type="button" role="menuitemcheckbox" aria-checked="false"><svg class="menu-check" aria-hidden="true"><use href="#icon-check"></use></svg><span>デバッグモード</span></button>
+			</div>
+			<div class="app-more-menu-separator" aria-hidden="true"></div>
+			<button id="open-about-dialog" type="button" role="menuitem">このツールについて</button>
+		</div>
+	</div>
+	<button id="open-editor-help" class="app-help-button" type="button" title="操作ガイド（知りたい操作にマウスを合わせ、F2を押している間だけ一時ガイドを表示）" aria-label="操作ガイド">
+		<svg class="icon" aria-hidden="true"><use href="#icon-circle-question-mark"></use></svg>
+	</button>
+</header>
+<!-- 二重起動時だけ表示する常時警告。通常の成功・エラー表示とは分けます。 -->
+<div id="concurrent-editor-warning" class="concurrent-editor-warning" role="status" aria-live="polite" hidden></div>
+
+<!-- 左右のドックと中央編集領域を分離したアプリケーションシェルです。 -->
+<div id="editor-shell" class="editor-shell with-settings-dock with-navigator">
+	<section id="editor-project-start" class="editor-project-start" hidden aria-live="polite">
+		<h2 id="editor-project-title">プロジェクトを開いてください</h2>
+		<p id="editor-project-description">character-folders.txt があるプロジェクトのルートフォルダを選択してください。</p>
+		<button id="editor-start-open-project" class="command-button" type="button" data-help-key="start-project-open"><svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg>プロジェクトフォルダを開く</button>
+		<section id="editor-start-recent-projects" class="editor-start-recent-projects" aria-label="最近開いたプロジェクト" hidden data-help-key="start-project-recent">
+			<h3>最近開いたプロジェクト</h3>
+			<div id="editor-start-recent-project-list" class="editor-start-recent-project-list"></div>
+			<p id="editor-start-recent-project-message" class="editor-start-recent-project-message">履歴はありません</p>
+		</section>
+	</section>
+	<aside id="settings-panel" class="settings-panel">
+		<!-- 左ドックを閉じても、合成結果だけは小さく確認・拡大できます。 -->
+		<div class="dock-toolbar">
+			<strong class="dock-title">キャラクター設定</strong>
+			<button id="toggle-settings-panel" class="dock-toggle" type="button" aria-label="設定パネルを隠す" aria-expanded="true" title="設定パネルを隠す" data-help-key="main-settings-toggle">
+				<svg class="icon icon-panel-left-close" aria-hidden="true"><use href="#icon-panel-left-close"></use></svg>
+			</button>
+			<button id="compact-preview-open" class="compact-preview-trigger" type="button" aria-label="合成プレビューを拡大表示" title="合成プレビューを拡大表示" data-help-key="main-preview-compact">
+				<canvas id="compact-preview-canvas" width="1" height="1" aria-hidden="true"></canvas>
+			</button>
+		</div>
+		<div class="settings-panel-content">
+		<section class="panel character-panel">
+			<div class="character-info" data-help-key="main-character">
+				<h2>対象キャラクター</h2>
+				<label>フォルダ
+					<select id="character-folder-select" disabled><option>読み込み中…</option></select>
+				</label>
+			</div>
+			<button id="initial-preview-open" class="preview-trigger initial-preview" type="button" aria-label="初期パーツの合成プレビューを拡大表示" data-help-key="main-initial-preview">
+				<canvas id="initial-preview-canvas" width="1" height="1" aria-hidden="true"></canvas>
+				<span id="initial-preview-message">初期パーツの合成表示</span>
+			</button>
+		</section>
+
+		<section class="panel">
+			<h2>基本設定</h2>
+			<div class="basic-fields">
+				<label class="inline-field" data-help-key="main-character-name"><span>キャラクター名</span> <input id="config-character-name" type="text" placeholder="キャラクター名"></label>
+				<div class="canvas-size-fields" role="group" aria-labelledby="config-canvas-label">
+					<div class="canvas-size-inputs">
+						<span id="config-canvas-label">キャンバスサイズ</span>
+						<span class="help-target-group" data-help-key="main-canvas-size">
+							<label>幅 <input id="config-canvas-width" type="number" min="1" max="16384" step="1" aria-describedby="config-canvas-error"></label>
+							<span aria-hidden="true">×</span>
+							<label>高 <input id="config-canvas-height" type="number" min="1" max="16384" step="1" aria-label="キャンバスの高さ" aria-describedby="config-canvas-error"></label><span>px</span>
+						</span>
+						<button id="config-canvas-retrieve" class="canvas-size-retrieve" type="button" title="読み込める登録画像のうち、最も面積の大きい画像の幅と高さを適用します。" data-help-key="main-canvas-retrieve">自動取得</button>
+					</div>
+					<div id="config-canvas-error" class="canvas-size-error" role="alert"></div>
+				</div>
+			</div>
+		</section>
+		<!-- 初期状態の全体像を確認するための表示です。クリックするとモーダルで拡大します。 -->
+		<section class="composition-preview-panel">
+			<div class="composition-preview-heading">
+				<h2>合成プレビュー</h2>
+				<span>クリックで拡大</span>
+			</div>
+			<div id="editor-preview-display-controls-constant" class="editor-preview-display-controls editor-preview-display-controls-constant" role="group" aria-label="合成プレビューの表示モード">
+				<span class="help-target-group" data-help-key="main-preview-mode">
+					<label class="editor-preview-toggle" title="選択中の表示モードを適用">
+						<input id="editor-preview-display-enabled-constant" type="checkbox" aria-label="選択中の表示モードを適用">
+						<span class="editor-preview-toggle-track" aria-hidden="true"></span>
+					</label>
+					<select id="editor-preview-display-mode-constant" aria-label="表示モードの種類"></select>
+				</span>
+				<button id="editor-preview-display-settings-constant" class="editor-preview-display-icon-button" type="button" title="表示設定" aria-label="表示設定" aria-haspopup="dialog" aria-expanded="false" aria-controls="editor-preview-display-settings-panel" data-help-key="main-preview-settings"><svg class="icon" aria-hidden="true"><use href="#icon-sliders-horizontal"></use></svg></button>
+				<section id="editor-preview-display-settings-panel" class="editor-preview-display-settings-panel" role="dialog" aria-modal="false" aria-labelledby="editor-preview-display-settings-title" data-help-context="preview-display-settings" hidden>
+					<div class="editor-preview-display-settings-header">
+						<strong id="editor-preview-display-settings-title">表示設定</strong>
+						<button id="open-editor-preview-display-settings-help" class="editor-preview-display-icon-button" type="button" title="操作ガイド" aria-label="表示設定の操作ガイド"><svg class="icon" aria-hidden="true"><use href="#icon-circle-question-mark"></use></svg></button>
+						<button id="editor-preview-display-settings-close" class="editor-preview-display-icon-button" type="button" title="閉じる" aria-label="表示設定を閉じる"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg></button>
+					</div>
+					<label class="editor-preview-display-settings-row" data-help-key="preview-setting-threshold">
+						<span>アルファしきい値</span>
+						<span class="editor-preview-display-range-number">
+							<input id="editor-preview-boundary-threshold-range" type="range" min="0" max="255" step="1" value="0" aria-label="境界検出のアルファしきい値スライダー">
+							<input id="editor-preview-boundary-threshold" type="number" min="0" max="255" step="1" value="0" aria-label="境界検出のアルファしきい値">
+							<span>/255</span>
+						</span>
+					</label>
+					<div class="editor-preview-display-settings-row" data-help-key="preview-setting-line">
+						<span id="editor-preview-boundary-placement-label">表示位置</span>
+						<div class="editor-preview-boundary-placement-options" role="radiogroup" aria-labelledby="editor-preview-boundary-placement-label">
+							<label><input type="radio" name="editor-preview-boundary-placement" value="outside" checked>外側</label>
+							<label><input type="radio" name="editor-preview-boundary-placement" value="center">中央</label>
+							<label><input type="radio" name="editor-preview-boundary-placement" value="inside">内側</label>
+						</div>
+					</div>
+					<label class="editor-preview-display-settings-row" data-help-key="preview-setting-thickness">
+						<span>境界の太さ</span>
+						<span class="editor-preview-display-range-number">
+							<input id="editor-preview-boundary-thickness-range" type="range" min="1" max="30" step="1" value="10" aria-label="境界の太さスライダー">
+							<input id="editor-preview-boundary-thickness" type="number" min="1" max="30" step="1" value="10" aria-label="境界の太さ">
+							<span>px</span>
+						</span>
+					</label>
+					<div class="editor-preview-display-settings-row" data-help-key="preview-setting-color">
+						<span id="editor-preview-boundary-color-label">境界色</span>
+						<div id="editor-preview-boundary-color-options" class="editor-preview-boundary-color-options" role="radiogroup" aria-labelledby="editor-preview-boundary-color-label"></div>
+					</div>
+					<p class="editor-preview-display-settings-note">変更内容はプレビュー表示だけに反映します。</p>
+					<p id="editor-preview-display-settings-status" class="editor-preview-display-settings-status" role="status" aria-live="polite">設定はすぐに表示へ反映されます。</p>
+				</section>
+			</div>
+			<button id="composition-preview-open" class="preview-trigger composition-preview" type="button" aria-label="合成プレビューを拡大表示" data-help-key="main-preview">
+				<span class="editor-preview-stack">
+					<canvas id="composition-preview-canvas" width="1" height="1" aria-hidden="true"></canvas>
+					<canvas id="editor-preview-boundary-overlay-constant" class="editor-preview-boundary-overlay" width="1" height="1" aria-hidden="true" hidden></canvas>
+				</span>
+			</button>
+		</section>
+		</div>
+	</aside>
+	<div id="settings-dock-resizer" class="editor-dock-resizer editor-left-resizer" title="設定パネルの幅を変更"></div>
+
+	<main id="editor-layout" class="editor-layout">
+		<section class="layers-panel">
+		<div class="layers-heading">
+			<div>
+				<h2>レイヤー</h2>
+				<p>上ほど前面</p>
+			</div>
+		</div>
+		<div id="layers-list"></div>
+		</section>
+	</main>
+	<div id="navigator-dock-resizer" class="editor-dock-resizer editor-right-resizer" title="レイヤー一覧の幅を変更"></div>
+
+	<!-- レイヤー順の確認・精密調整を行う、右側の一覧です。 -->
+	<aside id="layer-navigator" class="layer-navigator">
+		<!-- この操作レールは最小化中も残し、主要なレイヤー操作へ常にアクセスできます。 -->
+		<div class="dock-toolbar">
+			<button id="toggle-layer-navigator" class="dock-toggle" type="button" aria-label="レイヤー一覧を隠す" aria-expanded="true" title="レイヤー一覧を隠す" data-help-key="main-layer-navigator-toggle">
+				<svg class="icon icon-panel-right-close" aria-hidden="true"><use href="#icon-panel-right-close"></use></svg>
+			</button>
+			<strong class="dock-title">レイヤーリスト</strong>
+			<div class="layer-navigator-actions">
+				<button id="add-layer-from-navigator" type="button" title="アクティブレイヤーの上に追加" aria-label="レイヤーを追加" data-help-key="main-layer-add">
+					<svg class="icon icon-layers-plus" aria-hidden="true"><use href="#icon-layers-plus"></use></svg>
+				</button>
+				<button id="delete-active-layer" class="danger-button" type="button" title="アクティブレイヤーを削除" aria-label="アクティブレイヤーを削除" disabled data-help-key="main-layer-delete">
+					<svg class="icon icon-trash-2" aria-hidden="true"><use href="#icon-trash-2"></use></svg>
+				</button>
+				<button id="check-all-part-links" type="button" title="全画像のリンクを確認" aria-label="全画像のリンクを確認" data-help-key="main-layer-link-check">
+					<svg class="icon icon-refresh-cw" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg>
+				</button>
+			</div>
+		</div>
+		<!-- 最小化時だけ表示する、初期パーツのサムネイルレールです。 -->
+		<div class="compact-layer-navigator-rail">
+			<button id="compact-layer-scroll-up" class="compact-layer-scroll-button" type="button" title="レイヤーサムネイルを上へ表示" aria-label="レイヤーサムネイルを上へ表示">
+				<svg class="icon icon-chevron-up" aria-hidden="true"><use href="#icon-chevron-up"></use></svg>
+			</button>
+			<ol id="compact-layer-navigator-list" class="compact-layer-navigator-list" aria-label="簡易レイヤー一覧" data-help-key="main-layer-navigator-compact"></ol>
+			<button id="compact-layer-scroll-down" class="compact-layer-scroll-button" type="button" title="レイヤーサムネイルを下へ表示" aria-label="レイヤーサムネイルを下へ表示">
+				<svg class="icon icon-chevron-down" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+			</button>
+		</div>
+		<div class="layer-navigator-content" data-help-key="main-layer-navigator-content">
+			<ol id="layer-navigator-list"></ol>
+		</div>
+	</aside>
+</div>
+
+<!-- 操作結果と書き出し状態は、常時見える下部ステータスバーへまとめます。 -->
+<div class="status-bar">
+	<p id="validation-message" class="validation-message" aria-live="polite">準備中です。</p>
+	<p id="document-state" class="document-state" aria-live="polite">編集状態：準備中</p>
+</div>
+</div>
+
+<!-- 編集内容を空にする操作は、現在の編集データを空の設定へ置き換えるため確認を行います。 -->
+<dialog id="new-config-dialog" class="delete-dialog" aria-labelledby="new-config-character-name">
+	<form method="dialog">
+		<h2 id="new-config-character-name">編集内容を空にしますか？</h2>
+		<p>画面上の編集内容を空の設定へ置き換えます。ファイルやフォルダは作成・削除されません。必要な場合は先にJSONを書き出してください。</p>
+		<div class="dialog-actions">
+			<button value="cancel" class="secondary-button" type="submit">キャンセル</button>
+			<button value="confirm" class="danger-button" type="submit">編集内容を空にする</button>
+		</div>
+	</form>
+</dialog>
+
+<!-- フォルダ切替・外部JSON読込で未書き出し内容を破棄する前の共通確認です。 -->
+<dialog id="discard-changes-dialog" class="delete-dialog" aria-labelledby="discard-changes-title">
+	<form method="dialog">
+		<h2 id="discard-changes-title">未書き出しの変更があります</h2>
+		<p id="discard-changes-message"></p>
+		<div class="dialog-actions">
+			<button value="cancel" class="secondary-button" type="submit">キャンセル</button>
+			<button id="discard-changes-confirm" value="confirm" class="danger-button" type="submit">続ける</button>
+		</div>
+	</form>
+</dialog>
+
+<!-- 追加メニューの最初の項目。説明を増やす時もここへ追記できます。 -->
+<dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+	<form method="dialog">
+		<h2 id="about-title">sabunPepper Editor について</h2>
+		<div class="about-dialog-body">
+			<p>sabunPepper Viewer 用の config.json を作成・編集する、ローカル動作の補助ツールです。</p>
+			<p>Codexで作成しました。<br><a href="https://github.com/mehisqo/SabunPapper-preview" target="_blank" rel="noopener">GitHub公開ページ</a></p>
+			<p>本体はGNU GPL v3（バージョン3のみ）で改変・再配布できます。無保証で提供します。</p>
+			<p><a href="../LICENSE-NOTICE.txt" target="_blank" rel="noopener">本体の利用条件</a> ／ <a href="../LICENSE" target="_blank" rel="noopener">GPL v3本文</a> ／ <a href="../THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">第三者ライセンス</a></p>
+		</div>
+		<div class="about-dialog-actions">
+			<button value="close" class="secondary-button" type="submit">閉じる</button>
+		</div>
+	</form>
+</dialog>
+
+<!-- パーツの保存予定参照先を、登録済み画像の候補または相対パスで修復します。 -->
+<dialog id="part-reference-dialog" class="part-reference-dialog" aria-labelledby="part-reference-title">
+	<form id="part-reference-form">
+		<h2 id="part-reference-title">パーツの参照先を変更</h2>
+		<p id="part-reference-current"></p>
+		<label class="part-reference-field">参照元キャラクター
+			<select id="part-reference-character"></select>
+		</label>
+		<label class="part-reference-field">登録済み画像から選ぶ
+			<select id="part-reference-candidate"></select>
+		</label>
+		<p class="part-reference-hint">候補は各キャラクターの設定に登録された画像です。</p>
+		<label class="part-reference-field">相対パス（直接指定）
+			<input id="part-reference-path" type="text" spellcheck="false" autocomplete="off" required>
+		</label>
+		<p id="part-reference-status" class="part-reference-status" aria-live="polite"></p>
+		<div class="dialog-actions">
+			<button id="part-reference-cancel" class="secondary-button" type="button">キャンセル</button>
+			<button id="part-reference-apply" type="submit">参照先を変更</button>
+		</div>
+	</form>
+</dialog>
+
+
+<!-- 保存済みの別キャラクター設定に登録された画像だけを相対参照します。 -->
+<dialog id="other-character-parts-dialog" class="other-character-parts-dialog" aria-labelledby="other-character-parts-title">
+	<form id="other-character-parts-form">
+		<h2 id="other-character-parts-title">他キャラクターの画像を参照して追加</h2>
+		<div class="editor-dialog-intro">
+			<p id="other-character-parts-target" class="part-folder-target"></p>
+			<p class="part-folder-hint">参照元の保存済みconfig.jsonに登録された画像を選び、相対パスだけ追加します。画像ファイルやレイヤー設定はコピーしません。</p>
+		</div>
+		<div class="other-character-parts-fields">
+			<label class="part-folder-character-field">参照元キャラクター
+				<select id="other-character-parts-character"></select>
+			</label>
+			<label class="part-folder-character-field">パーツ名で絞り込み
+				<input id="other-character-parts-search" type="search" placeholder="例：smile、wink">
+			</label>
+		</div>
+		<div class="other-character-parts-layout">
+			<div id="other-character-parts-layers" class="other-character-parts-layers" role="group" aria-label="表示するレイヤー"></div>
+			<div class="other-character-parts-results">
+				<div class="other-character-parts-list-header">
+					<span id="other-character-parts-count" aria-live="polite"></span>
+					<div class="other-character-parts-list-actions" role="group" aria-label="表示中の画像をまとめて選択・解除">
+						<button id="other-character-parts-select-all" type="button" class="secondary-button" aria-label="表示中の参照可能な画像を選択"><svg class="icon" aria-hidden="true"><use href="#icon-check-check"></use></svg>表示中を選択</button>
+						<button id="other-character-parts-clear-visible" type="button" class="secondary-button" aria-label="表示中の画像の選択を解除"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>表示中を解除</button>
+					</div>
+				</div>
+				<div id="other-character-parts-list" class="other-character-parts-list" role="group" aria-label="登録済み画像の参照先と確認結果"></div>
+			</div>
+		</div>
+		<p id="other-character-parts-status" class="part-folder-status" aria-live="polite"></p>
+		<div class="editor-dialog-footer">
+			<span id="other-character-parts-selection" aria-live="polite">0件を選択中</span>
+			<div class="dialog-actions">
+				<button id="other-character-parts-cancel" type="button" class="secondary-button">キャンセル</button>
+				<button id="other-character-parts-add" type="submit" disabled>選択した画像を追加</button>
+			</div>
+		</div>
+	</form>
+</dialog>
+
+<!-- 外部画像の照合結果を確認し、再利用・相対参照・コピーを画像ごとに選びます。 -->
+<dialog id="part-image-import-dialog" class="part-image-import-dialog" aria-labelledby="part-image-import-title">
+	<form id="part-image-import-form">
+		<h2 id="part-image-import-title">画像をパーツへ追加</h2>
+		<div class="editor-dialog-intro">
+			<p id="part-image-import-target" class="part-folder-target"></p>
+			<p id="part-image-import-hint" class="part-folder-hint"></p>
+		</div>
+		<fieldset id="part-image-import-folder-settings" class="part-image-import-folder-settings" hidden>
+			<legend>フォルダ画像の追加設定</legend>
+			<label><input id="part-image-import-recursive" type="checkbox" checked>サブフォルダの画像も含める</label>
+			<div class="part-image-import-choices">
+				<label><input type="radio" name="part-image-import-layout" value="wrapped" checked>フォルダ名を含めてコピー</label>
+				<label><input type="radio" name="part-image-import-layout" value="internal">内部階層だけコピー</label>
+			</div>
+			<label class="part-image-import-folder-name">コピー先フォルダ名<input id="part-image-import-folder-name" type="text" maxlength="200"></label>
+			<p id="part-image-import-copy-path"></p>
+		</fieldset>
+		<div id="part-image-import-filter" class="part-image-import-filter" hidden>
+			<label>パスで絞り込み<input id="part-image-import-search" type="search" placeholder="例：表情、smile"></label>
+			<span id="part-image-import-visible-count"></span>
+			<button id="part-image-import-copy-visible" type="button" class="secondary-button">表示中のコピー可能を選択</button>
+			<button id="part-image-import-skip-visible" type="button" class="secondary-button">表示中を追加しない</button>
+		</div>
+		<div id="part-image-import-list" class="part-image-import-list" role="group" aria-label="追加する画像と操作の選択"></div>
+		<p id="part-image-import-status" class="part-folder-status" aria-live="polite"></p>
+		<div class="editor-dialog-footer">
+			<span id="part-image-import-count">確認中…</span>
+			<div class="dialog-actions">
+				<button id="part-image-import-cancel" type="button" class="secondary-button">キャンセル</button>
+				<button id="part-image-import-confirm" type="submit" disabled>選択した画像を追加</button>
+			</div>
+		</div>
+	</form>
+</dialog>
+
+<!-- 手動の全画像リンク確認結果を表示します。 -->
+<dialog id="part-link-audit-dialog" class="part-link-audit-dialog" aria-labelledby="part-link-audit-title">
+	<div class="part-link-audit-content">
+		<h2 id="part-link-audit-title">全画像のリンク確認</h2>
+		<p id="part-link-audit-summary"></p>
+		<div id="part-link-audit-details" class="part-link-audit-details"></div>
+		<p class="part-link-audit-note">確認不能はリンク切れと断定できません。</p>
+		<div class="dialog-actions">
+			<button id="part-link-audit-cancel" type="button" class="secondary-button">閉じる</button>
+		</div>
+	</div>
+</dialog>
+
+<!-- 合成結果を画面内の大きさで確認するための専用モーダルです。 -->
+<dialog id="preview-dialog" class="preview-dialog" aria-label="初期パーツの拡大プレビュー" data-help-context="preview-dialog">
+	<div id="editor-preview-display-controls-dialog" class="editor-preview-dialog-toolbar editor-preview-display-controls">
+		<strong>合成プレビュー</strong>
+		<div class="editor-preview-display-controls-dialog" role="group" aria-label="合成プレビューの表示モード">
+			<span class="help-target-group" data-help-key="main-preview-mode">
+				<span class="editor-preview-display-mode-label">表示モード</span>
+				<label class="editor-preview-toggle" title="選択中の表示モードを適用">
+					<input id="editor-preview-display-enabled-dialog" type="checkbox" aria-label="選択中の表示モードを適用">
+					<span class="editor-preview-toggle-track" aria-hidden="true"></span>
+				</label>
+				<select id="editor-preview-display-mode-dialog" aria-label="表示モードの種類"></select>
+			</span>
+			<button id="editor-preview-display-settings-dialog" class="editor-preview-display-icon-button" type="button" title="表示設定" aria-label="表示設定" aria-haspopup="dialog" aria-expanded="false" aria-controls="editor-preview-display-settings-panel" data-help-key="main-preview-settings"><svg class="icon" aria-hidden="true"><use href="#icon-sliders-horizontal"></use></svg></button>
+		</div>
+		<button id="editor-preview-part-hit-toggle" class="editor-preview-display-icon-button preview-part-hit-toggle" type="button" aria-pressed="false" aria-label="カーソル位置のパーツ名を表示" data-help-key="main-preview-names"><svg class="icon" aria-hidden="true"><use id="editor-preview-part-hit-icon" href="#icon-message-square-off"></use></svg></button>
+		<span class="editor-preview-dialog-toolbar-spacer"></span>
+		<div class="editor-preview-zoom-controls" role="group" aria-label="拡大プレビューの倍率">
+			<span class="help-target-group" data-help-key="main-preview-zoom">
+				<input id="editor-preview-zoom-range" class="editor-preview-zoom-range" type="range" min="1" max="300" step="1" value="100" aria-label="プレビューの拡大率">
+				<span class="editor-preview-zoom-number-control">
+					<input id="editor-preview-zoom-input" class="editor-preview-zoom-input" type="number" min="1" max="300" step="0.01" value="100" aria-label="プレビューの拡大率（パーセント）">
+					<span class="editor-preview-zoom-number-steps">
+						<button id="editor-preview-zoom-number-up" class="editor-preview-zoom-number-step" type="button" title="次の整数倍率へ" aria-label="次の整数倍率へ">▴</button>
+						<button id="editor-preview-zoom-number-down" class="editor-preview-zoom-number-step" type="button" title="前の整数倍率へ" aria-label="前の整数倍率へ">▾</button>
+					</span>
+				</span><span class="editor-preview-zoom-unit">%</span>
+			</span>
+			<span id="editor-preview-zoom-trial-label" class="editor-preview-zoom-trial-label" hidden></span>
+			<button id="editor-preview-fit" class="secondary-button editor-preview-zoom-button" type="button" title="全体を表示" aria-label="全体を表示" data-help-key="main-preview-fit"><svg class="icon" aria-hidden="true"><use href="#icon-scan"></use></svg></button>
+			<button id="editor-preview-actual-size" class="secondary-button editor-preview-zoom-button editor-preview-actual-size" type="button" title="原寸（100%）" aria-label="原寸（100%）" data-help-key="main-preview-actual">1:1</button>
+			<span class="help-target-group" data-help-key="main-preview-zoom-steps">
+				<button id="editor-preview-zoom-out" class="secondary-button editor-preview-zoom-button" type="button" title="縮小" aria-label="縮小"><svg class="icon" aria-hidden="true"><use href="#icon-zoom-out"></use></svg></button>
+				<button id="editor-preview-zoom-in" class="secondary-button editor-preview-zoom-button" type="button" title="拡大" aria-label="拡大"><svg class="icon" aria-hidden="true"><use href="#icon-zoom-in"></use></svg></button>
+			</span>
+		</div>
+		<button id="open-editor-preview-help" class="editor-preview-display-icon-button" type="button" aria-label="拡大プレビューの操作ガイド" title="操作ガイド"><svg class="icon" aria-hidden="true"><use href="#icon-circle-question-mark"></use></svg></button>
+		<button id="close-preview-dialog" class="preview-dialog-close" type="button" aria-label="拡大プレビューを閉じる" title="閉じる"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg></button>
+	</div>
+	<div class="preview-dialog-view">
+		<div id="preview-dialog-canvas-wrap" class="preview-dialog-canvas-wrap">
+			<div id="editor-preview-pan-area" class="editor-preview-pan-area">
+				<span id="editor-preview-zoom-surface" class="editor-preview-stack editor-preview-zoom-surface">
+					<canvas id="preview-dialog-canvas" width="1" height="1" aria-label="拡大した合成プレビュー"></canvas>
+					<canvas id="editor-preview-boundary-overlay-dialog" class="editor-preview-boundary-overlay" width="1" height="1" aria-hidden="true" hidden></canvas>
+				</span>
+			</div>
+		</div>
+		<div id="editor-preview-guide-target" class="editor-preview-guide-target" data-help-key="preview-dialog-image" aria-hidden="true"></div>
+		<div id="editor-preview-display-hud" class="editor-preview-display-hud" title="クリックで全選択、ドラッグで範囲選択" aria-hidden="true" hidden></div>
+	</div>
+	<p>ホイールで拡大・縮小、ドラッグまたはSpace＋ドラッグで移動。倍率上限は画像サイズによって変わります。パーツ名表示中は、画像をダブルクリックすると拡大プレビューを閉じ、該当レイヤーとパーツへ移動します。</p>
+	<span id="editor-preview-part-hit-status" class="editor-preview-part-hit-status" hidden></span>
+</dialog>
+
+<template id="layer-template">
+	<article class="layer-card">
+		<div class="layer-card-layout">
+			<section class="layer-card-settings">
+				<div class="layer-card-topbar">
+					<button class="layer-order layer-number-badge" type="button" data-help-key="layer-help-select"></button>
+					<!-- レイヤー番号ではなく表示名をカードの主見出しとして見せます。 -->
+					<h2 class="layer-card-title"></h2>
+					<!-- 上下分割では、パーツ数をレイヤー操作の手前に控えめに表示します。 -->
+					<span class="layer-part-count layer-part-count-stack"></span>
+					<div class="layer-order-buttons">
+						<span class="help-target-group" data-help-key="layer-help-order">
+							<button class="move-layer-up secondary-button" type="button" title="レイヤーを1段前面へ移動" aria-label="レイヤーを1段前面へ移動"><svg class="icon icon-layer-arrow-up" aria-hidden="true"><use href="#icon-layer-arrow-up"></use></svg></button>
+							<button class="move-layer-down secondary-button" type="button" title="レイヤーを1段背面へ移動" aria-label="レイヤーを1段背面へ移動"><svg class="icon icon-layer-arrow-down" aria-hidden="true"><use href="#icon-layer-arrow-down"></use></svg></button>
+						</span>
+						<button class="remove-layer danger-button" type="button" title="レイヤーを削除" aria-label="レイヤーを削除" data-help-key="layer-help-delete"><svg class="icon icon-trash-2" aria-hidden="true"><use href="#icon-trash-2"></use></svg></button>
+					</div>
+				</div>
+				<div class="layer-fields">
+					<!-- 上下分割では表示上のグループを作らず、横幅に応じて自然に並びます。 -->
+					<div class="layer-identity-fields">
+						<!-- datalist により、自由入力を保ったままプロジェクト共通テンプレートを候補表示します。 -->
+						<label class="inline-field" data-help-key="layer-help-name"><span>表示名</span><input class="layer-name" type="text" list="layer-name-templates" placeholder="例：髪"></label>
+						<div class="layer-id-field">
+							<label class="inline-field" data-help-key="layer-help-id"><span>ID</span><input class="layer-id" type="text" list="layer-id-templates" placeholder="例：hair"></label>
+							<button class="layer-template-button secondary-button" type="button" title="テンプレートから表示名・IDを入力" aria-label="テンプレートから表示名・IDを入力" aria-haspopup="menu" aria-expanded="false" data-help-key="layer-help-template"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 3H5v18h14v-8M8 7h3M8 11h2M13 17l-3 1 1-3L19 7l2 2z"/></svg></button>
+						</div>
+					</div>
+					<!-- 左右分割では、初期状態に関する設定を薄い区切り線の下へまとめます。 -->
+					<div class="layer-default-fields">
+						<label class="inline-field" data-help-key="layer-help-default"><span>初期</span><select class="layer-default"></select></label>
+						<div class="layer-default-meta">
+							<label class="allow-none-label" data-help-key="layer-help-none"><input class="layer-allow-none" type="checkbox"> 「なし」を許可</label>
+							<!-- 左右分割では「なしを許可」と同じ行の右端に表示します。 -->
+							<span class="layer-part-count layer-part-count-side"></span>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="layer-parts-section">
+				<!-- 画像の追加先であり、既存パーツを別レイヤーへ移動するドロップ先でもあります。 -->
+				<div class="part-workspace" tabindex="0" aria-label="パーツ一覧。画像をドロップして追加、または既存パーツを移動できます。">
+					<div class="part-list"></div>
+				</div>
+			</section>
+		</div>
+	</article>
+</template>
+
+<!-- layer-templates.txt から JavaScript が候補を入れます。空でも自由入力は常に利用できます。 -->
+<datalist id="layer-name-templates"></datalist>
+<datalist id="layer-id-templates"></datalist>
+
+<!-- 通常のscriptを順番に読み込むため、file:// 環境でもビルド不要で動作しますわ。 -->
+<script src="../common/character-canvas-size.js"></script>
+<script src="../common/project-access.js"></script>
+<script src="../common/part-reference-check.js"></script>
+<script src="../common/project-directory-store.js"></script>
+<script src="../common/file-save-method.js"></script>
+<script src="../common/json-format.js"></script>
+<script src="../common/config-save-check.js"></script>
+<script src="../common/debug-mode.js"></script>
+<script src="../common/debug-benchmark.js"></script>
+<script src="../common/preview-display-modes.js"></script>
+<script src="../common/preview-zoom.js"></script>
+<script src="../common/preview-part-hit.js"></script>
+<script src="../common/layer-monochrome.js"></script>
+<script src="../common/layer-monochrome-display.js"></script>
+<script src="../common/composite-opacity-display.js"></script>
+<script src="../common/transparency-boundary.js"></script>
+<script src="editor.js"></script>
+<script src="editor-document.js"></script>
+<script src="editor-basic-settings.js"></script>
+<script src="editor-layer-ui.js"></script>
+<script src="editor-project-config.js"></script>
+<script src="editor-layer-template-menu.js"></script>
+<script src="editor-project-ui.js"></script>
+<script src="editor-preferences.js"></script>
+<script src="editor-storage.js"></script>
+<script src="editor-session.js"></script>
+<script src="editor-history.js"></script>
+<script src="editor-preview.js"></script>
+<script src="editor-preview-images.js"></script>
+<script src="editor-preview-navigation.js"></script>
+<script src="editor-part-hit.js"></script>
+<script src="editor-part-references.js"></script>
+<script src="editor-part-reference-repair.js"></script>
+<script src="editor-part-folder.js"></script>
+<script src="editor-other-character-parts.js"></script>
+<script src="editor-part-image-copy.js"></script>
+<script src="editor-part-image-plan.js"></script>
+<script src="editor-part-image-match.js"></script>
+<script src="editor-part-image-import.js"></script>
+<script src="editor-part-link-audit.js"></script>
+<script src="editor-display-modes.js"></script>
+<script src="editor-file-io.js"></script>
+<script src="../common/operation-guide.js"></script>
+<script src="../common/operation-guide-temporary.js"></script>
+<script src="editor-help.js"></script>
+</body>
+</html>

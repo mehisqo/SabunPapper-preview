@@ -1,0 +1,649 @@
+{
+	"version": 1,
+	"items": {
+		"main-project": {
+			"title": "プロジェクトを開く",
+			"description": "キャラクターが入ったプロジェクトのルートフォルダーを選ぶ",
+			"placement": "bottom"
+		},
+		"main-project-history": {
+			"title": "最近開いたプロジェクト",
+			"description": "履歴から開く。プロジェクトを閉じる操作や履歴の消去もここから選ぶ",
+			"placement": "bottom"
+		},
+		"start-project-open": {
+			"title": "プロジェクトフォルダを開く",
+			"description": "character-folders.txt がある、プロジェクトのルートフォルダーを選ぶ",
+			"placement": "bottom"
+		},
+		"start-project-recent": {
+			"title": "最近開いたプロジェクト",
+			"description": "一覧から選んで、以前使ったプロジェクトを開く。一覧にない場合は［プロジェクトフォルダを開く］から選ぶ",
+			"placement": "top"
+		},
+		"main-character": {
+			"title": "キャラクター",
+			"description": "一覧から表示するキャラクターを選ぶ",
+			"placement": "bottom"
+		},
+		"main-character-reload": {
+			"title": "キャラクターを再読み込み",
+			"description": "最新の設定と画像を読み直す（構成が変わると、取り消し・やり直しの履歴がリセットされます）",
+			"placement": "bottom"
+		},
+		"main-parts-preset": {
+			"title": "パーツプリセット",
+			"description": "保存したパーツの組み合わせと<parts>チェックを呼び出す。下書きがあれば優先。ロック中も適用し、ロック状態は維持。キャラクターごとに登録可能",
+			"placement": "bottom"
+		},
+		"main-parts-preset-revert": {
+			"title": "下書きを破棄",
+			"description": "パーツプリセットの変更を取り消し、保存済みの組み合わせへ戻す",
+			"placement": "bottom"
+		},
+		"main-parts-preset-save": {
+			"title": "パーツプリセットを保存",
+			"description": "現在の組み合わせを、選択中のプリセットまたは新しい名前で保存",
+			"bullets": [
+				"［上書き保存］（チェック付きしおり）：現在の組み合わせで上書き",
+				"［別名保存］（＋付きしおり）：現在の組み合わせを新しく登録"
+			],
+			"placement": "bottom"
+		},
+		"main-parts-preset-manage": {
+			"title": "パーツプリセット管理",
+			"description": "保存した組み合わせの名前や並び順を変更",
+			"placement": "bottom"
+		},
+		"main-settings-open": {
+			"title": "設定ファイルを開く",
+			"description": "このアプリで書き出した設定ファイルを読み込み、パーツ選択・出力設定・プリセットなどを復元",
+			"placement": "bottom"
+		},
+		"main-settings-export": {
+			"title": "設定を書き出す",
+			"description": "現在の選択やプリセットをJSONファイルに書き出す。メニューから保存する内容を選ぶ（プリセットパックは、登録済みの項目をまとめて保存します）",
+			"placement": "bottom"
+		},
+		"main-png-save": {
+			"title": "PNG保存",
+			"description": "現在の命名規則と出力設定を使って画像を保存（Ctrl＋S）。読めない画像がある場合は警告を確認",
+			"placement": "bottom"
+		},
+		"main-png-save-menu": {
+			"title": "PNG保存メニュー",
+			"description": "命名規則を指定して保存するか、組み合わせを一括保存するかを選ぶ",
+			"placement": "bottom",
+			"bullets": [
+				"［命名規則を指定して保存…］（Chrome：Ctrl+Shift+S）：ファイル名を編集して保存。Edgeではメニューから開く",
+				"［パーツ組み合わせを一括保存…］（Ctrl+Shift+Alt+S）：複数の組み合わせをまとめて保存"
+			]
+		},
+		"main-history": {
+			"title": "取り消し・やり直し",
+			"description": "パーツ選択・命名対象・トリミング・保存サイズ・プリセットの切り替えを取り消す、またはやり直す。保存済みのプリセット・命名規則・一括保存設定の変更は履歴の対象外。左の数字は取り消せる回数、右はやり直せる回数",
+			"placement": "bottom",
+			"bullets": [
+				"［元に戻す］（左向き矢印）：直前の操作を取り消す",
+				"［やり直す］（右向き矢印）：取り消した操作をやり直す"
+			]
+		},
+		"main-part-display": {
+			"title": "パーツ表示",
+			"description": "右側のパーツ一覧を、サムネイルかファイル名の表示に切り替え",
+			"placement": "bottom"
+		},
+		"main-part-columns": {
+			"title": "最大列数",
+			"description": "パーツ選択パネルで、パーツを横に並べる最大数を指定",
+			"placement": "bottom"
+		},
+		"main-more-menu": {
+			"title": "メニュー",
+			"description": "テーマや保存方法、設定ファイルのインデント、プレビューのキー・ホイール操作を変更",
+			"placement": "bottom"
+		},
+		"main-output-preset": {
+			"title": "出力プリセット",
+			"description": "保存した切り抜き範囲と画像の保存サイズを呼び出す（1つのプリセットに、プロジェクト内の全キャラクターの設定を保存します）",
+			"placement": "right",
+			"bullets": [
+				"未保存の変更を残す場合は、切り替え前に［上書き］または［別名保存］"
+			]
+		},
+		"main-output-preset-revert": {
+			"title": "下書きを破棄",
+			"description": "出力プリセットの変更を取り消し、保存済みの設定へ戻す",
+			"placement": "right"
+		},
+		"main-output-preset-save": {
+			"title": "出力プリセットを保存",
+			"description": "現在の出力設定を、選択中のプリセットまたは新しい名前で保存",
+			"placement": "right",
+			"bullets": [
+				"［上書き］：選択中のプリセットに変更内容を保存",
+				"［別名保存］：現在の設定を、新しい名前で登録"
+			]
+		},
+		"main-output-preset-manage": {
+			"title": "出力プリセット管理",
+			"description": "登録した設定の名前や並び順を変更",
+			"placement": "right"
+		},
+		"main-crop-input-method": {
+			"title": "入力方法",
+			"description": "切り抜く範囲を数値で指定する方法を切り替える",
+			"placement": "right",
+			"bullets": [
+				"［範囲］：左上の位置（X・Y）と幅・高さを入力",
+				"［余白］：上下左右から切り落とす幅を入力"
+			]
+		},
+		"main-crop-preview-operation": {
+			"title": "プレビューの操作",
+			"description": "ドラッグで切り抜き枠を動かすか、プレビューの表示位置を動かすかを切り替える（編集中もキャンバス外からのドラッグ、またはSpace＋ドラッグで表示位置を移動できます）",
+			"placement": "right",
+			"bullets": [
+				"［トリミング編集］（切り抜き）：プレビューの枠や辺・四隅をドラッグして範囲を変更",
+				"［手のひら移動］（手）：ドラッグで表示位置を移動"
+			]
+		},
+		"main-crop-rect-inputs": {
+			"title": "範囲の数値入力",
+			"description": "切り抜き枠の左上の位置（X・Y）と幅・高さを入力",
+			"placement": "right"
+		},
+		"main-crop-margin-inputs": {
+			"title": "余白の数値入力",
+			"description": "画像の上下左右から切り落とす幅を入力",
+			"placement": "right"
+		},
+		"main-auto-crop": {
+			"title": "自動トリミング",
+			"description": "指定したしきい値で、画像がある部分に合わせて切り抜く範囲を設定。しきい値を大きくすると、薄い部分を判定から除く",
+			"placement": "right"
+		},
+		"main-reset-crop": {
+			"title": "トリミングを解除",
+			"description": "切り抜き範囲を画像全体に戻す",
+			"placement": "right"
+		},
+		"main-export-settings": {
+			"title": "PNGの保存サイズ",
+			"description": "切り抜いた後の画像を、どの基準でサイズ変更して保存するか選ぶ",
+			"placement": "right"
+		},
+		"main-export-no-upscale": {
+			"title": "拡大しない",
+			"description": "元の切り抜き範囲より大きくなる場合に、画像を拡大せず保存",
+			"placement": "right"
+		},
+		"main-export-size-value": {
+			"title": "保存サイズの数値入力",
+			"description": "選んだ方法に合わせて、保存する長さ（px）や倍率（％）を入力",
+			"placement": "right"
+		},
+		"main-preview-mode": {
+			"title": "表示モード",
+			"description": "モードを選び、スイッチで適用（保存するPNGには反映されません）",
+			"bullets": [
+				"透明境界を強調：不透明な部分の境界を線で表示",
+				"単色・レイヤー別：レイヤーごとに色分けして表示",
+				"半透明を不透明化：合成結果の半透明部分を不透明にして表示"
+			],
+			"placement": "bottom"
+		},
+		"main-preview-settings": {
+			"title": "表示設定",
+			"description": "表示モードの検出しきい値や境界線の見せ方を調整（保存するPNGには反映されません）",
+			"placement": "bottom"
+		},
+		"main-preview-names": {
+			"title": "パーツ名表示",
+			"description": "吹き出しアイコンのボタンをオンにすると、マウスを重ねた場所のレイヤー名・パーツ名を表示。ダブルクリックで該当レイヤーへ移動（トリミング編集をオフにしてください）。Ctrlを押している間は名前を非表示",
+			"placement": "bottom"
+		},
+		"main-preview-zoom": {
+			"title": "表示倍率",
+			"description": "スライダー・数値欄でプレビューの表示倍率を指定",
+			"placement": "bottom"
+		},
+		"main-preview-fit": {
+			"title": "全体を表示",
+			"description": "画像全体が収まる倍率へ変更",
+			"placement": "bottom"
+		},
+		"main-preview-actual": {
+			"title": "原寸で表示",
+			"description": "原寸の100%で表示",
+			"placement": "bottom"
+		},
+		"main-preview-zoom-steps": {
+			"title": "拡大・縮小",
+			"description": "段階的に倍率を変更",
+			"placement": "bottom"
+		},
+		"preview-setting-threshold": {
+			"title": "アルファしきい値",
+			"description": "境界を検出する透明度の基準を指定。値を大きくすると、薄い部分を検出から除く",
+			"placement": "left"
+		},
+		"preview-setting-line": {
+			"title": "境界線の表示位置",
+			"description": "線を境界の外側・中央・内側へ配置",
+			"placement": "left"
+		},
+		"preview-setting-thickness": {
+			"title": "境界の太さ",
+			"description": "線の太さを元画像のpx単位で指定",
+			"placement": "left"
+		},
+		"preview-setting-color": {
+			"title": "境界色",
+			"description": "線の色を選ぶ",
+			"placement": "left"
+		},
+		"main-preview": {
+			"title": "合成プレビュー",
+			"description": "選んだパーツの組み合わせと、切り抜く範囲を確認。手のひらモードではドラッグで表示位置を移動（トリミング編集中もキャンバス外からのドラッグ、またはSpace＋ドラッグで移動できます）。マウスホイールの操作はメニューで変更できます",
+			"placement": "bottom"
+		},
+		"main-right-panel-toggle": {
+			"title": "右パネルの開閉",
+			"description": "右パネルを折りたたむ",
+			"placement": "bottom"
+		},
+		"main-parts-tab": {
+			"title": "パーツ選択",
+			"description": "レイヤーごとのパーツを表示。表情や衣装などを一つずつ選び、画像の組み合わせを調整できます",
+			"placement": "bottom"
+		},
+		"main-parts-presets-tab": {
+			"title": "パーツプリセット",
+			"description": "パーツの組み合わせを一覧で表示。上部の「パーツプリセット」欄と同じ組み合わせをここからも切り替えられます",
+			"placement": "bottom"
+		},
+		"main-random": {
+			"title": "ランダム",
+			"description": "ロックしていないレイヤーのパーツをランダムに選ぶ",
+			"placement": "bottom"
+		},
+		"main-parts-preset-list": {
+			"title": "プリセット一覧",
+			"description": "行をクリックし、その組み合わせをプレビューに反映",
+			"bullets": [
+				"下書きがある状態のプリセットには「下書き」が表示されます"
+			],
+			"placement": "left"
+		},
+		"preset-list": {
+			"title": "プリセット一覧",
+			"description": "名前の変更や保存などを行う対象を選ぶ",
+			"placement": "bottom"
+		},
+		"preset-name": {
+			"title": "プリセット名",
+			"description": "名前を入力し、［名前を反映］を押して確定",
+			"placement": "bottom"
+		},
+		"preset-duplicate": {
+			"title": "プリセットを複製",
+			"description": "保存済みの設定をコピーして、新しく登録",
+			"placement": "top"
+		},
+		"preset-delete": {
+			"title": "プリセットを削除",
+			"description": "選んだプリセットを削除（すべてのキャラクターの取り消し・やり直しの履歴がリセットされます）",
+			"placement": "top"
+		},
+		"preset-organize": {
+			"title": "並べ替え",
+			"description": "一覧の並び順を変更",
+			"placement": "top"
+		},
+		"preset-draft": {
+			"title": "下書きを保存",
+			"description": "下書きを選択中のプリセットに上書きするか、新しいプリセットとして保存",
+			"placement": "top",
+			"bullets": [
+				"［上書き］：選択中のプリセットに変更内容を保存",
+				"［別名保存］：変更内容を、新しい名前で登録"
+			]
+		},
+		"preset-revert": {
+			"title": "下書きを破棄",
+			"description": "変更を取り消し、保存済みの設定へ戻す",
+			"placement": "top"
+		},
+		"parts-preset-list": {
+			"title": "プリセット一覧",
+			"description": "名前の変更や保存などを行う対象を選ぶ",
+			"placement": "top"
+		},
+		"parts-preset-name": {
+			"title": "プリセット名",
+			"description": "名前を入力し、［名前を反映］を押して確定",
+			"placement": "right"
+		},
+		"parts-preset-duplicate": {
+			"title": "プリセットを複製",
+			"description": "保存済みの組み合わせをコピーして、新しく登録",
+			"placement": "top"
+		},
+		"parts-preset-delete": {
+			"title": "プリセットを削除",
+			"description": "選んだプリセットを削除。このキャラクターの取り消し・やり直し履歴もリセット",
+			"placement": "top"
+		},
+		"parts-preset-organize": {
+			"title": "並べ替え",
+			"description": "一覧の並び順を変更",
+			"placement": "top"
+		},
+		"parts-preset-draft": {
+			"title": "下書きを保存",
+			"description": "下書きを選択中のプリセットに上書きするか、新しいプリセットとして保存",
+			"placement": "top",
+			"bullets": [
+				"［上書き］：選んだプリセットに変更内容を保存",
+				"［別名保存］：変更内容を、新しい名前で登録"
+			]
+		},
+		"parts-preset-revert": {
+			"title": "下書きを破棄",
+			"description": "選んだプリセットの変更を取り消し、保存済みの組み合わせへ戻す",
+			"placement": "top"
+		},
+		"parts-preset-revert-all": {
+			"title": "下書きをすべて破棄",
+			"description": "このキャラクターのすべてのプリセットについて、保存していない変更を取り消す",
+			"placement": "top"
+		},
+		"filename-input-mode": {
+			"title": "入力方法",
+			"description": "保存するファイル名ルールの作成方法を切り替え",
+			"bullets": [
+				"直接入力：変数と文字を自分で入力して編集",
+				"項目で作成：変数や文字の項目をボタンで編集"
+			],
+			"placement": "bottom"
+		},
+		"filename-direct-edit": {
+			"title": "命名規則を直接入力",
+			"description": "変数と文字を入力してファイル名を作る（入力位置や選択範囲に対応する範囲は完成名プレビュー欄で強調されます）",
+			"placement": "bottom"
+		},
+		"filename-insert-variable": {
+			"title": "変数を挿入",
+			"description": "カーソル位置へ、キャラクター名などを表す変数を追加",
+			"placement": "bottom"
+		},
+		"filename-builder-edit": {
+			"title": "項目で命名規則を作成",
+			"description": "変数や文字の項目を並べてファイル名を作る（入力位置や選択範囲に対応する範囲は完成名プレビュー欄で強調されます）",
+			"bullets": [
+				"［項目を追加］（項目の間のマーカー）：変数や文字を追加",
+				"［左へ移動］［右へ移動］（矢印）：選んだ項目を移動",
+				"［削除］（×）：選んだ項目を削除"
+			],
+			"placement": "bottom"
+		},
+		"filename-builder-separator": {
+			"title": "項目間の区切り",
+			"description": "命名項目どうしの間に入れる文字を指定",
+			"placement": "bottom"
+		},
+		"filename-preview": {
+			"title": "完成名プレビュー",
+			"description": "現在の設定で作られるファイル名を確認（変更中のプリセット名には~editが付きます）。文字をクリックすると、対応する入力位置や設定項目へ移動",
+			"placement": "top"
+		},
+		"filename-add-history": {
+			"title": "履歴に追加",
+			"description": "編集中の命名規則を履歴へ登録",
+			"placement": "top"
+		},
+		"filename-save-draft": {
+			"title": "この命名規則でPNG保存",
+			"description": "編集中の規則で画像を保存（設定の反映前でも使えます）",
+			"placement": "top"
+		},
+		"filename-parts-format": {
+			"title": "<parts> 展開例",
+			"description": "選んだパーツがファイル名にどう入るかを確認。文字をクリックすると、対応する設定へ移動",
+			"placement": "right"
+		},
+		"parts-format-order": {
+			"title": "表記順",
+			"description": "レイヤー名とパーツ名を並べる順番を選ぶ。パーツ名だけにもできる",
+			"placement": "right"
+		},
+		"parts-format-between": {
+			"title": "レイヤーとパーツの間",
+			"description": "レイヤー名とパーツ名をカッコや区切り文字でつなぐ",
+			"placement": "right"
+		},
+		"parts-format-layer": {
+			"title": "レイヤー表記",
+			"description": "レイヤー名、ID、または両方をファイル名に含める",
+			"placement": "right"
+		},
+		"parts-format-number": {
+			"title": "番号付記",
+			"description": "レイヤー番号やパーツ番号をファイル名に付ける",
+			"placement": "right"
+		},
+		"parts-format-identity-separator": {
+			"title": "番号・ID間の区切り",
+			"description": "番号やIDの間に入れる区切り文字を選ぶ",
+			"placement": "right"
+		},
+		"parts-format-layer-separator": {
+			"title": "レイヤー間の区切り",
+			"description": "レイヤーごとの表記をつなぐ区切り文字を選ぶ",
+			"placement": "right"
+		},
+		"parts-format-none-label": {
+			"title": "パーツ「なし」の表記",
+			"description": "パーツ「なし」を選んだレイヤーに使う文字を指定",
+			"placement": "right"
+		},
+		"parts-format-omit-none": {
+			"title": "レイヤー情報ごと省略",
+			"description": "パーツ「なし」を選んだレイヤーをファイル名から省く",
+			"placement": "right"
+		},
+		"filename-import": {
+			"title": "命名設定を読み込む",
+			"description": "命名設定ファイルを読み込む",
+			"placement": "left"
+		},
+		"filename-export": {
+			"title": "命名設定を書き出す",
+			"description": "編集中または反映済みの命名設定をファイルに書き出す",
+			"placement": "left"
+		},
+		"filename-history": {
+			"title": "命名規則の履歴",
+			"description": "以前使った命名規則を編集欄に呼び出す。ピン止めや削除もできる",
+			"placement": "left",
+			"bullets": [
+				"［ピン止め］（ピン）：履歴を固定",
+				"［削除］（ごみ箱）：履歴を削除"
+			]
+		},
+		"filename-save-options": {
+			"title": "画像の保存方法",
+			"description": "ブラウザのダウンロードか、名前を付けて保存を選ぶ（共通メニューより、この指定を優先します）",
+			"placement": "top"
+		},
+		"filename-trim-spaces": {
+			"title": "ファイル名の前後の半角スペース",
+			"description": "そのまま残すか、削除するかを選ぶ",
+			"placement": "top"
+		},
+		"filename-discard": {
+			"title": "編集内容を破棄",
+			"description": "反映済みの設定へ戻す",
+			"placement": "top"
+		},
+		"filename-close": {
+			"title": "命名規則を閉じる",
+			"description": "編集中の内容を残して画面を閉じる",
+			"placement": "top"
+		},
+		"filename-actions": {
+			"title": "設定を反映",
+			"description": "メイン画面のPNG保存に使う命名設定を更新",
+			"placement": "top"
+		},
+		"batch-naming": {
+			"title": "命名規則を直接入力",
+			"description": "変数と文字を入力してファイル名を作る（一括保存専用の設定です）。規則を変えると候補名を自動更新",
+			"placement": "bottom"
+		},
+		"batch-insert-variable": {
+			"title": "変数を挿入",
+			"description": "変数を選択してカーソル位置に挿入",
+			"placement": "bottom"
+		},
+		"batch-naming-history": {
+			"title": "命名規則の履歴",
+			"description": "以前使った規則を編集欄へ読み込む",
+			"placement": "bottom"
+		},
+		"batch-layer-actions": {
+			"title": "全レイヤーの選択・解除",
+			"description": "すべてのレイヤーを組み合わせの対象にするか、対象から外す。変更後は［一覧を更新］",
+			"placement": "right"
+		},
+		"batch-layer-transfer": {
+			"title": "通常画面とのチェックのやり取り",
+			"description": "組み合わせ対象のチェック状態を通常画面から読み込むか、通常画面へ反映（読み込み後は［一覧を更新］）",
+			"placement": "right",
+			"bullets": [
+				"［通常画面から読み込む］：通常画面のチェック状態を取り込む",
+				"［通常画面へ反映］：ロックしていないレイヤーのチェックを通常画面へ反映"
+			]
+		},
+		"batch-targets": {
+			"title": "組み合わせ対象",
+			"description": "対象のレイヤーとパーツをチェックして、保存候補に含める。レイヤー名をクリックして開閉（対象を変えた後は［一覧を更新］）",
+			"bullets": [
+				"レイヤーのチェック：組み合わせる対象を選ぶ。対象外は通常画面の選択で固定",
+				"パーツのチェック：組み合わせに使うパーツを選ぶ。押したままドラッグすると、まとめて切り替え"
+			],
+			"placement": "right"
+		},
+		"batch-candidate-tools": {
+			"title": "一覧を更新",
+			"description": "対象レイヤー・パーツから候補を作り直す（組み合わせを変えて更新すると、保存チェックが解除されます）",
+			"placement": "left"
+		},
+		"batch-pagination": {
+			"title": "ページと表示数",
+			"description": "表示するページと、1ページに表示する件数を変更",
+			"placement": "left"
+		},
+		"batch-page-selection": {
+			"title": "このページの候補を選択・解除",
+			"description": "現在のページにある保存候補をまとめて選択・解除",
+			"placement": "left"
+		},
+		"batch-all-selection": {
+			"title": "全候補を選択・解除",
+			"description": "全ページの保存候補をまとめて選択・解除。「保存数」は全ページの選択件数",
+			"placement": "left",
+			"bullets": [
+				"［全候補を選択］：すべてのページの候補を選択",
+				"［全候補を解除］：すべてのページの選択を解除"
+			]
+		},
+		"batch-candidates": {
+			"title": "保存候補一覧",
+			"description": "保存する候補にチェックを入れる（最初は未選択です）。チェックを押したままドラッグすると、まとめて切り替え",
+			"placement": "left"
+		},
+		"batch-save-method": {
+			"title": "保存方法",
+			"description": "画像の保存方法を指定（共通メニューより、この指定を優先します）。フォルダ保存で同名ファイルがある場合は、上書き・別名保存・中断を選ぶ",
+			"bullets": [
+				"ブラウザダウンロード：ブラウザ経由で保存（複数ダウンロードの許可が必要な場合があります）",
+				"フォルダを選択して保存：選択したフォルダへ直接保存"
+			],
+			"placement": "bottom"
+		},
+		"batch-save-folder": {
+			"title": "保存先フォルダを選択",
+			"description": "フォルダ保存で、画像を保存するフォルダを指定",
+			"placement": "bottom"
+		},
+		"batch-output": {
+			"title": "出力設定",
+			"description": "切り抜く範囲と画像の保存サイズに使う設定を選ぶ",
+			"bullets": [
+				"現在の出力設定：一括保存画面を開いた時点の内容を使用。更新は［現在の設定を取り込み直す］",
+				"保存済み：登録してある出力プリセットを使用"
+			],
+			"placement": "bottom"
+		},
+		"batch-output-reload": {
+			"title": "現在の設定を取り込み直す",
+			"description": "通常画面の最新の出力設定を読み直す",
+			"placement": "bottom"
+		},
+		"batch-start": {
+			"title": "一括出力の開始",
+			"description": "選んだ候補を保存。開始できない場合はボタン下の案内に沿って修正。ダウンロードの件数は要求の送信数。保存結果はブラウザで確認",
+			"placement": "top",
+			"bullets": [
+				"［中断］：処理中の1枚を終えて停止"
+			]
+		},
+		"batch-close": {
+			"title": "一括保存を閉じる",
+			"description": "一括保存の画面を閉じる。設定を次回も使う場合は［設定を反映］",
+			"placement": "top"
+		},
+		"batch-apply": {
+			"title": "設定を反映",
+			"description": "命名規則・パーツ名の表記・保存方法を、次回も使う設定として保存。閉じるだけでは未反映の変更を保存しない",
+			"placement": "top"
+		},
+		"batch-parts-format": {
+			"title": "<parts> 展開例",
+			"description": "一括保存で、レイヤー名・パーツ名をどう組み立てるかを確認",
+			"placement": "bottom"
+		},
+		"parts-format-format-type": {
+			"title": "レイヤーとパーツの間",
+			"description": "カッコ形式か区切り形式かを選ぶ",
+			"placement": "right"
+		},
+		"parts-format-brackets": {
+			"title": "カッコ",
+			"description": "レイヤー名とパーツ名をつなぐカッコを選ぶ",
+			"placement": "right"
+		},
+		"parts-format-name-separator": {
+			"title": "名称間の区切り",
+			"description": "レイヤー名とパーツ名をつなぐ区切り文字を選ぶ",
+			"placement": "right"
+		},
+		"main-parts-layer-lock": {
+			"title": "レイヤーのロック",
+			"description": "パーツ選択と<parts>チェックをロック・解除。ロック中もプリセットの読み込みは適用される。ロック状態は取り消し・やり直しの対象外",
+			"placement": "left"
+		},
+		"main-parts-selection": {
+			"title": "パーツ一覧",
+			"description": "パーツを選ぶと合成プレビューに反映されます。「なし」でレイヤーを非表示にできます（設定によっては「なし」が表示されません）",
+			"placement": "left"
+		},
+		"main-parts-filename-target": {
+			"title": "ファイル名への追加",
+			"description": "このレイヤーをPNG保存・一括保存の変数<parts>に含める。一括保存の組み合わせ対象の初期選択にも使用（画像の表示・非表示は変更しません）。押したままドラッグしてまとめてオン・オフを切り替え",
+			"placement": "left"
+		}
+	}
+}

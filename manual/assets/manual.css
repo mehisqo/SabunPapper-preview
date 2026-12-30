@@ -1,0 +1,837 @@
+/* 基本色と文字。ライト／ダークはOSの設定に従う。 */
+:root {
+	color-scheme: light dark;
+	--color-page: #fff;
+	--color-sidebar: #f2f4f7;
+	--color-text: #223038;
+	--color-muted: #59636e;
+	--color-border: #c5d0d4;
+	--color-link: #1d5d3d;
+	--color-file-name: #5c496e;
+	--color-note: #f1f3f5;
+	--color-callout-warning: #fff4d6;
+	--color-callout-spec: #edf4ff;
+	--color-callout-tip: #eaf6ed;
+	--manual-accent: #1d5d3d;
+	--manual-soft: #e2f0e7;
+	--manual-panel: #f2f7f4;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+	:root {
+		--color-page: #202a2f;
+		--color-sidebar: #151c20;
+		--color-text: #e6ecee;
+		--color-muted: #b5bec7;
+		--color-border: #42525a;
+		--color-link: #73d99c;
+		--color-file-name: #d2bfeb;
+		--color-note: #2e353c;
+		--color-callout-warning: #3b321e;
+		--color-callout-spec: #253448;
+		--color-callout-tip: #263b30;
+		--manual-accent: #73d99c;
+		--manual-soft: #294838;
+		--manual-panel: #24322b;
+	}
+}
+
+* {
+	font-size: 0.9rem;
+	line-height: 1.5;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: 1.5rem;
+	scrollbar-color: var(--color-border) var(--color-page);
+}
+
+body {
+	margin: 0;
+	background: var(--color-page);
+	color: var(--color-text);
+	font-family: system-ui, sans-serif;
+	font-size: 1rem;
+	line-height: 1.8;
+	overflow-wrap: anywhere;
+}
+
+a {
+	color: var(--color-link);
+	text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* 左目次と本文。目次は本文とは別にスクロールできる。 */
+.manual-layout {
+	display: grid;
+	grid-template-columns: 19rem minmax(0, 1fr);
+}
+
+.manual-sidebar {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	overflow-y: auto;
+	padding: 1.5rem 1rem;
+	border-right: 1px solid var(--color-border);
+	background: var(--color-sidebar);
+}
+
+.manual-sidebar-title {
+	margin: 0 0 1rem;
+	font-weight: 700;
+}
+
+.manual-toc-group {
+	margin-block: 1.1rem;
+}
+
+.manual-toc-title {
+	font-size: 0.95rem;
+	margin-block: 0 0.35rem;
+}
+
+.manual-toc-title a {
+	color: var(--manual-accent);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.manual-toc-title a:hover {
+	text-decoration: underline;
+}
+
+.manual-toc a:hover {
+	background: var(--manual-soft);
+}
+
+.manual-toc-list {
+	margin: 0;
+	padding-inline-start: 1rem;
+	font-size: 0.875rem;
+}
+
+.manual-toc-list li {
+	margin-block: 0.35rem;
+}
+
+.manual-main {
+	--manual-main-inset: clamp(1.25rem, 2vw, 2.5rem);
+	--manual-main-top-inset: 1.75rem;
+	min-width: 0;
+	padding: var(--manual-main-top-inset) var(--manual-main-inset) 3.5rem;
+}
+
+/* 見出し・導入・各項目。本文を追加しても同じ役割のクラスを使う。 */
+.manual-title {
+	font-size: 1.9rem;
+	line-height: 1.4;
+	margin-block: 0 1rem;
+}
+
+.manual-note {
+	padding: 0.75rem 1rem;
+	background: var(--color-note);
+	border-left: 3px solid var(--color-border);
+}
+
+/* 初回PNG保存の試作：ヒント・仕様・注意を文字の見出しで区別する。 */
+.manual-callout {
+	margin-block: 1rem;
+	margin-inline-start: 1.25rem;
+	border-radius: 4px;
+	padding: 0.65rem 0.85rem;
+	border: 1px solid var(--color-border);
+	background: var(--color-note);
+}
+
+.manual-callout--warning {
+	background: var(--color-callout-warning);
+	border-left: 4px solid #c56b15;
+}
+
+.manual-callout--tip {
+	background: var(--color-callout-tip);
+}
+
+.manual-callout--spec {
+	background: var(--color-callout-spec);
+}
+
+.manual-callout--tip,
+.manual-callout--spec {
+	border-left-width: 3px;
+}
+
+.manual-callout > .manual-callout-title {
+	font-size: 1rem;
+	margin-block: 0 0.6rem;
+}
+
+.manual-callout p {
+	margin-block: 0 0.7rem;
+}
+
+.manual-callout p:last-child {
+	margin-bottom: 0;
+}
+
+.manual-entry-list {
+	padding-left: 1.5rem;
+}
+
+.manual-part {
+	margin-top: 2.5rem;
+}
+
+.manual-part-title {
+	font-size: 1.4rem;
+	line-height: 1.5;
+	margin-inline: calc(-1 * var(--manual-main-inset));
+	padding: 0.25rem var(--manual-main-inset);
+	border-bottom: 1px solid #24764d;
+	background: #24764d;
+	color: #fff;
+}
+
+.manual-section {
+	margin-top: 1.5rem;
+}
+
+.manual-section-title {
+	border-inline-start: 3px solid var(--manual-accent);
+	padding-inline-start: 0.65em;
+	font-size: 1.1rem;
+	line-height: 1.6;
+}
+
+.manual-section > p {
+	margin-block: 0.75rem;
+}
+
+.manual-section-summary {
+	margin-block: 0.5rem 1rem;
+}
+
+/* 操作手順・参照表・記入例。長いパスは本文の横幅に収める。 */
+.manual-section h4 {
+	font-size: 1rem;
+	margin-block: 1.25rem 0.45rem;
+}
+
+.manual-section li {
+	margin-block: 0.5rem;
+}
+
+.manual-steps {
+	padding-left: 1.75rem;
+}
+
+/* 登録手順の試作：通常の説明文と番号付き操作のまとまりを区切る。 */
+.manual-steps--framed {
+	margin-block: 1rem;
+	border-radius: 4px;
+	padding: 0.6rem 0.85rem 0.6rem 2.25rem;
+	border: 1px solid var(--color-border);
+	background: var(--color-page);
+}
+
+@media (max-width: 44rem) {
+	.manual-callout {
+		margin-inline-start: 0.5rem;
+	}
+
+	.manual-steps--framed {
+		padding: 0.65rem 0.75rem 0.65rem 2rem;
+	}
+}
+
+.manual-table-wrap {
+	max-width: 100%;
+	margin-block: 1rem;
+}
+
+.manual-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.925rem;
+	table-layout: fixed;
+}
+
+.manual-table caption {
+	text-align: left;
+	font-weight: 700;
+	padding-bottom: 0.5rem;
+}
+
+.manual-table th,
+.manual-table td {
+	border: 1px solid var(--color-border);
+	padding: 0.5rem 0.65rem;
+	text-align: left;
+	vertical-align: top;
+}
+
+.manual-table thead {
+	background: var(--manual-panel);
+}
+
+#overview .manual-table th:first-child {
+	width: 28%;
+}
+
+.manual-table tbody th {
+	background: var(--color-sidebar);
+}
+
+.manual-table tbody th {
+	font-weight: 600;
+}
+
+code {
+	font-family: ui-monospace, Consolas, monospace;
+	font-size: 0.9em;
+}
+
+/* 本文のファイル・フォルダー識別。図形はCSSで定義し、文字列に含めない。 */
+code.manual-file,
+code.manual-folder {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	padding-inline-start: 1.25em;
+	font-family: inherit;
+	font-size: 1em;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	color: var(--color-file-name);
+}
+
+code.manual-file {
+	--manual-path-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H6a1%201%200%200%200-1%201v16a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1V8Z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+code.manual-folder {
+	--manual-path-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208V5a1%201%200%200%201%201-1h5l3%204h8a1%201%200%200%201%201%201v10a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1V8Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+code.manual-file::before,
+code.manual-folder::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	/* 現在の先頭行の中央へ合わせ、行間・文字サイズの変更に追従する。 */
+	top: 0.5lh;
+	transform: translateY(-50%);
+	width: 1.05em;
+	height: 1.05em;
+	background-color: currentColor;
+	-webkit-mask: var(--manual-path-icon) center / contain no-repeat;
+	mask: var(--manual-path-icon) center / contain no-repeat;
+	user-select: none;
+}
+
+/* リンク内の名前は、リンクの文字色と下線を維持する。 */
+a code.manual-file,
+a code.manual-folder {
+	color: inherit;
+}
+
+.manual-code {
+	max-width: 100%;
+	border-radius: 4px;
+	padding: 1rem;
+	border: 1px solid var(--color-border);
+	background: var(--color-sidebar);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	tab-size: 4;
+}
+
+/* 操作名に添えるSVG。実際のボタンではなく静的な表示例。 */
+.manual-icon-definitions {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.manual-button-sample {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.15em;
+	max-width: 100%;
+	padding: 0 0.25em;
+	border: 1px solid var(--color-border);
+	border-radius: 0.2em;
+	background: var(--color-sidebar);
+	vertical-align: baseline;
+}
+
+.manual-button-sample > span {
+	min-width: 0;
+}
+
+.manual-button-icon {
+	width: 1.1em;
+	height: 1.1em;
+	flex: 0 0 1.1em;
+}
+
+/* 記述と結果の静的な見本。メニューの状態は操作せず見比べる。 */
+.manual-example {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+	gap: 1.25rem;
+	margin-block: 1rem;
+}
+
+.manual-example-source,
+.manual-example-result {
+	min-width: 0;
+}
+
+.manual-example-label {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.manual-example .manual-code {
+	margin: 0;
+	padding: 0.75rem;
+}
+
+.manual-menu-state + .manual-menu-state {
+	margin-top: 1.25rem;
+}
+
+.manual-menu-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+	gap: 0.4rem;
+	align-items: start;
+}
+
+.manual-menu-sample {
+	list-style: none;
+	padding: 0.3rem;
+	margin: 0;
+	border: 1px solid var(--color-border);
+	background: var(--color-page);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.manual-menu-sample .manual-menu-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0.35rem;
+}
+
+.manual-menu-item code {
+	color: var(--color-muted);
+}
+
+.manual-menu-item-open {
+	background: var(--color-note);
+	outline: 1px solid var(--color-border);
+}
+
+.manual-menu-arrow {
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+.manual-menu-sample .manual-menu-separator {
+	margin: 0.35rem;
+	border-top: 1px solid var(--color-border);
+}
+
+.manual-menu-separator-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.manual-filename-sample {
+	margin: 0;
+	padding: 0.75rem;
+	border: 1px solid var(--color-border);
+	background: var(--color-note);
+}
+
+@media (max-width: 74rem) {
+	.manual-example {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.manual-related {
+	margin-top: 1rem;
+}
+
+.manual-pending {
+	color: var(--color-muted);
+}
+
+.manual-footer {
+	margin-top: 3rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--color-border);
+}
+
+/* キーボード利用時に本文へ直接移動する。 */
+.manual-skip-link {
+	position: absolute;
+	top: 0.5rem;
+	left: -10000px;
+	padding: 0.5rem 1rem;
+	background: var(--color-page);
+	z-index: 1;
+}
+
+.manual-skip-link:focus {
+	left: 0.5rem;
+}
+
+/* 狭い画面では目次と本文を縦に並べる。印刷時は本文を優先する。 */
+@media (max-width: 54rem) {
+	.manual-layout {
+		display: block;
+	}
+
+	.manual-sidebar {
+		position: static;
+		height: auto;
+		border-right: 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.manual-main {
+		--manual-main-inset: 1.25rem;
+		--manual-main-top-inset: 1.5rem;
+		padding: var(--manual-main-top-inset) var(--manual-main-inset) 3rem;
+	}
+}
+
+/* メッセージ逆引き一覧：場面・表示場所・最初の対処を分けて読む。 */
+.manual-message-table thead th:nth-child(1) {
+	width: 36%;
+}
+.manual-message-table thead th:nth-child(2) {
+	width: 25%;
+}
+.manual-message-table p {
+	margin-block: 0 0.65rem;
+}
+/* 全文の改行を残し、条件別の補足は本文と区別する。 */
+.manual-message-quote {
+	white-space: pre-line;
+}
+.manual-message-table .manual-message-note {
+	font-weight: 400;
+}
+.manual-message-supplements dt {
+	font-weight: 700;
+	margin-top: 0.75rem;
+}
+.manual-message-supplements dd {
+	margin: 0.35rem 0 1rem;
+}
+.manual-message-table p:last-child {
+	margin-bottom: 0;
+}
+.manual-message-place {
+	display: block;
+	margin-top: 0.5rem;
+	font-weight: 400;
+}
+.manual-message-label {
+	display: none;
+}
+.manual-message-index, .manual-message-table tr {
+	scroll-margin-top: 1rem;
+}
+
+/* 狭い画面では同じ表の各行を縦に配置し、列の見出しを補う。 */
+@media screen and (max-width: 44rem) {
+	.manual-message-table,
+	.manual-message-table caption,
+	.manual-message-table tbody,
+	.manual-message-table tr,
+	.manual-message-table th,
+	.manual-message-table td {
+		display: block;
+		width: auto;
+	}
+
+	.manual-message-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.manual-message-table tbody tr {
+		margin-bottom: 1rem;
+	}
+
+	.manual-message-table tbody th,
+	.manual-message-table td {
+		border: 1px solid var(--color-border);
+	}
+
+	.manual-message-table td {
+		border-top: 0;
+	}
+
+	.manual-message-label {
+		display: block;
+		font-weight: 700;
+		margin-bottom: 0.35rem;
+	}
+}
+
+/* 本文上端の現在地。スクリプトが有効な場合だけ表示する。 */
+html.toc-enhanced {
+	--manual-location-height: 2.5rem;
+	scroll-padding-top: calc(var(--manual-location-height) + 0.65rem);
+}
+
+.toc-enhanced .manual-main {
+	padding-block-start: calc(var(--manual-main-top-inset) + var(--manual-location-height));
+}
+
+.manual-location {
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline: var(--toc-width) 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	height: var(--manual-location-height);
+	padding-inline: var(--manual-main-inset);
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-sidebar);
+	white-space: nowrap;
+}
+
+.toc-collapsed .manual-location {
+	inset-inline-start: 0;
+}
+
+.manual-location-chapter,
+.manual-location-short,
+.manual-location-item {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.manual-location-chapter {
+	max-width: 50%;
+	font-weight: 700;
+}
+
+.manual-location-chapter:has(~ .manual-location-item[hidden]) {
+	max-width: none;
+}
+
+.manual-location-short {
+	display: none;
+	font-weight: 700;
+}
+
+.manual-sidebar a[aria-current="location"] {
+	background: var(--manual-soft);
+	box-shadow: -2px 0 var(--manual-accent);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	text-decoration-thickness: 2px;
+}
+
+@media screen and (max-width: 54rem) {
+	.manual-location {
+		padding-inline: 0.5rem;
+	}
+
+	.manual-location-chapter {
+		display: none;
+	}
+
+	.manual-location-short {
+		display: inline;
+	}
+
+	.manual-location-short:has(~ .manual-location-item:not([hidden])) {
+		flex: none;
+	}
+}
+
+/* 目次の操作。スクリプトが有効な場合だけ操作部を追加する。 */
+.toc-enhanced .manual-layout {
+	grid-template-columns: var(--toc-width) minmax(0, 1fr);
+}
+
+.toc-enhanced .manual-sidebar {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 0 8px 0 0;
+}
+
+.toc-enhanced .manual-sidebar[hidden],
+.toc-action[hidden],
+.toc-resizer[hidden] {
+	display: none;
+}
+
+.toc-actions {
+	display: flex;
+	justify-content: flex-end;
+	padding: 0.5rem 0.5rem 0.25rem;
+}
+
+.toc-scroll {
+	min-height: 0;
+	padding: 0.25rem 1rem 1.5rem;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-border) var(--color-sidebar);
+}
+
+.toc-scroll:hover,
+.toc-scroll:focus-within {
+	scrollbar-color: var(--color-muted) var(--color-sidebar);
+}
+
+.toc-action {
+	font: inherit;
+	color: var(--color-text);
+	background: var(--color-sidebar);
+	border: 1px solid var(--color-border);
+	border-radius: 4px;
+	padding: 0.25rem 0.5rem;
+	cursor: pointer;
+}
+
+.toc-action:hover {
+	background: var(--manual-soft);
+}
+
+.toc-action:focus-visible,
+.toc-resizer:focus-visible {
+	outline: 2px solid var(--manual-accent);
+	outline-offset: -2px;
+}
+
+.toc-toggle {
+	flex: none;
+}
+
+.toc-resizer {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: 8px;
+	cursor: col-resize;
+	touch-action: none;
+	border-inline-start: 1px solid var(--color-border);
+}
+
+.toc-resizer::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 2px;
+	width: 2px;
+	height: 36px;
+	transform: translateY(-50%);
+	border-radius: 1px;
+	background: var(--color-muted);
+}
+
+.toc-resizer:hover,
+.toc-resizer:focus-visible {
+	background: var(--manual-soft);
+	border-color: var(--manual-accent);
+}
+
+.toc-resizer:hover::after,
+.toc-resizer:focus-visible::after {
+	background: var(--manual-accent);
+}
+
+.toc-dragging {
+	cursor: col-resize;
+	user-select: none;
+}
+
+.toc-collapsed .manual-layout {
+	display: block;
+}
+
+.toc-collapsed .manual-sidebar {
+	position: fixed;
+	top: calc(var(--manual-location-height) + 0.5rem);
+	left: 0.5rem;
+	width: min(var(--toc-width), calc(100vw - 1rem));
+	height: calc(100dvh - var(--manual-location-height) - 1rem);
+	z-index: 21;
+	border: 1px solid var(--color-border);
+	border-radius: 5px;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+	padding-inline-end: 0;
+}
+
+/* 現在地の帯より手前に本文へのショートカットを表示する。 */
+.toc-enhanced .manual-skip-link:focus {
+	position: fixed;
+	left: auto;
+	right: 0.5rem;
+	z-index: 23;
+}
+
+@media print {
+	:root {
+		color-scheme: light;
+	}
+
+	.manual-layout {
+		display: block;
+	}
+
+	.manual-sidebar,
+	.toc-enhanced .manual-sidebar,
+	.manual-location,
+	.manual-skip-link,
+	.manual-footer {
+		display: none;
+	}
+
+	.manual-main,
+	.toc-enhanced .manual-main {
+		--manual-main-inset: 0rem;
+		padding: 0;
+	}
+
+	.manual-part-title {
+		background: none;
+		color: var(--color-text);
+	}
+}
